@@ -30,7 +30,9 @@ test.describe('home with reduced motion', () => {
   test('shows the whole terminal text without typing', async ({ page }) => {
     await page.goto('/');
 
-    const lines = await page.getByRole('region', TERMINAL).locator('.sr-only p').allTextContents();
+    const paragraphs = page.getByRole('region', TERMINAL).locator('.sr-only p');
+    await expect(paragraphs.first()).toBeAttached();
+    const lines = await paragraphs.allTextContents();
     const lastLine = lines.at(-1) ?? '';
     expect(lastLine).not.toBe('');
     await expect(page.getByTestId('terminal-visible')).toContainText(lastLine);
