@@ -1,13 +1,17 @@
+import { Rabbit } from 'lucide-react';
 import type { Ref } from 'react';
+import { RABBIT_SIZE_PX } from '@/config/journey.config';
 import type { JourneyGeometry } from './journeyLayout.types';
 
 interface JourneyPathProps {
   geometry: JourneyGeometry;
   /** The solid line GSAP draws; the dashed line underneath shows the route ahead. */
   drawnPathRef: Ref<SVGPathElement>;
+  /** Hidden until the timeline starts moving it, so it never shows without animation. */
+  rabbitRef: Ref<SVGGElement>;
 }
 
-export const JourneyPath = ({ geometry, drawnPathRef }: JourneyPathProps) => {
+export const JourneyPath = ({ geometry, drawnPathRef, rabbitRef }: JourneyPathProps) => {
   const { d, width, height } = geometry;
 
   return (
@@ -27,6 +31,15 @@ export const JourneyPath = ({ geometry, drawnPathRef }: JourneyPathProps) => {
         strokeWidth={2}
         strokeLinecap="round"
       />
+      <g ref={rabbitRef} opacity={0}>
+        <Rabbit
+          x={-RABBIT_SIZE_PX / 2}
+          y={-RABBIT_SIZE_PX / 2}
+          width={RABBIT_SIZE_PX}
+          height={RABBIT_SIZE_PX}
+          className="text-matrix drop-shadow-[0_0_8px_rgb(31_168_79/0.9)]"
+        />
+      </g>
     </svg>
   );
 };

@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import { MatrixRain } from '@/components/MatrixRain';
 import { DESKTOP_QUERY } from '@/config/breakpoints.config';
 import { journey } from '@/content/journey';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -22,6 +21,7 @@ export const JourneySection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const drawnPathRef = useRef<SVGPathElement>(null);
+  const rabbitRef = useRef<SVGGElement>(null);
 
   const pinned = isDesktop && !reducedMotion;
   const layout: PathLayout = pinned ? 'horizontal' : 'vertical';
@@ -44,6 +44,7 @@ export const JourneySection = () => {
     sectionRef,
     sceneRef,
     drawnPathRef,
+    rabbitRef,
     geometry,
     pinned,
     animate: !reducedMotion,
@@ -54,29 +55,28 @@ export const JourneySection = () => {
     <section
       ref={sectionRef}
       aria-labelledby="journey-title"
-      className={cn('relative isolate overflow-clip text-white', pinned ? 'h-svh' : 'pb-32')}
+      className={cn(
+        'relative isolate overflow-clip bg-black text-white',
+        pinned ? 'h-svh' : 'pb-32',
+      )}
     >
-      <MatrixRain />
-
-      <h1
+      <h2
         id="journey-title"
         className={cn(
           'z-10 px-4 text-center font-display leading-none text-amber-50 uppercase',
           pinned ? 'absolute inset-x-0 top-20' : 'pt-28',
         )}
       >
-        <span className="text-3xl md:text-5xl">The</span>{' '}
-        <span className="text-6xl md:text-9xl">Evolution</span>{' '}
-        <span className="text-3xl md:text-5xl">Of</span>{' '}
-        <span className="text-6xl md:text-9xl">Me</span>
-      </h1>
+        <span className="text-3xl md:text-5xl">My</span>{' '}
+        <span className="text-6xl md:text-9xl">Evolution</span>
+      </h2>
 
       <div
         ref={sceneRef}
         className={pinned ? 'absolute inset-y-0 left-0' : 'relative mx-auto mt-8'}
         style={{ width: geometry.width, height: geometry.height }}
       >
-        <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} />
+        <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} rabbitRef={rabbitRef} />
         {/* Explicit role: Tailwind's list reset makes Safari/VoiceOver drop list semantics. */}
         {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
         <ol role="list" aria-label="Career milestones">

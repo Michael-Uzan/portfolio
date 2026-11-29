@@ -28,3 +28,9 @@ export interface Canvas {
   width: number;
   height: number;
 }
+
+/** The two SVGPathElement methods needed to walk a path; lets tests pass a plain object. */
+export interface PathMeasure {
+  getTotalLength: () => number;
+  getPointAtLength: (length: number) => PathPoint;
+}

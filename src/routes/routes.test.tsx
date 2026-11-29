@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { describe, expect, it } from 'vitest';
@@ -10,10 +10,10 @@ const renderAt = (path: string) => {
 };
 
 describe('routes', () => {
-  it('renders the journey on the home page', async () => {
+  it('renders the home and journey sections', async () => {
     renderAt('/');
     expect(
-      await screen.findByRole('heading', { level: 1, name: /evolution of me/i }),
+      await screen.findByRole('heading', { level: 2, name: /my evolution/i }),
     ).toBeInTheDocument();
   });
 
@@ -25,7 +25,8 @@ describe('routes', () => {
 
   it('shows navigation with external profile links', async () => {
     renderAt('/');
-    const github = await screen.findByRole('link', { name: 'GitHub' });
+    const nav = await screen.findByRole('navigation', { name: 'Main' });
+    const github = within(nav).getByRole('link', { name: 'GitHub' });
     expect(github).toHaveAttribute('href', 'https://github.com/Michael-Uzan');
     expect(github).toHaveAttribute('rel', 'noreferrer');
   });

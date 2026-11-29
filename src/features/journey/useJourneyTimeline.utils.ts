@@ -1,7 +1,37 @@
 import gsap from 'gsap';
 import { JOURNEY_SCRUB_SECONDS, JOURNEY_VIEWPORTS_PER_STATION } from '@/config/journey.config';
 import { clamp } from '@/utils/math.utils';
+import type { PathMeasure, PathPoint } from './journeyLayout.types';
 import type { ScrollBounds, TimelineSetup } from './useJourneyTimeline.types';
+
+/** Point on the path `progress` (0..1, clamped) of the way along it. */
+export function pointOnPath(path: PathMeasure, progress: number): PathPoint {
+  const { x, y } = path.getPointAtLength(path.getTotalLength() * clamp(progress, 0, 1));
+
+  return { x, y };
+}
+
+/** Moves the rabbit along the path in step with the drawn line. */
+function followPath(timeline: gsap.core.Timeline, rabbit: SVGGElement, path: SVGPathElement): void {
+  const place = (progress: number) => {
+    gsap.set(rabbit, pointOnPath(path, progress));
+  };
+  const cursor = { progress: 0 };
+
+  place(0);
+  gsap.set(rabbit, { opacity: 1 });
+  timeline.to(
+    cursor,
+    {
+      progress: 1,
+      duration: 1,
+      onUpdate: () => {
+        place(cursor.progress);
+      },
+    },
+    0,
+  );
+}
 
 /** Scroll position that lands on station `index`, just inside its band (browsers round to whole px). */
 export function stationScrollTop(
@@ -40,6 +70,7 @@ export function createJourneyTimeline({
   section,
   scene,
   path,
+  rabbit,
   geometry,
   pinned,
   onProgress,
@@ -62,6 +93,9 @@ export function createJourneyTimeline({
   });
 
   timeline.to(path, { strokeDashoffset: 0, duration: 1 }, 0);
+  if (rabbit) {
+    followPath(timeline, rabbit, path);
+  }
   if (pinned) {
     timeline.to(scene, { x: () => panDistance(geometry.width), duration: 1 }, 0);
   }
