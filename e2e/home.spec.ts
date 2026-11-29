@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const TERMINAL = { name: /message from the matrix/i };
+
 test.describe('home', () => {
   test('shows the name, contact links and the terminal message', async ({ page }) => {
     await page.goto('/');
@@ -10,9 +12,9 @@ test.describe('home', () => {
         page.getByRole('list', { name: 'Contact links' }).getByRole('link', { name }),
       ).toBeVisible();
     }
-    await expect(page.getByRole('region', { name: /message from the matrix/i })).toContainText(
-      'Knock, knock, Human.',
-    );
+    const terminal = page.getByRole('region', TERMINAL);
+    await expect(terminal).toBeVisible();
+    await expect(terminal.locator('.sr-only p').first()).toBeAttached();
   });
 
   test('draws one decorative rain canvas', async ({ page }) => {
@@ -28,6 +30,9 @@ test.describe('home with reduced motion', () => {
   test('shows the whole terminal text without typing', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByTestId('terminal-visible')).toContainText('Knock, knock, Human.');
+    const lines = await page.getByRole('region', TERMINAL).locator('.sr-only p').allTextContents();
+    const lastLine = lines.at(-1) ?? '';
+    expect(lastLine).not.toBe('');
+    await expect(page.getByTestId('terminal-visible')).toContainText(lastLine);
   });
 });

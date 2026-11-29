@@ -3,6 +3,7 @@ import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
 import { terminalLines } from '@/content/terminal';
 import { HomeLinks } from './HomeLinks';
+import { HomeScrollCue } from './HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
 
 export const HomeSection = () => {
@@ -30,6 +31,7 @@ export const HomeSection = () => {
       </div>
       <HomeLinks />
       <Terminal lines={terminalLines} label="Message from the Matrix" className="w-full max-w-xl" />
+      <HomeScrollCue />
     </section>
   );
 };

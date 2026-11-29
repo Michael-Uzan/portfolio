@@ -47,4 +47,11 @@ describe('JourneySection', () => {
     expect(lastButton).toHaveAttribute('aria-current', 'step');
     expect(screen.getByText(lastStation.summary)).toBeInTheDocument();
   });
+
+  it('keeps the decorative rabbit hidden when nothing animates it', () => {
+    const { container } = render(<JourneySection />);
+    const rabbit = container.querySelector('svg[aria-hidden="true"] g[opacity="0"]');
+
+    expect(rabbit).toBeInTheDocument();
+  });
 });

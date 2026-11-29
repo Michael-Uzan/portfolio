@@ -21,6 +21,7 @@ export const JourneySection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const drawnPathRef = useRef<SVGPathElement>(null);
+  const rabbitRef = useRef<SVGGElement>(null);
 
   const pinned = isDesktop && !reducedMotion;
   const layout: PathLayout = pinned ? 'horizontal' : 'vertical';
@@ -43,6 +44,7 @@ export const JourneySection = () => {
     sectionRef,
     sceneRef,
     drawnPathRef,
+    rabbitRef,
     geometry,
     pinned,
     animate: !reducedMotion,
@@ -74,7 +76,7 @@ export const JourneySection = () => {
         className={pinned ? 'absolute inset-y-0 left-0' : 'relative mx-auto mt-8'}
         style={{ width: geometry.width, height: geometry.height }}
       >
-        <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} />
+        <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} rabbitRef={rabbitRef} />
         {/* Explicit role: Tailwind's list reset makes Safari/VoiceOver drop list semantics. */}
         {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
         <ol role="list" aria-label="Career milestones">

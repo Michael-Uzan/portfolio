@@ -12,3 +12,5 @@ export const HORIZONTAL_PATH_Y_RATIO = 0.6;
 export const JOURNEY_VIEWPORTS_PER_STATION = 1;
 /** ScrollTrigger scrub smoothing (seconds). */
 export const JOURNEY_SCRUB_SECONDS = 1;
+/** Size of the white rabbit that leads the route (px). */
+export const RABBIT_SIZE_PX = 36;

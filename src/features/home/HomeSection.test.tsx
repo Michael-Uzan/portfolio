@@ -48,4 +48,11 @@ describe('HomeSection', () => {
 
     expect(screen.getByRole('region', { name: /message from the matrix/i })).toBeInTheDocument();
   });
+
+  it('hides the scroll cue from assistive tech', () => {
+    render(<HomeSection />);
+    const cue = screen.getByText('Follow');
+
+    expect(cue.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
 });
