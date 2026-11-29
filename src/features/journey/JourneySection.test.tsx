@@ -9,9 +9,9 @@ function getStationList() {
 }
 
 describe('JourneySection', () => {
-  it('renders the title as the page heading', () => {
+  it('renders the section title', () => {
     render(<JourneySection />);
-    expect(screen.getByRole('heading', { level: 1, name: /evolution of me/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /my evolution/i })).toBeInTheDocument();
   });
 
   it('renders every milestone in order as a list item', () => {
@@ -46,13 +46,5 @@ describe('JourneySection', () => {
 
     expect(lastButton).toHaveAttribute('aria-current', 'step');
     expect(screen.getByText(lastStation.summary)).toBeInTheDocument();
-  });
-
-  it('renders the digital-rain background as a decorative canvas', () => {
-    const { container } = render(<JourneySection />);
-    const canvas = container.querySelector('canvas');
-    expect(canvas).toBeInTheDocument();
-    expect(canvas?.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(container.querySelector('video')).toBeNull();
   });
 });

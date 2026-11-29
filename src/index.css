@@ -139,3 +139,39 @@
   --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
+
+/* VT323 is self-hosted (public/fonts, from @fontsource/vt323, SIL OFL) and preloaded; same `optional` reasoning as Bebas Neue. */
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2');
+}
+@theme {
+  --font-terminal: 'VT323', ui-monospace, 'Courier New', monospace;
+  --color-matrix: #1fa84f;
+  --color-matrix-dim: #0f6b2f;
+  --color-matrix-deep: #003b00;
+}
+
+/* Dark shadow keeps text legible over the rain; the green halo ties it to the palette. */
+@utility text-glow {
+  text-shadow:
+    3px 8px 5px rgb(0 0 0 / 0.9),
+    0 0 8px rgb(0 0 0 / 0.8),
+    0 0 16px rgb(31 168 79 / 0.8),
+    0 0 32px rgb(31 168 79 / 0.6),
+    0 0 64px rgb(31 168 79 / 0.4);
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor {
+    animation: terminal-blink 1.06s steps(1) infinite;
+  }
+}

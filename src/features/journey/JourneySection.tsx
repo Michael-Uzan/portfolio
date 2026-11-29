@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import { MatrixRain } from '@/components/MatrixRain';
 import { DESKTOP_QUERY } from '@/config/breakpoints.config';
 import { journey } from '@/content/journey';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -54,22 +53,21 @@ export const JourneySection = () => {
     <section
       ref={sectionRef}
       aria-labelledby="journey-title"
-      className={cn('relative isolate overflow-clip text-white', pinned ? 'h-svh' : 'pb-32')}
+      className={cn(
+        'relative isolate overflow-clip bg-black text-white',
+        pinned ? 'h-svh' : 'pb-32',
+      )}
     >
-      <MatrixRain />
-
-      <h1
+      <h2
         id="journey-title"
         className={cn(
           'z-10 px-4 text-center font-display leading-none text-amber-50 uppercase',
           pinned ? 'absolute inset-x-0 top-20' : 'pt-28',
         )}
       >
-        <span className="text-3xl md:text-5xl">The</span>{' '}
-        <span className="text-6xl md:text-9xl">Evolution</span>{' '}
-        <span className="text-3xl md:text-5xl">Of</span>{' '}
-        <span className="text-6xl md:text-9xl">Me</span>
-      </h1>
+        <span className="text-3xl md:text-5xl">My</span>{' '}
+        <span className="text-6xl md:text-9xl">Evolution</span>
+      </h2>
 
       <div
         ref={sceneRef}

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { journey } from './journey';
 import { profile } from './profile';
+import { terminalLines } from './terminal';
 import { journeySchema } from './journey.schemas';
 import { profileSchema } from './profile.schemas';
+import { terminalLinesSchema } from './terminal.schemas';
 
 const station = {
   id: 'sample',
@@ -40,5 +42,19 @@ describe('journey content', () => {
 describe('profile content', () => {
   it('passes the profile schema', () => {
     expect(profileSchema.safeParse(profile).success).toBe(true);
+  });
+});
+
+describe('terminal content', () => {
+  it('passes the terminal schema', () => {
+    expect(terminalLinesSchema.safeParse(terminalLines).success).toBe(true);
+  });
+
+  it('allows blank spacing lines', () => {
+    expect(terminalLinesSchema.safeParse(['a', '', 'b']).success).toBe(true);
+  });
+
+  it.each([[[]], [['', '  ']]])('rejects content with no text: %j', (lines) => {
+    expect(terminalLinesSchema.safeParse(lines).success).toBe(false);
   });
 });

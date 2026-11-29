@@ -1,7 +1,7 @@
 # Portfolio
 
-Personal portfolio of Michael Uzan: a scroll-driven "Evolution of Me" journey over a
-digital-rain background. Single page, static, deployed on Vercel.
+Personal portfolio of Michael Uzan: a home hero (digital rain, portrait, auto-typing terminal) followed by a scroll-driven "My Evolution"
+journey. Single page, static, deployed on Vercel.
 
 ## Stack
 
