@@ -1,28 +1,34 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { CanvasSize, RainColumn, RainState } from './MatrixRain.types';
-import { glyphAt } from './rain';
+import { glyphAt, streakX } from './rain';
 
 const { headColor, headGlow, trailColor } = MATRIX_RAIN;
 const FONT_FAMILY = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
-/** Head rows (page space) of a column that reach the viewport; long columns repeat every `period` px. */
-function visibleHeadRows(column: RainColumn, scrollY: number, viewportHeight: number): number[] {
+/** A streak head reaching the viewport: its page row and a streak id that stays put as it falls. */
+interface VisibleHead {
+  row: number;
+  streak: number;
+}
+
+/** Heads of a column that reach the viewport; long columns repeat every `period` px. */
+function visibleHeads(column: RainColumn, scrollY: number, viewportHeight: number): VisibleHead[] {
   const { fontSize, period, trail } = column;
   const first = Math.floor(column.y) * fontSize;
   if (!column.long) {
-    return [Math.floor(first / fontSize)];
+    return [{ row: Math.floor(column.y), streak: 0 }];
   }
-  const rows: number[] = [];
-  const repeats = Math.max(0, Math.ceil((scrollY - fontSize - first) / period));
+  const heads: VisibleHead[] = [];
+  let repeat = Math.max(0, Math.ceil((scrollY - fontSize - first) / period));
   for (
-    let top = first + repeats * period;
+    let top = first + repeat * period;
     top - trail * fontSize <= scrollY + viewportHeight;
-    top += period
+    top += period, repeat++
   ) {
-    rows.push(Math.floor(top / fontSize));
+    heads.push({ row: Math.floor(top / fontSize), streak: repeat - column.wraps });
   }
 
-  return rows;
+  return heads;
 }
 
 /**
@@ -40,7 +46,7 @@ export function drawFrame(
   let font = 0;
   for (const column of rain.columns) {
     const { fontSize, trail } = column;
-    const heads = visibleHeadRows(column, scrollY, height);
+    const heads = visibleHeads(column, scrollY, height);
     if (heads.length === 0) {
       continue;
     }
@@ -51,7 +57,8 @@ export function drawFrame(
     }
     // Short columns overshoot the home bottom before they restart; cut them there so they never spill.
     const floor = column.long ? Infinity : column.bound - scrollY;
-    for (const headRow of heads) {
+    for (const { row: headRow, streak } of heads) {
+      const x = streakX(column, streak);
       const headY = headRow * fontSize - scrollY;
       if (headY < -fontSize || headY - trail * fontSize > height) {
         continue;
@@ -66,7 +73,7 @@ export function drawFrame(
         ctx.globalAlpha = column.alpha * (1 - i / trail);
         ctx.fillText(
           column.long ? glyphAt(column.seed, headRow - i) : (column.glyphs[i] ?? ''),
-          column.x,
+          x,
           y,
         );
       }
@@ -78,7 +85,7 @@ export function drawFrame(
       ctx.fillStyle = headColor;
       ctx.fillText(
         column.long ? glyphAt(column.seed, headRow) : (column.glyphs[0] ?? ''),
-        column.x,
+        x,
         headY,
       );
     }
