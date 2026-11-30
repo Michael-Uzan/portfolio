@@ -81,3 +81,40 @@ describe('isComplete', () => {
     expect(isComplete([], INITIAL_STATE)).toBe(true);
   });
 });
+
+describe('nextStep with instant lines', () => {
+  const lines = ['cmd', 'out1', 'out2', 'tail'];
+  const instant = new Set([1, 2]);
+  const timing: TypewriterTiming = { charDelayMs: 10, lineDelayMs: 100, outputDelayMs: 5 };
+
+  it('shows an instant line whole, after the normal line delay', () => {
+    expect(nextStep(lines, { lineIndex: 0, charIndex: 3 }, timing, instant)).toEqual({
+      state: { lineIndex: 1, charIndex: 4 },
+      delayMs: 100,
+    });
+  });
+
+  it('uses the short output delay between two instant lines', () => {
+    expect(nextStep(lines, { lineIndex: 1, charIndex: 4 }, timing, instant)).toEqual({
+      state: { lineIndex: 2, charIndex: 4 },
+      delayMs: 5,
+    });
+  });
+
+  it('types the line after the output char by char again', () => {
+    expect(nextStep(lines, { lineIndex: 2, charIndex: 4 }, timing, instant)).toEqual({
+      state: { lineIndex: 3, charIndex: 0 },
+      delayMs: 100,
+    });
+  });
+
+  it('falls back to the line delay when no output delay is set', () => {
+    const plain: TypewriterTiming = { charDelayMs: 10, lineDelayMs: 100 };
+
+    expect(nextStep(lines, { lineIndex: 1, charIndex: 4 }, plain, instant)?.delayMs).toBe(100);
+  });
+
+  it('is complete when the last line is an instant line already shown', () => {
+    expect(isComplete(['cmd', 'out'], { lineIndex: 1, charIndex: 3 })).toBe(true);
+  });
+});

@@ -16,6 +16,7 @@ export function nextStep(
   lines: readonly string[],
   state: TypewriterState,
   timing: TypewriterTiming,
+  instantLines: ReadonlySet<number> = new Set(),
 ): TypewriterStep | null {
   if (isComplete(lines, state)) {
     return null;
@@ -28,7 +29,17 @@ export function nextStep(
     };
   }
 
-  return { state: { lineIndex: state.lineIndex + 1, charIndex: 0 }, delayMs: timing.lineDelayMs };
+  const nextIndex = state.lineIndex + 1;
+  if (instantLines.has(nextIndex)) {
+    const afterOutput = instantLines.has(state.lineIndex);
+
+    return {
+      state: { lineIndex: nextIndex, charIndex: (lines[nextIndex] ?? '').length },
+      delayMs: afterOutput ? (timing.outputDelayMs ?? timing.lineDelayMs) : timing.lineDelayMs,
+    };
+  }
+
+  return { state: { lineIndex: nextIndex, charIndex: 0 }, delayMs: timing.lineDelayMs };
 }
 
 export function visibleLines(lines: readonly string[], state: TypewriterState): string[] {

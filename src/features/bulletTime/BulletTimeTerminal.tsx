@@ -1,0 +1,40 @@
+import { useMemo } from 'react';
+import { useTypewriter } from '@/components/Terminal/useTypewriter';
+import { BULLET_TERMINAL, BULLET_TIME } from '@/config/bulletTime.config';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import type { TerminalBlock } from '@/types/bulletTime.types';
+import { isMaskedLine, outputLineIndexes } from './bulletTime.utils';
+import { TerminalLine } from './TerminalLine';
+
+interface BulletTimeTerminalProps {
+  block: TerminalBlock;
+}
+
+/** Types one block. Remount it (new `key`) to type the next block from scratch. */
+export const BulletTimeTerminal = ({ block }: BulletTimeTerminalProps) => {
+  const reducedMotion = usePrefersReducedMotion();
+  const instantLines = useMemo(
+    () => outputLineIndexes(block.lines, BULLET_TERMINAL.prompt),
+    [block.lines],
+  );
+  const { lines } = useTypewriter(block.lines, BULLET_TIME.typing, !reducedMotion, instantLines);
+  const lastIndex = lines.length - 1;
+
+  return (
+    <section
+      aria-label="Terminal about Michael"
+      className="h-60 w-full max-w-xl overflow-y-auto rounded-md border border-matrix/60 bg-black/80 px-5 py-3 text-left font-terminal text-xl leading-tight text-matrix shadow-[0_0_0_1px_rgb(31_168_79/0.5),0_0_24px_rgb(31_168_79/0.6),0_0_64px_rgb(31_168_79/0.4)] backdrop-blur-sm md:h-72 md:text-2xl"
+    >
+      <div className="sr-only" aria-live="polite">
+        {block.lines.map((line, index) =>
+          line && !isMaskedLine(line) ? <p key={index}>{line}</p> : null,
+        )}
+      </div>
+      <div aria-hidden="true">
+        {lines.map((line, index) => (
+          <TerminalLine key={index} line={line} active={index === lastIndex} />
+        ))}
+      </div>
+    </section>
+  );
+};

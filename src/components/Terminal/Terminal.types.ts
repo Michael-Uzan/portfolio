@@ -7,6 +7,8 @@ export interface TypewriterState {
 export interface TypewriterTiming {
   charDelayMs: number;
   lineDelayMs: number;
+  /** Gap between two instant lines; falls back to `lineDelayMs`. */
+  outputDelayMs?: number;
 }
 
 export interface TypewriterStep {

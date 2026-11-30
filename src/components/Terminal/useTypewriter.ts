@@ -11,15 +11,17 @@ export function useTypewriter(
   lines: readonly string[],
   timing: TypewriterTiming & { startDelayMs: number },
   animate: boolean,
+  /** Lines that appear whole instead of being typed, like command output. */
+  instantLines?: ReadonlySet<number>,
 ): UseTypewriterResult {
   const [state, setState] = useState<TypewriterState>(INITIAL_STATE);
-  const { charDelayMs, lineDelayMs, startDelayMs } = timing;
+  const { charDelayMs, lineDelayMs, outputDelayMs, startDelayMs } = timing;
 
   useEffect(() => {
     if (!animate) {
       return undefined;
     }
-    const step = nextStep(lines, state, { charDelayMs, lineDelayMs });
+    const step = nextStep(lines, state, { charDelayMs, lineDelayMs, outputDelayMs }, instantLines);
     if (!step) {
       return undefined;
     }
@@ -34,7 +36,7 @@ export function useTypewriter(
     return () => {
       window.clearTimeout(id);
     };
-  }, [animate, lines, state, charDelayMs, lineDelayMs, startDelayMs]);
+  }, [animate, lines, state, charDelayMs, lineDelayMs, outputDelayMs, startDelayMs, instantLines]);
 
   if (!animate) {
     return { lines: [...lines], isDone: true };

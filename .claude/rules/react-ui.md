@@ -21,6 +21,12 @@
 - GSAP only through `useGSAP` with `scope` and `revertOnUpdate` when inputs change.
 - Respect `usePrefersReducedMotion()`: no scroll pinning or animation; show a static result.
 - Canvas / rAF loops pause when the tab is hidden or the element is off-screen.
+- Actions fire on `click`, never on `pointerdown` / `touchstart`. A press may only pause something:
+  on a phone a touch that turns into a scroll must not trigger anything (the browser sends
+  `pointercancel`, not `click`).
+- Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
+  subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
+  ultrawide sizes.
 
 ## Content
 
