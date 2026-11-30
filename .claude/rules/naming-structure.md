@@ -42,7 +42,7 @@ Files in shared folders keep the suffix too: `src/config/journey.config.ts`.
 
   ```text
   components/MatrixRain/
-    MatrixRain.tsx  MatrixRain.types.ts  rain.ts  rain.utils.ts  startRain.ts  rain.test.ts  index.ts
+    MatrixRain.tsx  MatrixRain.types.ts  rain.ts  rain.utils.ts  startRain.ts  rain.test.ts  rain.page.test.ts  index.ts
   ```
 
 - Single-file components stay flat (`components/Footer.tsx`).

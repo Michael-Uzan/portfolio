@@ -1,7 +1,8 @@
 # Portfolio
 
-Personal portfolio of Michael Uzan: a home hero (digital rain, portrait, auto-typing terminal), a "bullet time" section (Neo photo,
+Personal portfolio of Michael Uzan: a home hero (portrait, auto-typing terminal), a "bullet time" section (Neo photo,
 clusters of bullets you click to make a terminal print about me), then a scroll-driven "My Evolution" journey.
+Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section.
 Single page, static, deployed on Vercel.
 
 ## Stack
