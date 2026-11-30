@@ -10,7 +10,7 @@ export const HomeSection = () => {
   return (
     <section
       aria-labelledby="home-title"
-      className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden px-4 pt-20 pb-8 text-center"
+      className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden px-4 pt-8 pb-8 text-center"
     >
       <MatrixRain />
       <div
@@ -30,7 +30,12 @@ export const HomeSection = () => {
         </p>
       </div>
       <HomeLinks />
-      <Terminal lines={terminalLines} label="Message from the Matrix" className="w-full max-w-xl" />
+      <Terminal
+        lines={terminalLines}
+        label="Message from the Matrix"
+
+        className="w-full max-w-xl"
+      />
       <HomeScrollCue />
     </section>
   );

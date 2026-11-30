@@ -1,6 +1,5 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
 
 export const RootLayout = () => {
   return (
@@ -11,7 +10,6 @@ export const RootLayout = () => {
       >
         Skip to content
       </a>
-      <Navbar />
       <main id="main">
         <Outlet />
       </main>

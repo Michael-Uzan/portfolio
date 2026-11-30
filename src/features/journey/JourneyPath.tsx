@@ -37,7 +37,7 @@ export const JourneyPath = ({ geometry, drawnPathRef, rabbitRef }: JourneyPathPr
           y={-RABBIT_SIZE_PX / 2}
           width={RABBIT_SIZE_PX}
           height={RABBIT_SIZE_PX}
-          className="text-matrix drop-shadow-[0_0_8px_rgb(31_168_79/0.9)]"
+          className="text-white drop-shadow-[0_0_8px_rgb(255_255_255/0.9)]"
         />
       </g>
     </svg>
