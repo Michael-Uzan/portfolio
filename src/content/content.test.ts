@@ -5,6 +5,9 @@ import { terminalLines } from './terminal';
 import { journeySchema } from './journey.schemas';
 import { profileSchema } from './profile.schemas';
 import { terminalLinesSchema } from './terminal.schemas';
+import { BULLET_TERMINAL } from '@/config/bulletTime.config';
+import { introBlock, terminalBlocks } from './bulletTime';
+import { terminalBlocksSchema } from './bulletTime.schemas';
 
 const station = {
   id: 'sample',
@@ -57,4 +60,46 @@ describe('terminal content', () => {
   it.each([[[]], [['', '  ']]])('rejects content with no text: %j', (lines) => {
     expect(terminalLinesSchema.safeParse(lines).success).toBe(false);
   });
+});
+
+describe('bullet time content', () => {
+  it('passes the block schema', () => {
+    expect(terminalBlocksSchema.safeParse(terminalBlocks).success).toBe(true);
+  });
+
+  it('rejects duplicate block ids', () => {
+    const block = { id: 'a', lines: ['hi'] };
+
+    expect(terminalBlocksSchema.safeParse([block, block]).success).toBe(false);
+  });
+
+  it('rejects a block with no text', () => {
+    expect(terminalBlocksSchema.safeParse([{ id: 'a', lines: ['', ' '] }]).success).toBe(false);
+  });
+
+  it.each([introBlock, ...terminalBlocks].map((block) => [block.id, block] as const))(
+    'block %s fits the terminal once long lines wrap',
+    (_id, block) => {
+      const rows = block.lines.reduce(
+        (total, line) => total + Math.max(1, Math.ceil(line.length / BULLET_TERMINAL.maxLineChars)),
+        0,
+      );
+
+      expect(rows).toBeLessThanOrEqual(BULLET_TERMINAL.maxLines);
+    },
+  );
+
+  it.each([introBlock, ...terminalBlocks].map((block) => [block.id, block] as const))(
+    'block %s is all lowercase',
+    (_id, block) => {
+      expect(block.lines.filter((line) => line !== line.toLowerCase())).toEqual([]);
+    },
+  );
+
+  it.each(terminalBlocks.map((block) => [block.id, block] as const))(
+    'block %s starts with a prompt line',
+    (_id, block) => {
+      expect(block.lines[0]).toMatch(/^\$ \S/);
+    },
+  );
 });

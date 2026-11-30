@@ -19,6 +19,15 @@ Files in shared folders keep the suffix too: `src/config/journey.config.ts`.
 - config = how the site behaves: `MIN_STATION_SPACING_X = 260`, `MATRIX_RAIN.fps`, `DESKTOP_QUERY`.
 - consts = what the site shows: `CONTACT_EMAIL`, `SOCIAL_LINKS`.
 
+## Where constants live
+
+- Tuning values (numbers, easing names, ratios, seeds, which sprites a zone uses) → `.config.ts`.
+  Never as a module-level const in a component, a hook or a `.utils.ts`.
+- Text the site shows → `src/content/` or `.consts.ts`.
+- A pattern or rule (a regex, "is this line masked?") → a named function in `.utils.ts`, not a const.
+- A value derived from config (a CSS string built from it) → an exported const in the feature's `.utils.ts`.
+- A trivial internal default (`new Set()`, `0`) can stay inline.
+
 ## Global vs local
 
 - Used across the project → `src/types`, `src/consts`, `src/config`, `src/utils`.

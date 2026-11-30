@@ -36,7 +36,7 @@ gh pr create --base main --title "<type>: <summary>" --body "<body>"
 ## Don't
 
 - Don't add a dependency without a reason in the PR description.
-- Don't hard-code tuning numbers in components — put them in `config/`.
+- Don't hard-code tuning numbers in components, and don't keep module-level consts in components, hooks or `.utils.ts` — put them in `config/` (see naming-structure.md).
 - Don't put types, consts or utils in a component file (Props excepted).
 - Don't use `eslint-disable` without a comment saying why.
 
