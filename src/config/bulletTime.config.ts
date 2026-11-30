@@ -1,8 +1,8 @@
 import type { BulletSprite, GroupSlot, GroupZone } from '@/types/bulletTime.types';
 
 export const BULLET_TIME = {
-  /** Lets the last block finish typing before the bullets come back. */
-  respawnDelayMs: 6500,
+  /** After the last cluster: time for the last block to type (about 4s) and to be read before the clusters come back. */
+  respawnDelayMs: 15000,
   /** Faster than the home terminal: the visitor is clicking through. */
   typing: { startDelayMs: 0, charDelayMs: 75, lineDelayMs: 250, outputDelayMs: 30 },
   /** Fraction of the drift cycle a bullet starts at, so none move in sync. */
