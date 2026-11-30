@@ -9,11 +9,15 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { BulletGroup } from './BulletGroup';
 import { BulletTimeTerminal } from './BulletTimeTerminal';
 import { GROUPS } from './bulletGroups';
+import { NeoDecode } from './NeoDecode';
+import { NEO_FADE_MASK } from './neoDecode.utils';
+import { useBulletReveal } from './useBulletReveal';
 import { useBulletDrift } from './useBulletDrift';
 import { useBulletTime } from './useBulletTime';
 
 export const BulletTimeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const inView = useInView(sectionRef);
   const [started, setStarted] = useState(false);
@@ -25,6 +29,8 @@ export const BulletTimeSection = () => {
     enabled: !reducedMotion,
     paused: !inView,
   });
+
+  useBulletReveal({ sectionRef, fieldRef, enabled: !reducedMotion });
 
   // The intro types the first time the visitor actually reaches the section.
   if (inView && !started) {
@@ -54,8 +60,10 @@ export const BulletTimeSection = () => {
         alt=""
         decoding="async"
         loading="lazy"
+        style={{ maskImage: NEO_FADE_MASK }}
         className="absolute inset-x-0 top-0 -z-20 h-[70%] w-full object-cover object-[40%_10%] opacity-70 md:inset-0 md:h-full md:object-[50%_20%]"
       />
+      {!reducedMotion && <NeoDecode />}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgb(0_0_0/0.85)_100%)]"
@@ -65,6 +73,7 @@ export const BulletTimeSection = () => {
         className="absolute inset-x-0 top-[45%] -z-10 h-[27%] bg-linear-to-b from-transparent to-black md:hidden"
       />
       <div
+        ref={fieldRef}
         className="absolute inset-y-0 left-1/2 w-full -translate-x-1/2"
         style={{ maxWidth: BULLET_GROUP.fieldMaxWidthPx }}
       >

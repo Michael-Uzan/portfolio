@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const GROUP = { name: /stop bullet group \d+ of \d+/i };
 
@@ -42,5 +42,42 @@ test.describe('bullet time', () => {
     await expect(page.getByRole('region', { name: 'Terminal about Michael' })).not.toContainText(
       '$ whoami',
     );
+  });
+});
+
+test.describe('neo decode', () => {
+  const section = (page: Page) => page.getByRole('region', { name: 'Wake up' });
+
+  test('covers Neo as the section enters and clears it once in view', async ({ page }) => {
+    await page.goto('/');
+    const canvas = section(page).locator('canvas');
+    await expect(canvas).toHaveCount(1);
+    const centerAlpha = () =>
+      canvas.evaluate((element: HTMLCanvasElement) => {
+        const ctx = element.getContext('2d');
+        const pixel = ctx?.getImageData(element.width / 2, element.height / 2, 1, 1).data;
+
+        return pixel?.[3] ?? -1;
+      });
+
+    await expect.poll(centerAlpha).toBe(255);
+    await section(page).evaluate((element) => {
+      window.scrollTo(
+        0,
+        element.getBoundingClientRect().top + window.scrollY + window.innerHeight / 2,
+      );
+    });
+    await expect.poll(centerAlpha).toBe(0);
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('shows Neo without the cover', async ({ page }) => {
+      await page.goto('/');
+      await expect(section(page)).toBeAttached();
+
+      await expect(section(page).locator('canvas')).toHaveCount(0);
+    });
   });
 });

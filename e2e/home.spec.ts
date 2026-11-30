@@ -17,10 +17,10 @@ test.describe('home', () => {
     await expect(terminal.locator('.sr-only p').first()).toBeAttached();
   });
 
-  test('draws one decorative rain canvas', async ({ page }) => {
+  test('draws one page-wide rain canvas', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('canvas.fixed')).toHaveCount(1);
   });
 });
 
