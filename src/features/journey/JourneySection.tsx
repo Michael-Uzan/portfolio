@@ -55,10 +55,7 @@ export const JourneySection = () => {
     <section
       ref={sectionRef}
       aria-labelledby="journey-title"
-      className={cn(
-        'relative isolate overflow-clip bg-black text-white',
-        pinned ? 'h-svh' : 'pb-32',
-      )}
+      className={cn('relative isolate overflow-clip text-white', pinned ? 'h-svh' : 'pb-32')}
     >
       <h2
         id="journey-title"

@@ -1,4 +1,3 @@
-import { MatrixRain } from '@/components/MatrixRain';
 import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
 import { terminalLines } from '@/content/terminal';
@@ -10,9 +9,13 @@ export const HomeSection = () => {
   return (
     <section
       aria-labelledby="home-title"
+      data-rain-home
       className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden px-4 pt-8 pb-8 text-center"
     >
-      <MatrixRain />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/35 to-black/70"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-5 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.8)_0%,rgb(0_0_0/0.45)_35%,transparent_70%)]"

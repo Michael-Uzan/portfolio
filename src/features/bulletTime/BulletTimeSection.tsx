@@ -40,7 +40,7 @@ export const BulletTimeSection = () => {
     <section
       ref={sectionRef}
       aria-labelledby="bullet-time-title"
-      className="relative isolate flex h-svh min-h-[34rem] flex-col items-center justify-end overflow-hidden bg-black px-4 pb-8"
+      className="relative flex h-svh min-h-[34rem] flex-col items-center justify-end overflow-hidden px-4 pb-8"
     >
       <h2 id="bullet-time-title" className="sr-only">
         Wake up

@@ -21,6 +21,9 @@
 - GSAP only through `useGSAP` with `scope` and `revertOnUpdate` when inputs change.
 - Respect `usePrefersReducedMotion()`: no scroll pinning or animation; show a static result.
 - Canvas / rAF loops pause when the tab is hidden or the element is off-screen.
+- The page-wide rain is one fixed canvas at `-z-10` (black backdrop `-z-30`). A section must not use
+  `isolate` or an opaque background, or it covers the rain; put section images at `-z-20` so the rain
+  falls over them.
 - Actions fire on `click`, never on `pointerdown` / `touchstart`. A press may only pause something:
   on a phone a touch that turns into a scroll must not trigger anything (the browser sends
   `pointercancel`, not `click`).

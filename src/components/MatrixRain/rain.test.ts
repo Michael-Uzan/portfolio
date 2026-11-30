@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { RainDepth } from './MatrixRain.types';
-import { buildCluster, createRain, layoutColumns, stepRain } from './rain';
+import { buildCluster, createRain, layoutColumns } from './rain';
 
 const { depths, cluster } = MATRIX_RAIN;
 
@@ -98,57 +98,32 @@ describe('createRain', () => {
   it.each(SEEDS)(
     'gives every column the size of its depth and speed/alpha inside its ranges (seed %d)',
     (seed) => {
-      const { columns } = createRain({ width: 800, height: 600, random: seeded(seed) });
+      const { columns } = createRain({ width: 800, home: 600, random: seeded(seed) });
       for (const column of columns) {
         const preset = depths[column.depth];
         expect(column.fontSize).toBe(preset.fontSize);
-        expect(column.speed).toBeGreaterThanOrEqual(preset.speed[0]);
-        expect(column.speed).toBeLessThanOrEqual(preset.speed[1]);
-        expect(column.alpha).toBeGreaterThanOrEqual(preset.alpha[0]);
+        const boost = column.long ? MATRIX_RAIN.longSpeed : 1;
+        expect(column.speed).toBeGreaterThanOrEqual(preset.speed[0] * boost);
+        expect(column.speed).toBeLessThanOrEqual(preset.speed[1] * boost);
+        expect(column.alpha).toBeGreaterThanOrEqual(
+          preset.alpha[0] * (column.long ? MATRIX_RAIN.longAlpha : 1),
+        );
         expect(column.alpha).toBeLessThanOrEqual(preset.alpha[1]);
       }
     },
   );
 
   it('varies opacity between columns of the same depth', () => {
-    const { columns } = createRain({ width: 1280, height: 600, random: seeded(7) });
+    const { columns } = createRain({ width: 1280, home: 600, random: seeded(7) });
     const midAlphas = new Set(columns.filter((c) => c.depth === 'mid').map((c) => c.alpha));
     expect(midAlphas.size).toBeGreaterThan(3);
   });
 
   it('orders columns far → mid → near so nearer digits paint on top', () => {
-    const { columns } = createRain({ width: 1280, height: 600, random: seeded(3) });
+    const { columns } = createRain({ width: 1280, home: 600, random: seeded(3) });
     const order: Record<RainDepth, number> = { far: 0, mid: 1, near: 2 };
     const ranks = columns.map((column) => order[column.depth]);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
-  });
-});
-
-describe('stepRain', () => {
-  const column = { x: 0, depth: 'mid' as const, fontSize: 10, alpha: 1 };
-
-  it('moves every column down by its speed', () => {
-    const next = stepRain(
-      { height: 100, columns: [{ ...column, y: 1, speed: 0.5 }] },
-      { resetChance: 0.1, random: sequence(0.5) },
-    );
-    expect(next.columns[0]?.y).toBe(1.5);
-  });
-
-  it('restarts a column past the bottom (in its own rows) when the reset roll hits', () => {
-    const next = stepRain(
-      { height: 100, columns: [{ ...column, y: 11, speed: 1 }] },
-      { resetChance: 0.1, random: sequence(0.05) },
-    );
-    expect(next.columns[0]?.y).toBe(0);
-  });
-
-  it('keeps falling past the bottom when the reset roll misses', () => {
-    const next = stepRain(
-      { height: 100, columns: [{ ...column, y: 11, speed: 1 }] },
-      { resetChance: 0.1, random: sequence(0.5) },
-    );
-    expect(next.columns[0]?.y).toBe(12);
   });
 });
 

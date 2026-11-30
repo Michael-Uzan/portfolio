@@ -1,13 +1,23 @@
-/** Digital-rain background behind the journey. Ranges are [min, max]. */
+/** Digital-rain background behind the page. Ranges are [min, max]. */
 export const MATRIX_RAIN = {
   /** Frame cap — the effect reads as smooth at 30 fps and halves the work of 60. */
   fps: 30,
-  /** Alpha of the black wash drawn each frame; lower = longer trails. */
-  fadeAlpha: 0.05,
+  /** Glyphs kept behind each head; they fade out linearly down the trail. */
+  trailLength: 18,
+  /** Share of columns that keep falling down the whole page instead of stopping at the home section. */
+  longRatio: 0.074,
+  /** Opacity multiplier for whole-page columns so text scrolling over them stays readable. */
+  longAlpha: 0.32,
+  /** Trail length of whole-page columns in px (rows = this / font size), so one streak reads as a long line. */
+  longTrail: 800,
+  /** Speed multiplier for whole-page columns, so they cross the page in seconds, not minutes. */
+  longSpeed: 2,
+  /** Px between one streak's head and the next in the same whole-page column, so any screen of any page has rain. */
+  longPeriod: [1000, 1800],
+  /** Marks the element whose height the short columns fall through (the home section). */
+  homeSelector: '[data-rain-home]',
   /** Chance per frame that a column past the bottom restarts at the top. */
   resetChance: 0.06,
-  /** Frames pre-drawn into the single static frame shown under reduced motion. */
-  staticFrames: 90,
   /** Characters the rain picks from: digits, half-width Katakana and symbols. */
   glyphs: '0123456789ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ+-=*:<>[]{}|/\\#',
   /** The leading character of each column is white with a soft glow; the trail behind it is green. */
