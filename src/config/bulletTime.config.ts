@@ -4,7 +4,14 @@ export const BULLET_TIME = {
   /** After the last cluster: time for the last block to type (about 4s) and to be read before the clusters come back. */
   respawnDelayMs: 15000,
   /** Faster than the home terminal: the visitor is clicking through. */
-  typing: { startDelayMs: 0, charDelayMs: 75, lineDelayMs: 250, outputDelayMs: 30 },
+  typing: {
+    startDelayMs: 0,
+    charDelayMs: 75,
+    lineDelayMs: 250,
+    outputDelayMs: 30,
+    /** A password is typed slowly. */
+    slowCharDelayMs: 160,
+  },
   /** Fraction of the drift cycle a bullet starts at, so none move in sync. */
   maxStartProgress: 0.9,
   pulseScale: 1.35,

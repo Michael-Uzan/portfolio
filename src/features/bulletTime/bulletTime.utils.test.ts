@@ -8,6 +8,7 @@ import {
   outputLineIndexes,
   respawn,
   stopBullet,
+  typedInputLineIndexes,
 } from './bulletTime.utils';
 
 const initial = createInitialState(introBlock);
@@ -80,5 +81,21 @@ describe('isMaskedLine', () => {
 
   it.each(['', 'a*', '$ sudo', '2 * 3'])('does not treat "%s" as masked', (line) => {
     expect(isMaskedLine(line)).toBe(false);
+  });
+});
+
+describe('typed input lines', () => {
+  it('marks the masked lines, which the visitor "types"', () => {
+    expect(typedInputLineIndexes(['$ sudo', 'password:', '****', 'ok'])).toEqual(new Set([2]));
+  });
+
+  it('marks nothing when there is no masked line', () => {
+    expect(typedInputLineIndexes(['$ ls', 'a', 'b'])).toEqual(new Set());
+  });
+
+  it('is left out of the instant output lines', () => {
+    const lines = ['$ sudo', 'password:', '****', 'ok', '', 'closing'];
+
+    expect(outputLineIndexes(lines, '$ ')).toEqual(new Set([1, 3, 4]));
   });
 });

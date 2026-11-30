@@ -3,7 +3,7 @@ import { useTypewriter } from '@/components/Terminal/useTypewriter';
 import { BULLET_TERMINAL, BULLET_TIME } from '@/config/bulletTime.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { TerminalBlock } from '@/types/bulletTime.types';
-import { isMaskedLine, outputLineIndexes } from './bulletTime.utils';
+import { isMaskedLine, outputLineIndexes, typedInputLineIndexes } from './bulletTime.utils';
 import { TerminalLine } from './TerminalLine';
 
 interface BulletTimeTerminalProps {
@@ -13,11 +13,14 @@ interface BulletTimeTerminalProps {
 /** Types one block. Remount it (new `key`) to type the next block from scratch. */
 export const BulletTimeTerminal = ({ block }: BulletTimeTerminalProps) => {
   const reducedMotion = usePrefersReducedMotion();
-  const instantLines = useMemo(
-    () => outputLineIndexes(block.lines, BULLET_TERMINAL.prompt),
+  const lineModes = useMemo(
+    () => ({
+      instantLines: outputLineIndexes(block.lines, BULLET_TERMINAL.prompt),
+      slowLines: typedInputLineIndexes(block.lines),
+    }),
     [block.lines],
   );
-  const { lines } = useTypewriter(block.lines, BULLET_TIME.typing, !reducedMotion, instantLines);
+  const { lines } = useTypewriter(block.lines, BULLET_TIME.typing, !reducedMotion, lineModes);
   const lastIndex = lines.length - 1;
 
   return (
