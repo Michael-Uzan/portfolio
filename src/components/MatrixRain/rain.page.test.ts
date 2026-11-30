@@ -39,16 +39,26 @@ function rainFor(seed: number) {
 describe('pickEvenly', () => {
   it.each(SEEDS)('picks the rounded ratio, one per equal slice (seed %d)', (seed) => {
     const count = 90;
-    const picks = [...pickEvenly(count, longRatio, createSeededRandom(seed))];
+    const picks = [...pickEvenly(count, longRatio, 1, createSeededRandom(seed))];
     expect(picks).toHaveLength(Math.round(count * longRatio));
     picks.forEach((pick, k) => {
       expect(pick).toBeGreaterThanOrEqual(Math.floor((k * count) / picks.length));
       expect(pick).toBeLessThan(Math.floor(((k + 1) * count) / picks.length));
     });
   });
+
+  it('picks at least `min` when the ratio would give fewer, never more than count', () => {
+    expect(pickEvenly(25, 0.04, 3, createSeededRandom(1)).size).toBe(3);
+    expect(pickEvenly(2, 0.04, 3, createSeededRandom(1)).size).toBe(2);
+  });
 });
 
 describe('createRain long columns', () => {
+  it.each(SEEDS)('gives a phone-width screen at least longMin long columns (seed %d)', (seed) => {
+    const { columns } = createRain({ width: 390, home: HOME, random: createSeededRandom(seed) });
+    expect(columns.filter((c) => c.long).length).toBeGreaterThanOrEqual(MATRIX_RAIN.longMin);
+  });
+
   it.each(SEEDS)('makes about longRatio of the columns long (seed %d)', (seed) => {
     const { columns } = rainFor(seed);
     const share = columns.filter((c) => c.long).length / columns.length;
@@ -88,6 +98,17 @@ describe('createRain long columns', () => {
       expect(c.y * c.fontSize).toBeLessThanOrEqual(HOME);
       expect(c.glyphs).toHaveLength(trailLength);
     }
+  });
+
+  it('dims long columns more on mobile widths than on desktop', () => {
+    const maxLongAlpha = (width: number) =>
+      Math.max(
+        ...createRain({ width, home: HOME, random: createSeededRandom(5) })
+          .columns.filter((c) => c.long)
+          .map((c) => c.alpha / MATRIX_RAIN.depths[c.depth].alpha[1]),
+      );
+    expect(maxLongAlpha(390)).toBeLessThanOrEqual(MATRIX_RAIN.longAlphaMobile);
+    expect(maxLongAlpha(1440)).toBeGreaterThan(MATRIX_RAIN.longAlphaMobile);
   });
 
   it('dims long columns', () => {
