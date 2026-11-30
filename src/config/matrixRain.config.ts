@@ -8,6 +8,10 @@ export const MATRIX_RAIN = {
   longRatio: 0.25,
   /** Opacity multiplier for whole-page columns so text scrolling over them stays readable. */
   longAlpha: 0.7,
+  /** Trail length of whole-page columns in px (rows = this / font size), so one streak reads as a long line. */
+  longTrail: 800,
+  /** Speed multiplier for whole-page columns, so they cross the page in seconds, not minutes. */
+  longSpeed: 2.5,
   /** Marks the element whose height the short columns fall through (the home section). */
   homeSelector: '[data-rain-home]',
   /** Chance per frame that a column past the bottom restarts at the top. */

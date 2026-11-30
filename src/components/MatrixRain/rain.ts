@@ -11,7 +11,8 @@ import type {
   StepRainOptions,
 } from './MatrixRain.types';
 
-const { depths, cluster, glyphs, longAlpha, longRatio, trailLength } = MATRIX_RAIN;
+const { depths, cluster, glyphs, longAlpha, longRatio, longSpeed, longTrail, trailLength } =
+  MATRIX_RAIN;
 const DEPTH_ORDER: Record<RainDepth, number> = { far: 0, mid: 1, near: 2 };
 /** Split once: every step may pick a glyph and Katakana are multi-byte. */
 const GLYPHS = Array.from(glyphs);
@@ -69,8 +70,19 @@ export function pickEvenly(
   return chosen;
 }
 
-function randomTrail(random: Random): string[] {
-  return Array.from({ length: trailLength }, () => randomGlyph(GLYPHS, random));
+function randomTrail(length: number, random: Random): string[] {
+  return Array.from({ length }, () => randomGlyph(GLYPHS, random));
+}
+
+/** 0..count-1 in random order (Fisher-Yates). */
+function shuffledSlots(count: number, random: Random): number[] {
+  const slots = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [slots[i], slots[j]] = [slots[j] ?? 0, slots[i] ?? 0];
+  }
+
+  return slots;
 }
 
 /** Lays out clustered columns, each with its depth's size, a start row, speed, opacity and a full trail. */
@@ -82,20 +94,26 @@ export function createRain({
 }: CreateRainOptions): RainState {
   const layout = layoutColumns(width, random);
   const longIndexes = pickEvenly(layout.length, longRatio, random);
+  // Long columns start in equal slices of the page height, in shuffled order so height doesn't track x.
+  const slots = shuffledSlots(longIndexes.size, random);
+  let longCount = 0;
   const columns: RainColumn[] = layout.map(({ x, depth }, index) => {
     const preset = depths[depth];
     const long = longIndexes.has(index);
     const bound = long ? page : home;
+    const startPx = long
+      ? (((slots[longCount++] ?? 0) + random()) / slots.length) * page
+      : random() * bound;
 
     return {
       x,
       depth,
       fontSize: preset.fontSize,
-      y: random() * (bound / preset.fontSize),
+      y: startPx / preset.fontSize,
       bound,
       long,
-      glyphs: randomTrail(random),
-      speed: between(preset.speed, random),
+      glyphs: randomTrail(long ? Math.round(longTrail / preset.fontSize) : trailLength, random),
+      speed: between(preset.speed, random) * (long ? longSpeed : 1),
       alpha: between(preset.alpha, random) * (long ? longAlpha : 1),
     };
   });
@@ -126,7 +144,7 @@ export function stepRain(
       }
       const fresh = Array.from({ length: rows }, () => randomGlyph(GLYPHS, random));
 
-      return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, trailLength) };
+      return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, column.glyphs.length) };
     }),
   };
 }

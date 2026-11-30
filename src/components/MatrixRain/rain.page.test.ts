@@ -5,7 +5,7 @@ import type { RainColumn } from './MatrixRain.types';
 import { createRain, pickEvenly, rebound, stepRain } from './rain';
 import { drawFrame } from './rain.utils';
 
-const { longRatio, trailLength } = MATRIX_RAIN;
+const { longRatio, longTrail, trailLength } = MATRIX_RAIN;
 const SEEDS = Array.from({ length: 25 }, (_, i) => i + 1);
 const WIDTH = 1280;
 const HOME = 800;
@@ -84,8 +84,37 @@ describe('createRain long columns', () => {
     });
     for (const c of columns) {
       expect(c.y * c.fontSize).toBeLessThanOrEqual(c.bound);
-      expect(c.glyphs).toHaveLength(trailLength);
+      expect(c.glyphs).toHaveLength(c.long ? Math.round(longTrail / c.fontSize) : trailLength);
     }
+  });
+
+  it.each(SEEDS)(
+    'gives long columns the same trail length in px at every depth (seed %d)',
+    (seed) => {
+      const { columns } = createRain({
+        width: WIDTH,
+        home: HOME,
+        page: PAGE,
+        random: createSeededRandom(seed),
+      });
+      for (const c of columns.filter((col) => col.long)) {
+        expect(Math.abs(c.glyphs.length * c.fontSize - longTrail)).toBeLessThanOrEqual(
+          c.fontSize / 2,
+        );
+      }
+    },
+  );
+
+  it.each(SEEDS)('starts long columns one per equal slice of the page height (seed %d)', (seed) => {
+    const { columns } = createRain({
+      width: WIDTH,
+      home: HOME,
+      page: PAGE,
+      random: createSeededRandom(seed),
+    });
+    const long = columns.filter((c) => c.long);
+    const slices = long.map((c) => Math.floor(((c.y * c.fontSize) / PAGE) * long.length));
+    expect(new Set(slices).size).toBe(long.length);
   });
 
   it('dims long columns', () => {
@@ -115,6 +144,15 @@ describe('stepRain', () => {
     expect(next.columns[0]?.glyphs).toHaveLength(trailLength);
     expect(next.columns[0]?.glyphs.slice(1)).toEqual(Array(trailLength - 1).fill('0'));
     expect(next.columns[0]?.glyphs[0]).not.toBe('');
+  });
+
+  it('keeps a long column at its own trail length as it falls', () => {
+    const glyphs = Array<string>(50).fill('0');
+    const next = stepRain(
+      { columns: [column({ long: true, y: 1.8, speed: 1.5, glyphs })] },
+      { resetChance: 0.1, random: () => 0.5 },
+    );
+    expect(next.columns[0]?.glyphs).toHaveLength(50);
   });
 
   it('keeps glyphs while the head stays in the same row', () => {

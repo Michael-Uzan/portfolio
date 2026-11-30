@@ -102,8 +102,9 @@ describe('createRain', () => {
       for (const column of columns) {
         const preset = depths[column.depth];
         expect(column.fontSize).toBe(preset.fontSize);
-        expect(column.speed).toBeGreaterThanOrEqual(preset.speed[0]);
-        expect(column.speed).toBeLessThanOrEqual(preset.speed[1]);
+        const boost = column.long ? MATRIX_RAIN.longSpeed : 1;
+        expect(column.speed).toBeGreaterThanOrEqual(preset.speed[0] * boost);
+        expect(column.speed).toBeLessThanOrEqual(preset.speed[1] * boost);
         expect(column.alpha).toBeGreaterThanOrEqual(
           preset.alpha[0] * (column.long ? MATRIX_RAIN.longAlpha : 1),
         );

@@ -1,7 +1,7 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { CanvasSize, RainState } from './MatrixRain.types';
 
-const { headColor, headGlow, trailColor, trailLength } = MATRIX_RAIN;
+const { headColor, headGlow, trailColor } = MATRIX_RAIN;
 const FONT_FAMILY = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 /**
@@ -19,8 +19,9 @@ export function drawFrame(
   let font = 0;
   for (const column of rain.columns) {
     const { fontSize } = column;
+    const length = column.glyphs.length;
     const headY = Math.floor(column.y) * fontSize - scrollY;
-    if (headY < -fontSize || headY - trailLength * fontSize > height) {
+    if (headY < -fontSize || headY - length * fontSize > height) {
       continue;
     }
     // Columns are sorted by depth, so the font only changes a few times per frame.
@@ -35,7 +36,7 @@ export function drawFrame(
       if (y + fontSize < 0 || y > height) {
         continue;
       }
-      ctx.globalAlpha = column.alpha * (1 - i / trailLength);
+      ctx.globalAlpha = column.alpha * (1 - i / length);
       ctx.fillText(column.glyphs[i] ?? '', column.x, y);
     }
     ctx.globalAlpha = column.alpha;
