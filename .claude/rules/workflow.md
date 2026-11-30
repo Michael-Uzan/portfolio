@@ -14,8 +14,11 @@
 4. Before asking to commit: `pnpm lint && pnpm typecheck && pnpm test`.
    UI or animation changes: also `pnpm build && pnpm test:e2e`.
 5. **Show the result first** (dev server or screenshot) and wait for approval. Never commit or push before the user has seen it; iterate locally so there are no "commit X, then revert X" pairs.
-6. After approval: commit (Conventional Commits, never skip the pre-commit hook), push, open the PR.
-7. Never merge. The user merges; CI must be green.
+6. Before committing: check the diff against `CLAUDE.md` and `.claude/rules/`. Update anything it made
+   wrong, delete what's stale or already enforced by code/ESLint, and add a rule only if it would have
+   prevented a real mistake in this PR.
+7. After approval: commit (Conventional Commits, never skip the pre-commit hook), push, open the PR.
+8. Never merge. The user merges; CI must be green.
 
 ## Pull requests
 
@@ -25,7 +28,8 @@ gh pr create --base main --title "<type>: <summary>" --body "<body>"
 ```
 
 - Title: Conventional Commit style.
-- Body: 1-3 short bullets on what changed, then one `Verified:` line (lint, typecheck, tests, e2e). No essays, no template headings.
+- Body: 1-3 short bullets on what changed, a `.claude:` line (what changed there, or "no changes needed"),
+  then one `Verified:` line (lint, typecheck, tests, e2e). No essays, no template headings.
 
 ## Do
 
