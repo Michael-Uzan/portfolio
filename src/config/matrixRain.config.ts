@@ -5,9 +5,9 @@ export const MATRIX_RAIN = {
   /** Glyphs kept behind each head; they fade out linearly down the trail. */
   trailLength: 18,
   /** Share of columns that keep falling down the whole page instead of stopping at the home section. */
-  longRatio: 0.15,
+  longRatio: 0.25,
   /** Opacity multiplier for whole-page columns so text scrolling over them stays readable. */
-  longAlpha: 0.5,
+  longAlpha: 0.7,
   /** Marks the element whose height the short columns fall through (the home section). */
   homeSelector: '[data-rain-home]',
   /** Chance per frame that a column past the bottom restarts at the top. */
