@@ -1,15 +1,31 @@
 # Workflow
 
-1. Branch from `main`: `feat/…`, `fix/…`, `chore/…`, `refactor/…`.
+## Branches
+
+- **Never commit or push to `main`.** Every change lives on a branch cut from `origin/main`.
+- Names: `feat/<topic>`, `fix/<topic>`, `chore/<topic>`, `refactor/<topic>`, `docs/<topic>`. kebab-case, short.
+- Breaking change: same prefix, plus `!` in the commit and PR title (`feat!: …`).
+
+## Process
+
+1. When asked to build something: say what you will do, get a yes, then create the branch.
 2. Non-trivial work: spec in `docs/superpowers/specs/`, plan in `docs/superpowers/plans/`.
 3. Write the failing test first for logic (utils, hooks, schemas).
-4. Before committing: `pnpm lint && pnpm typecheck && pnpm test`.
+4. Before asking to commit: `pnpm lint && pnpm typecheck && pnpm test`.
    UI or animation changes: also `pnpm build && pnpm test:e2e`.
-5. Commit with Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`).
-   Never skip the pre-commit hook.
-6. Open a PR to `main`; CI must be green before merge.
+5. **Show the result first** (dev server or screenshot) and wait for approval. Never commit or push before the user has seen it; iterate locally so there are no "commit X, then revert X" pairs.
+6. After approval: commit (Conventional Commits, never skip the pre-commit hook), push, open the PR.
+7. Never merge. The user merges; CI must be green.
 
-A PostToolUse hook runs `eslint --fix` after every Edit/Write on `.ts(x)`; re-read a file before editing it again. Requires `jq`.
+## Pull requests
+
+```
+git push -u origin <branch>
+gh pr create --base main --title "<type>: <summary>" --body "<body>"
+```
+
+- Title: Conventional Commit style.
+- Body: 1-3 short bullets on what changed, then one `Verified:` line (lint, typecheck, tests, e2e). No essays, no template headings.
 
 ## Do
 
@@ -23,3 +39,5 @@ A PostToolUse hook runs `eslint --fix` after every Edit/Write on `.ts(x)`; re-re
 - Don't hard-code tuning numbers in components — put them in `config/`.
 - Don't put types, consts or utils in a component file (Props excepted).
 - Don't use `eslint-disable` without a comment saying why.
+
+A PostToolUse hook runs `eslint --fix` after every Edit/Write on `.ts(x)`; re-read a file before editing it again. Requires `jq`.
