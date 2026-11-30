@@ -16,7 +16,7 @@ export const ProfilePhoto = () => {
         alt={`Portrait of ${profile.name}, rendered as green matrix code`}
         fetchPriority="high"
         decoding="async"
-        className="size-full object-cover brightness-[2.2] contrast-110"
+        className="size-full translate-x-[4%] scale-110 object-cover brightness-[2.2] contrast-110"
       />
     </div>
   );

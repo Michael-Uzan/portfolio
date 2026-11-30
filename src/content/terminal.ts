@@ -18,3 +18,6 @@ export const terminalLines: TerminalLines = [
   // 'react  typescript  node  agents  rag',
   // '> sudo hire michael',
 ];
+
+/** Phrases shown in white inside the terminal. */
+export const terminalHighlights: readonly string[] = ['white rabbit'];

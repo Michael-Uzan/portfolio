@@ -14,3 +14,8 @@ export interface TypewriterStep {
   /** How long to wait before applying this step. */
   delayMs: number;
 }
+
+export interface TextSegment {
+  text: string;
+  highlight: boolean;
+}
