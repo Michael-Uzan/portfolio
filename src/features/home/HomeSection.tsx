@@ -1,7 +1,7 @@
 import { MatrixRain } from '@/components/MatrixRain';
 import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
-import { terminalHighlights, terminalLines } from '@/content/terminal';
+import { terminalLines } from '@/content/terminal';
 import { HomeLinks } from './HomeLinks';
 import { HomeScrollCue } from './HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
@@ -33,7 +33,7 @@ export const HomeSection = () => {
       <Terminal
         lines={terminalLines}
         label="Message from the Matrix"
-        highlights={terminalHighlights}
+
         className="w-full max-w-xl"
       />
       <HomeScrollCue />

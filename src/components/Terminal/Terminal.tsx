@@ -1,34 +1,18 @@
 import { TERMINAL } from '@/config/terminal.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
-import { splitHighlights } from './Terminal.utils';
 import { useTypewriter } from './useTypewriter';
 
 interface TerminalProps {
   lines: readonly string[];
   /** Accessible name for the region. */
   label: string;
-  /** Phrases rendered white. */
-  highlights?: readonly string[];
   className?: string;
 }
 
-const renderSegments = (line: string, highlights: readonly string[]) => {
-  return splitHighlights(line, highlights).map((segment, index) =>
-    segment.highlight ? (
-      <span key={index} className="text-white text-glow">
-        {segment.text}
-      </span>
-    ) : (
-      segment.text
-    ),
-  );
-};
-
-export const Terminal = ({ lines, label, highlights = [], className }: TerminalProps) => {
+export const Terminal = ({ lines, label, className }: TerminalProps) => {
   const reducedMotion = usePrefersReducedMotion();
   const { lines: typed } = useTypewriter(lines, TERMINAL, !reducedMotion);
-  const render = (line: string) => renderSegments(line, highlights);
   const lastIndex = typed.length - 1;
 
   return (
@@ -48,14 +32,14 @@ export const Terminal = ({ lines, label, highlights = [], className }: TerminalP
         <div className="invisible col-start-1 row-start-1">
           {lines.map((line, index) => (
             <p key={index} className="min-h-[1lh] whitespace-pre-wrap">
-              {render(line)}
+              {line}
             </p>
           ))}
         </div>
         <div data-testid="terminal-visible" className="col-start-1 row-start-1">
           {typed.map((line, index) => (
             <p key={index} className="min-h-[1lh] whitespace-pre-wrap">
-              {render(line)}
+              {line}
               {index === lastIndex && (
                 <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] bg-matrix" />
               )}
