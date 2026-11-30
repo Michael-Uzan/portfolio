@@ -17,6 +17,11 @@ export interface RainColumn {
   period: number;
   /** Seeds a long column's per-row glyphs, which are stateless so every repeat looks the same. */
   seed: number;
+  /** How many times a long column has wrapped; streak ids subtract it so a streak keeps its id as it falls. */
+  wraps: number;
+  /** Strip of the width (px) a long column's streaks land in, each at its own random spot. 0 width when short. */
+  laneFrom: number;
+  laneWidth: number;
   /** Glyphs behind (and including) each head. */
   trail: number;
   /** A short column's glyphs, head first; glyph `i` sits `i` rows above the head. Empty when `long`. */

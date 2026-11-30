@@ -87,11 +87,27 @@ function randomTrail(length: number, random: Random): string[] {
   return Array.from({ length }, () => randomGlyph(GLYPHS, random));
 }
 
+/** Stable number in [0, 1) for a seed and an integer: the same pair always gives the same value. */
+function hash01(seed: number, n: number): number {
+  const mixed = Math.imul(seed ^ Math.imul(n, 0x9e3779b1), 0x85ebca6b);
+
+  return ((mixed ^ (mixed >>> 15)) >>> 0) / 2 ** 32;
+}
+
 /** Stable glyph for a row of a long column: the same seed and row always give the same character. */
 export function glyphAt(seed: number, row: number): string {
-  const mixed = Math.imul(seed ^ Math.imul(row, 0x9e3779b1), 0x85ebca6b);
+  return GLYPHS[Math.floor(hash01(seed, row) * GLYPHS.length)] ?? '';
+}
 
-  return GLYPHS[((mixed ^ (mixed >>> 15)) >>> 0) % GLYPHS.length] ?? '';
+/** x of one streak of a column: a stable random spot inside a long column's lane, or a short column's own x. */
+export function streakX(column: RainColumn, streak: number): number {
+  if (!column.long) {
+    return column.x;
+  }
+  const room = Math.max(0, column.laneWidth - column.fontSize);
+
+  // Salted so a streak's spot doesn't track the glyph on the row with the same number.
+  return column.laneFrom + Math.floor(hash01(column.seed ^ 0x5bd1e995, streak) * room);
 }
 
 /** Lays out clustered columns, each with its depth's size, a start row, speed, opacity and trail. */
@@ -99,9 +115,13 @@ export function createRain({ width, home, random = Math.random }: CreateRainOpti
   const layout = layoutColumns(width, random);
   const longIndexes = pickEvenly(layout.length, longRatio, longMin, random);
   const longDim = width < DESKTOP_MIN_WIDTH ? longAlphaMobile : longAlpha;
+  // Layout runs left to right, so the n-th long column gets the n-th equal strip of the width.
+  const laneWidth = width / Math.max(1, longIndexes.size);
+  let lanes = 0;
   const columns: RainColumn[] = layout.map(({ x, depth }, index) => {
     const preset = depths[depth];
     const long = longIndexes.has(index);
+    const laneFrom = long ? lanes++ * laneWidth : 0;
     const period = long ? between(longPeriod, random) : 0;
     const trail = long ? Math.round(longTrail / preset.fontSize) : trailLength;
 
@@ -114,6 +134,9 @@ export function createRain({ width, home, random = Math.random }: CreateRainOpti
       long,
       period,
       seed: Math.floor(random() * 2 ** 31),
+      wraps: 0,
+      laneFrom,
+      laneWidth: long ? laneWidth : 0,
       trail,
       glyphs: long ? [] : randomTrail(trail, random),
       speed: between(preset.speed, random) * (long ? longSpeed : 1),
@@ -144,7 +167,11 @@ export function stepRain(
         const y = column.y + column.speed;
         const periodRows = column.period / column.fontSize;
 
-        return { ...column, y: y >= periodRows ? y - periodRows : y };
+        if (y < periodRows) {
+          return { ...column, y };
+        }
+
+        return { ...column, y: y - periodRows, wraps: column.wraps + 1 };
       }
       if (column.y * column.fontSize > column.bound && random() < resetChance) {
         return { ...column, y: 0 };
