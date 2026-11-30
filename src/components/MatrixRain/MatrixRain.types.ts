@@ -58,8 +58,3 @@ export interface StepRainOptions {
   resetChance: number;
   random?: Random;
 }
-
-export interface CanvasSize {
-  width: number;
-  height: number;
-}

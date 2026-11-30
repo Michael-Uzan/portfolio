@@ -1,7 +1,9 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
-import type { CanvasSize, RainState } from './MatrixRain.types';
+import type { CanvasSize } from '@/types/canvas.types';
+import { resizeCanvas } from '@/utils/canvas.utils';
+import type { RainState } from './MatrixRain.types';
 import { createRain, rebound, stepRain } from './rain';
-import { drawFrame, measureBounds, resizeCanvas } from './rain.utils';
+import { drawFrame, measureBounds } from './rain.utils';
 
 const { fps, resetChance } = MATRIX_RAIN;
 const FRAME_MS = 1000 / fps;

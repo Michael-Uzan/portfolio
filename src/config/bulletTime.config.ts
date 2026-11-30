@@ -28,7 +28,44 @@ export const BULLET_TIME = {
 export const BULLET_TERMINAL = { prompt: '$ ', maxLines: 8, maxLineChars: 32 } as const;
 
 /** Intrinsic size of the Neo background, reserved up front so the page never shifts. */
-export const NEO_IMAGE = { width: 3456, height: 2593 } as const;
+export const NEO_IMAGE = {
+  width: 3456,
+  height: 2593,
+  /** Share of the image height that fades to black at the top and at the bottom, so no section has a hard edge. */
+  fadePct: 22,
+} as const;
+
+/**
+ * Scroll-driven "decode": rain falls through black, and a soft curtain over Neo pulls down behind it.
+ * `delay` and `span` are fractions of scroll progress; max delay + max span is 1, so every column is clear at the end.
+ */
+export const NEO_DECODE = {
+  columnWidthPx: 18,
+  fontSizePx: 16,
+  /** Trail length per column, in glyphs; varied so the heads never line up. */
+  trailRows: [6, 14],
+  /** Glyphs kept per column; the trail cycles through them as it falls. */
+  glyphCount: 16,
+  delay: [0, 0.3],
+  span: [0.55, 0.7],
+  /** Columns average their timing with this many neighbours each side, so the edge is a slow wave, not a barcode. */
+  smoothRadius: 6,
+  /** Height of the curtain's soft edge, as a share of the section height. */
+  featherRatio: 0.35,
+  /** How far each rain head runs ahead of its curtain edge (px), so Neo only shows where rain has passed. */
+  leadPx: [60, 240],
+  /** Trails fade in over this many px below the section top, so they never form a line there. */
+  topFadePx: 160,
+  coverColor: '#000000',
+  /** ScrollTrigger: starts as the section enters and runs a quarter screen past its top, so the decode takes its time. */
+  start: 'top bottom',
+  end: 'top -25%',
+  scrub: 0.8,
+  /** The bullets fade in over this range, once Neo is mostly decoded; fully shown when the section reaches the top. */
+  bulletsStart: 'top 35%',
+  bulletsEnd: 'top top',
+  seed: 1999,
+} as const;
 
 /** Group size and the look of the dots inside. Ranges are [min, max]. */
 export const BULLET_GROUP = {

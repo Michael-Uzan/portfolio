@@ -29,6 +29,7 @@ export const MATRIX_RAIN = {
   /** Blur radius (px) of the leading character's glow; 0 turns it off. */
   headGlow: 8,
   trailColor: '#4ade80',
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   /** Depth layers: far columns are small, slow and dim; near ones big, fast and bright. Speed is rows per frame. */
   depths: {
     far: { fontSize: 10, speed: [0.3, 0.5], alpha: [0.35, 0.6] },
