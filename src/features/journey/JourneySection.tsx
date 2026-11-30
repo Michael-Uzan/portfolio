@@ -68,45 +68,48 @@ export const JourneySection = () => {
         <span className="text-6xl md:text-9xl">Evolution</span>
       </h2>
 
-      <div
-        ref={sceneRef}
-        className={pinned ? 'absolute inset-y-0 left-0' : 'relative mx-auto mt-8'}
-        style={{ width: geometry.width, height: geometry.height }}
-      >
-        <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} rabbitRef={rabbitRef} />
-        {/* Explicit role: Tailwind's list reset makes Safari/VoiceOver drop list semantics. */}
-        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
-        <ol role="list" aria-label="Career milestones">
-          {journey.map((station, index) => {
-            const point = geometry.points[index];
-            if (!point) {
-              return null;
-            }
+      {/* Unpinned: the sticky card's containing block starts below the title, so it never shows above it. */}
+      <div className={pinned ? 'contents' : 'relative'}>
+        <div
+          ref={sceneRef}
+          className={pinned ? 'absolute inset-y-0 left-0' : 'relative mx-auto mt-8'}
+          style={{ width: geometry.width, height: geometry.height }}
+        >
+          <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} rabbitRef={rabbitRef} />
+          {/* Explicit role: Tailwind's list reset makes Safari/VoiceOver drop list semantics. */}
+          {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+          <ol role="list" aria-label="Career milestones">
+            {journey.map((station, index) => {
+              const point = geometry.points[index];
+              if (!point) {
+                return null;
+              }
 
-            return (
-              <Station
-                key={station.id}
-                station={station}
-                point={point}
-                isActive={index === activeIndex}
-                isReached={reducedMotion || index <= activeIndex}
-                onSelect={() => {
-                  if (!scrollToStation(index)) {
-                    setActiveIndex(index);
-                  }
-                }}
-              />
-            );
-          })}
-        </ol>
+              return (
+                <Station
+                  key={station.id}
+                  station={station}
+                  point={point}
+                  isActive={index === activeIndex}
+                  isReached={reducedMotion || index <= activeIndex}
+                  onSelect={() => {
+                    if (!scrollToStation(index)) {
+                      setActiveIndex(index);
+                    }
+                  }}
+                />
+              );
+            })}
+          </ol>
+        </div>
+
+        {activeStation ? (
+          <StationCard
+            station={activeStation}
+            className={pinned ? 'absolute right-8 bottom-8' : 'sticky bottom-4 mx-4'}
+          />
+        ) : null}
       </div>
-
-      {activeStation ? (
-        <StationCard
-          station={activeStation}
-          className={pinned ? 'absolute right-8 bottom-8' : 'sticky bottom-4 mx-4'}
-        />
-      ) : null}
     </section>
   );
 };
