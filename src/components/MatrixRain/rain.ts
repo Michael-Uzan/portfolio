@@ -16,6 +16,7 @@ const {
   cluster,
   glyphs,
   longAlpha,
+  longMin,
   longPeriod,
   longRatio,
   longSpeed,
@@ -60,15 +61,16 @@ export function layoutColumns(width: number, random: Random = Math.random): Layo
 }
 
 /**
- * Picks `ratio` of the columns, one at random from each equal slice of the left-to-right order,
- * so the picks spread across the whole width instead of clumping.
+ * Picks `ratio` of the columns (at least `min`), one at random from each equal slice of the
+ * left-to-right order, so the picks spread across the whole width instead of clumping.
  */
 export function pickEvenly(
   count: number,
   ratio: number,
+  min: number,
   random: Random = Math.random,
 ): Set<number> {
-  const picks = Math.round(count * ratio);
+  const picks = Math.min(count, Math.max(min, Math.round(count * ratio)));
   const chosen = new Set<number>();
   for (let k = 0; k < picks; k++) {
     const from = Math.floor((k * count) / picks);
@@ -93,7 +95,7 @@ export function glyphAt(seed: number, row: number): string {
 /** Lays out clustered columns, each with its depth's size, a start row, speed, opacity and trail. */
 export function createRain({ width, home, random = Math.random }: CreateRainOptions): RainState {
   const layout = layoutColumns(width, random);
-  const longIndexes = pickEvenly(layout.length, longRatio, random);
+  const longIndexes = pickEvenly(layout.length, longRatio, longMin, random);
   const columns: RainColumn[] = layout.map(({ x, depth }, index) => {
     const preset = depths[depth];
     const long = longIndexes.has(index);

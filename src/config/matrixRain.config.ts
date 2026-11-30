@@ -6,6 +6,8 @@ export const MATRIX_RAIN = {
   trailLength: 18,
   /** Share of columns that keep falling down the whole page instead of stopping at the home section. */
   longRatio: 0.074,
+  /** Fewest whole-page columns on any screen, so a phone (≈25 columns) still gets a few. */
+  longMin: 3,
   /** Opacity multiplier for whole-page columns so text scrolling over them stays readable. */
   longAlpha: 0.32,
   /** Trail length of whole-page columns in px (rows = this / font size), so one streak reads as a long line. */
