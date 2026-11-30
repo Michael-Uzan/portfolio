@@ -98,7 +98,7 @@ describe('createRain', () => {
   it.each(SEEDS)(
     'gives every column the size of its depth and speed/alpha inside its ranges (seed %d)',
     (seed) => {
-      const { columns } = createRain({ width: 800, home: 600, page: 3000, random: seeded(seed) });
+      const { columns } = createRain({ width: 800, home: 600, random: seeded(seed) });
       for (const column of columns) {
         const preset = depths[column.depth];
         expect(column.fontSize).toBe(preset.fontSize);
@@ -114,13 +114,13 @@ describe('createRain', () => {
   );
 
   it('varies opacity between columns of the same depth', () => {
-    const { columns } = createRain({ width: 1280, home: 600, page: 3000, random: seeded(7) });
+    const { columns } = createRain({ width: 1280, home: 600, random: seeded(7) });
     const midAlphas = new Set(columns.filter((c) => c.depth === 'mid').map((c) => c.alpha));
     expect(midAlphas.size).toBeGreaterThan(3);
   });
 
   it('orders columns far → mid → near so nearer digits paint on top', () => {
-    const { columns } = createRain({ width: 1280, home: 600, page: 3000, random: seeded(3) });
+    const { columns } = createRain({ width: 1280, home: 600, random: seeded(3) });
     const order: Record<RainDepth, number> = { far: 0, mid: 1, near: 2 };
     const ranks = columns.map((column) => order[column.depth]);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));

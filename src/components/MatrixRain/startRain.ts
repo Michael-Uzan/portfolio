@@ -29,7 +29,7 @@ export function startRain(
     const width = size.width;
     size = resizeCanvas(canvas, ctx);
     const bounds = measureBounds();
-    // A taller page (e.g. the pinned journey spacer mounting) keeps the drops where they are.
+    // A resized home section keeps the drops where they are; only the width rebuilds the rain.
     rain =
       size.width === width ? rebound(rain, bounds) : createRain({ width: size.width, ...bounds });
     if (reducedMotion) {
@@ -54,7 +54,7 @@ export function startRain(
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
-  // The canvas is viewport-sized, so only the body notices the page growing taller.
+  // The canvas is viewport-sized, so the body is what notices the home section resizing.
   resizeObserver.observe(document.body);
   resize();
   if (reducedMotion) {

@@ -9,11 +9,17 @@ export interface RainColumn {
   depth: RainDepth;
   fontSize: number;
   y: number;
-  /** Page-space px below which the column may restart: the home height, or the page height if `long`. */
+  /** Page-space px below which a short column may restart (the home height). Unused when `long`. */
   bound: number;
-  /** Keeps falling past the home section, down the whole page. */
+  /** Runs the whole page: a repeating stream with a new head every `period` px, however tall the page. */
   long: boolean;
-  /** Glyphs of the stream, head first; glyph `i` sits `i` rows above the head. */
+  /** Px between heads of a long column; 0 for short columns. */
+  period: number;
+  /** Seeds a long column's per-row glyphs, which are stateless so every repeat looks the same. */
+  seed: number;
+  /** Glyphs behind (and including) each head. */
+  trail: number;
+  /** A short column's glyphs, head first; glyph `i` sits `i` rows above the head. Empty when `long`. */
   glyphs: string[];
   /** Rows advanced per frame. */
   speed: number;
@@ -26,12 +32,10 @@ export interface RainState {
   columns: RainColumn[];
 }
 
-/** Page-space heights (px) the columns fall through. */
+/** Page-space height (px) the short columns fall through. */
 export interface RainBounds {
   /** Where the short columns restart. */
   home: number;
-  /** Where the long columns restart. */
-  page: number;
 }
 
 export interface LayoutColumn {

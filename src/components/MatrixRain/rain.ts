@@ -11,8 +11,17 @@ import type {
   StepRainOptions,
 } from './MatrixRain.types';
 
-const { depths, cluster, glyphs, longAlpha, longRatio, longSpeed, longTrail, trailLength } =
-  MATRIX_RAIN;
+const {
+  depths,
+  cluster,
+  glyphs,
+  longAlpha,
+  longPeriod,
+  longRatio,
+  longSpeed,
+  longTrail,
+  trailLength,
+} = MATRIX_RAIN;
 const DEPTH_ORDER: Record<RainDepth, number> = { far: 0, mid: 1, near: 2 };
 /** Split once: every step may pick a glyph and Katakana are multi-byte. */
 const GLYPHS = Array.from(glyphs);
@@ -74,45 +83,34 @@ function randomTrail(length: number, random: Random): string[] {
   return Array.from({ length }, () => randomGlyph(GLYPHS, random));
 }
 
-/** 0..count-1 in random order (Fisher-Yates). */
-function shuffledSlots(count: number, random: Random): number[] {
-  const slots = Array.from({ length: count }, (_, i) => i);
-  for (let i = count - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [slots[i], slots[j]] = [slots[j] ?? 0, slots[i] ?? 0];
-  }
+/** Stable glyph for a row of a long column: the same seed and row always give the same character. */
+export function glyphAt(seed: number, row: number): string {
+  const mixed = Math.imul(seed ^ Math.imul(row, 0x9e3779b1), 0x85ebca6b);
 
-  return slots;
+  return GLYPHS[((mixed ^ (mixed >>> 15)) >>> 0) % GLYPHS.length] ?? '';
 }
 
-/** Lays out clustered columns, each with its depth's size, a start row, speed, opacity and a full trail. */
-export function createRain({
-  width,
-  home,
-  page,
-  random = Math.random,
-}: CreateRainOptions): RainState {
+/** Lays out clustered columns, each with its depth's size, a start row, speed, opacity and trail. */
+export function createRain({ width, home, random = Math.random }: CreateRainOptions): RainState {
   const layout = layoutColumns(width, random);
   const longIndexes = pickEvenly(layout.length, longRatio, random);
-  // Long columns start in equal slices of the page height, in shuffled order so height doesn't track x.
-  const slots = shuffledSlots(longIndexes.size, random);
-  let longCount = 0;
   const columns: RainColumn[] = layout.map(({ x, depth }, index) => {
     const preset = depths[depth];
     const long = longIndexes.has(index);
-    const bound = long ? page : home;
-    const startPx = long
-      ? (((slots[longCount++] ?? 0) + random()) / slots.length) * page
-      : random() * bound;
+    const period = long ? between(longPeriod, random) : 0;
+    const trail = long ? Math.round(longTrail / preset.fontSize) : trailLength;
 
     return {
       x,
       depth,
       fontSize: preset.fontSize,
-      y: startPx / preset.fontSize,
-      bound,
+      y: (random() * (long ? period : home)) / preset.fontSize,
+      bound: home,
       long,
-      glyphs: randomTrail(long ? Math.round(longTrail / preset.fontSize) : trailLength, random),
+      period,
+      seed: Math.floor(random() * 2 ** 31),
+      trail,
+      glyphs: long ? [] : randomTrail(trail, random),
       speed: between(preset.speed, random) * (long ? longSpeed : 1),
       alpha: between(preset.alpha, random) * (long ? longAlpha : 1),
     };
@@ -122,18 +120,27 @@ export function createRain({
   return { columns };
 }
 
-/** Re-targets every column's restart line after the page height changed, keeping positions. */
-export function rebound({ columns }: RainState, { home, page }: RainBounds): RainState {
-  return { columns: columns.map((column) => ({ ...column, bound: column.long ? page : home })) };
+/** Re-targets the short columns' restart line after the home section resized, keeping positions. */
+export function rebound({ columns }: RainState, { home }: RainBounds): RainState {
+  return { columns: columns.map((column) => ({ ...column, bound: home })) };
 }
 
-/** Advances every column one frame; columns past their bound restart at random so they stay staggered. */
+/**
+ * Advances every column one frame. Short columns past the home bottom restart at random so they
+ * stay staggered; long columns wrap within their period and never stop.
+ */
 export function stepRain(
   { columns }: RainState,
   { resetChance, random = Math.random }: StepRainOptions,
 ): RainState {
   return {
     columns: columns.map((column) => {
+      if (column.long) {
+        const y = column.y + column.speed;
+        const periodRows = column.period / column.fontSize;
+
+        return { ...column, y: y >= periodRows ? y - periodRows : y };
+      }
       if (column.y * column.fontSize > column.bound && random() < resetChance) {
         return { ...column, y: 0 };
       }
@@ -144,7 +151,7 @@ export function stepRain(
       }
       const fresh = Array.from({ length: rows }, () => randomGlyph(GLYPHS, random));
 
-      return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, column.glyphs.length) };
+      return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, column.trail) };
     }),
   };
 }
