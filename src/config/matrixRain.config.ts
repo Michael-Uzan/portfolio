@@ -10,6 +10,8 @@ export const MATRIX_RAIN = {
   longMin: 3,
   /** Opacity multiplier for whole-page columns so text scrolling over them stays readable. */
   longAlpha: 0.32,
+  /** `longAlpha` below the desktop breakpoint: phones get fainter streams. */
+  longAlphaMobile: 0.28,
   /** Trail length of whole-page columns in px (rows = this / font size), so one streak reads as a long line. */
   longTrail: 800,
   /** Speed multiplier for whole-page columns, so they cross the page in seconds, not minutes. */

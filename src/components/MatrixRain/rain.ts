@@ -1,3 +1,4 @@
+import { DESKTOP_MIN_WIDTH } from '@/config/breakpoints.config';
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { Random } from '@/types/random.types';
 import { between, intBetween, randomGlyph } from '@/utils/random.utils';
@@ -16,6 +17,7 @@ const {
   cluster,
   glyphs,
   longAlpha,
+  longAlphaMobile,
   longMin,
   longPeriod,
   longRatio,
@@ -96,6 +98,7 @@ export function glyphAt(seed: number, row: number): string {
 export function createRain({ width, home, random = Math.random }: CreateRainOptions): RainState {
   const layout = layoutColumns(width, random);
   const longIndexes = pickEvenly(layout.length, longRatio, longMin, random);
+  const longDim = width < DESKTOP_MIN_WIDTH ? longAlphaMobile : longAlpha;
   const columns: RainColumn[] = layout.map(({ x, depth }, index) => {
     const preset = depths[depth];
     const long = longIndexes.has(index);
@@ -114,7 +117,7 @@ export function createRain({ width, home, random = Math.random }: CreateRainOpti
       trail,
       glyphs: long ? [] : randomTrail(trail, random),
       speed: between(preset.speed, random) * (long ? longSpeed : 1),
-      alpha: between(preset.alpha, random) * (long ? longAlpha : 1),
+      alpha: between(preset.alpha, random) * (long ? longDim : 1),
     };
   });
   columns.sort((a, b) => DEPTH_ORDER[a.depth] - DEPTH_ORDER[b.depth]);

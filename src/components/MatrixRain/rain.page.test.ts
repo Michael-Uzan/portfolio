@@ -100,6 +100,17 @@ describe('createRain long columns', () => {
     }
   });
 
+  it('dims long columns more on mobile widths than on desktop', () => {
+    const maxLongAlpha = (width: number) =>
+      Math.max(
+        ...createRain({ width, home: HOME, random: createSeededRandom(5) })
+          .columns.filter((c) => c.long)
+          .map((c) => c.alpha / MATRIX_RAIN.depths[c.depth].alpha[1]),
+      );
+    expect(maxLongAlpha(390)).toBeLessThanOrEqual(MATRIX_RAIN.longAlphaMobile);
+    expect(maxLongAlpha(1440)).toBeGreaterThan(MATRIX_RAIN.longAlphaMobile);
+  });
+
   it('dims long columns', () => {
     const mid = rainFor(4).columns.filter((c) => c.depth === 'mid');
     const maxLong = Math.max(...mid.filter((c) => c.long).map((c) => c.alpha));
