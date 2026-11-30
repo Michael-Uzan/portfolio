@@ -1,66 +1,72 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
-import type { RainState } from './MatrixRain.types';
-import { createRain, stepRain } from './rain';
-import { drawFrame, resizeCanvas } from './rain.utils';
+import type { CanvasSize, RainState } from './MatrixRain.types';
+import { createRain, rebound, stepRain } from './rain';
+import { drawFrame, measureBounds, resizeCanvas } from './rain.utils';
 
-const { fps, resetChance, staticFrames } = MATRIX_RAIN;
+const { fps, resetChance } = MATRIX_RAIN;
 const FRAME_MS = 1000 / fps;
 
 /**
- * Runs the rain on a canvas: redraws on resize, pauses when hidden or off-screen,
- * and under reduced motion paints one pre-filled static frame. Returns a cleanup function.
+ * Runs the page-wide rain on a fixed canvas: redraws on resize and scroll, pauses when hidden,
+ * and under reduced motion paints still frames (redrawn on scroll). Returns a cleanup function.
  */
 export function startRain(
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
   reducedMotion: boolean,
 ): () => void {
-  let rain: RainState = { columns: [], height: 0 };
-  let width = 0;
-  let onScreen = true;
+  let rain: RainState = { columns: [] };
+  let size: CanvasSize = { width: 0, height: 0 };
   let lastFrame = 0;
   let frameId = 0;
+  let scrollFrameId = 0;
 
-  function step() {
-    drawFrame(ctx, rain, width);
-    rain = stepRain(rain, { resetChance });
+  function draw() {
+    drawFrame(ctx, rain, size, window.scrollY);
   }
 
   function resize() {
-    const size = resizeCanvas(canvas, ctx);
-    width = size.width;
-    rain = createRain(size);
-    // Reduced motion: fast-forward to a filled screen once instead of animating.
+    const width = size.width;
+    size = resizeCanvas(canvas, ctx);
+    const bounds = measureBounds();
+    // A taller page (e.g. the pinned journey spacer mounting) keeps the drops where they are.
+    rain =
+      size.width === width ? rebound(rain, bounds) : createRain({ width: size.width, ...bounds });
     if (reducedMotion) {
-      for (let i = 0; i < staticFrames; i++) {
-        step();
-      }
+      draw();
     }
   }
 
   function tick(time: number) {
     frameId = requestAnimationFrame(tick);
-    if (!onScreen || document.hidden || time - lastFrame < FRAME_MS) {
+    if (document.hidden || time - lastFrame < FRAME_MS) {
       return;
     }
     lastFrame = time;
-    step();
+    draw();
+    rain = stepRain(rain, { resetChance });
+  }
+
+  function onScroll() {
+    cancelAnimationFrame(scrollFrameId);
+    scrollFrameId = requestAnimationFrame(draw);
   }
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
-  const visibilityObserver = new IntersectionObserver(([entry]) => {
-    onScreen = entry?.isIntersecting ?? true;
-  });
-  visibilityObserver.observe(canvas);
+  // The canvas is viewport-sized, so only the body notices the page growing taller.
+  resizeObserver.observe(document.body);
   resize();
-  if (!reducedMotion) {
+  if (reducedMotion) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+  } else {
     frameId = requestAnimationFrame(tick);
   }
 
   return () => {
     cancelAnimationFrame(frameId);
+    cancelAnimationFrame(scrollFrameId);
+    window.removeEventListener('scroll', onScroll);
     resizeObserver.disconnect();
-    visibilityObserver.disconnect();
   };
 }

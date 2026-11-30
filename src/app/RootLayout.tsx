@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import { Footer } from '@/components/Footer';
+import { MatrixRain } from '@/components/MatrixRain';
 
 export const RootLayout = () => {
   return (
@@ -10,6 +11,7 @@ export const RootLayout = () => {
       >
         Skip to content
       </a>
+      <MatrixRain />
       <main id="main">
         <Outlet />
       </main>

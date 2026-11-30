@@ -2,7 +2,10 @@ import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { startRain } from './startRain';
 
-/** Falling-digits canvas behind a section. Pauses when hidden or off-screen; static under reduced motion. */
+/**
+ * Fixed full-screen digital rain behind the whole page. Most columns stop at the home section
+ * (marked with `data-rain-home`); a few keep falling down the page. Pauses when the tab is hidden.
+ */
 export const MatrixRain = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -18,9 +21,10 @@ export const MatrixRain = () => {
   }, [reducedMotion]);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black">
-      <canvas ref={canvasRef} className="sticky top-0 block h-svh w-full" />
-      <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/35 to-black/70" />
-    </div>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 block h-full w-full bg-black"
+    />
   );
 };
