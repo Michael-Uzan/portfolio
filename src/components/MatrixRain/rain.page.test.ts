@@ -40,19 +40,22 @@ describe('pickEvenly', () => {
 });
 
 describe('createRain long columns', () => {
-  it.each(SEEDS)('makes about 15% of columns long, bounded to the page (seed %d)', (seed) => {
-    const { columns } = createRain({
-      width: WIDTH,
-      home: HOME,
-      page: PAGE,
-      random: createSeededRandom(seed),
-    });
-    const long = columns.filter((c) => c.long);
-    expect(long.length / columns.length).toBeGreaterThan(0.1);
-    expect(long.length / columns.length).toBeLessThan(0.2);
-    expect(long.every((c) => c.bound === PAGE)).toBe(true);
-    expect(columns.filter((c) => !c.long).every((c) => c.bound === HOME)).toBe(true);
-  });
+  it.each(SEEDS)(
+    'makes about longRatio of the columns long, bounded to the page (seed %d)',
+    (seed) => {
+      const { columns } = createRain({
+        width: WIDTH,
+        home: HOME,
+        page: PAGE,
+        random: createSeededRandom(seed),
+      });
+      const long = columns.filter((c) => c.long);
+      expect(long.length / columns.length).toBeGreaterThan(longRatio - 0.05);
+      expect(long.length / columns.length).toBeLessThan(longRatio + 0.05);
+      expect(long.every((c) => c.bound === PAGE)).toBe(true);
+      expect(columns.filter((c) => !c.long).every((c) => c.bound === HOME)).toBe(true);
+    },
+  );
 
   it.each(SEEDS)(
     'spreads long columns across the width, none of 4 quarters empty (seed %d)',
