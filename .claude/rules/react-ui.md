@@ -24,13 +24,20 @@
 - A child's `useGSAP` runs before the parent's refs attach: trigger on the child's own element, not a ref passed down.
 - The page-wide rain is one fixed canvas at `-z-10` (black backdrop `-z-30`). A section must not use
   `isolate` or an opaque background, or it covers the rain; put section images at `-z-20` so the rain
-  falls over them.
+  falls over them. Exception: Home is `isolate` on purpose, so its scroll veil can black out the rain.
 - Actions fire on `click`, never on `pointerdown` / `touchstart`. A press may only pause something:
   on a phone a touch that turns into a scroll must not trigger anything (the browser sends
   `pointercancel`, not `click`).
 - Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
   subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
   ultrawide sizes.
+
+## Phones
+
+- Phone heights range ~660–880px at similar widths. A screen-filling section sizes by height too, not
+  only by width: fluid `clamp()` sizes from config (see `HOME_FLUID` / `fluidHeightSize`), capped by vw
+  for text. Too big cuts content off on short phones; too small leaves empty space on tall ones.
+- `cn` drops an earlier `leading-*` when a later class sets font-size. Re-add `leading-*` after it.
 
 ## Content
 

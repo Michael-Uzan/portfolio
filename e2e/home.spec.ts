@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { SECTION_IDS } from '../src/consts/sections.consts.ts';
 
 const TERMINAL = { name: /message from the matrix/i };
 
@@ -15,6 +16,14 @@ test.describe('home', () => {
     const terminal = page.getByRole('region', TERMINAL);
     await expect(terminal).toBeVisible();
     await expect(terminal.locator('.sr-only p').first()).toBeAttached();
+  });
+
+  test('the white rabbit scrolls to the next section', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('button', { name: /follow the white rabbit/i }).click();
+
+    await expect(page.locator(`#${SECTION_IDS.bulletTime}`)).toBeInViewport({ ratio: 0.9 });
   });
 
   test('draws one page-wide rain canvas', async ({ page }) => {

@@ -1,7 +1,7 @@
 import { Mail } from 'lucide-react';
 import type { HomeLinkIcon } from './homeLinks.types';
 
-const ICON_CLASS = 'size-6';
+const ICON_CLASS = 'size-[45%]';
 
 // lucide-react ships no brand icons; these are the Simple Icons marks.
 const GitHubIcon = () => (

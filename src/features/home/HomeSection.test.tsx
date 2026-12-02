@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/consts/links.consts';
+import { SECTION_IDS } from '@/consts/sections.consts';
 import { profile } from '@/content/profile';
 import { HomeSection } from './HomeSection';
 
@@ -49,10 +51,17 @@ describe('HomeSection', () => {
     expect(screen.getByRole('region', { name: /message from the matrix/i })).toBeInTheDocument();
   });
 
-  it('hides the scroll cue from assistive tech', () => {
+  it('scrolls to the next section when the rabbit is clicked', async () => {
+    const target = document.createElement('section');
+    target.id = SECTION_IDS.bulletTime;
+    const scrollIntoView = vi.fn();
+    target.scrollIntoView = scrollIntoView;
+    document.body.append(target);
     render(<HomeSection />);
-    const cue = screen.getByText('Follow');
 
-    expect(cue.closest('[aria-hidden="true"]')).not.toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /follow the white rabbit/i }));
+
+    expect(scrollIntoView).toHaveBeenCalledOnce();
+    target.remove();
   });
 });
