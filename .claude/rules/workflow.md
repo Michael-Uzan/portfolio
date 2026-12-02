@@ -13,6 +13,7 @@
 3. Write the failing test first for logic (utils, hooks, schemas).
 4. Before asking to commit: `pnpm lint && pnpm typecheck && pnpm test`.
    UI or animation changes: also `pnpm build && pnpm test:e2e`.
+   Any design change or new section/screen: run the `mobile-check` skill (5 phones) and look at every screenshot.
 5. **Show the result first** (dev server or screenshot) and wait for approval. Never commit or push before the user has seen it; iterate locally so there are no "commit X, then revert X" pairs.
 6. Before committing: check the diff against `CLAUDE.md` and `.claude/rules/`. Update anything it made
    wrong, delete what's stale or already enforced by code/ESLint, and add a rule only if it would have

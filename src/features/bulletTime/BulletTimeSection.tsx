@@ -4,6 +4,7 @@ import neo2400 from '@/assets/bullet-time/neo-2400.webp';
 import neo3456 from '@/assets/bullet-time/neo-3456.webp';
 import neo640 from '@/assets/bullet-time/neo-640.webp';
 import { BULLET_GROUP, NEO_IMAGE } from '@/config/bulletTime.config';
+import { SECTION_IDS } from '@/consts/sections.consts';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { BulletGroup } from './BulletGroup';
@@ -45,6 +46,7 @@ export const BulletTimeSection = () => {
   return (
     <section
       ref={sectionRef}
+      id={SECTION_IDS.bulletTime}
       aria-labelledby="bullet-time-title"
       className="relative flex h-svh min-h-[34rem] flex-col items-center justify-end overflow-hidden px-4 pb-24 md:pb-32"
     >

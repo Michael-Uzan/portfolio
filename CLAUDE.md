@@ -40,6 +40,7 @@ pnpm lint           ESLint, zero warnings
 pnpm typecheck      tsc -b
 pnpm test           Vitest (unit + component)
 pnpm test:e2e       Playwright (builds + previews)
+pnpm test:mobile    five-phone fit check + screenshots in test-results/mobile/
 pnpm build          production build
 pnpm format         Prettier write
 ```
