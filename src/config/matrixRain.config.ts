@@ -20,6 +20,8 @@ export const MATRIX_RAIN = {
   longPeriod: [1000, 1800],
   /** Marks the element whose height the short columns fall through (the home section). */
   homeSelector: '[data-rain-home]',
+  /** Sections whose rain may show a rabbit; the attribute value is a `RAIN_RABBIT` mode. */
+  rabbitSelector: '[data-rain-rabbit]',
   /** Chance per frame that a column past the bottom restarts at the top. */
   resetChance: 0.06,
   /** Characters the rain picks from: digits, half-width Katakana and symbols. */

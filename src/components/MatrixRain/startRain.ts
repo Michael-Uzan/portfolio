@@ -4,6 +4,7 @@ import { resizeCanvas } from '@/utils/canvas.utils';
 import type { RainState } from './MatrixRain.types';
 import { createRain, rebound, stepRain } from './rain';
 import { drawFrame, measureBounds } from './rain.utils';
+import { createRainRabbit } from './rainRabbit';
 
 const { fps, resetChance } = MATRIX_RAIN;
 const FRAME_MS = 1000 / fps;
@@ -22,6 +23,8 @@ export function startRain(
   let lastFrame = 0;
   let frameId = 0;
   let scrollFrameId = 0;
+  // Reduced motion paints still frames only, so it never gets rain rabbits.
+  const rabbit = reducedMotion ? null : createRainRabbit();
 
   function draw() {
     drawFrame(ctx, rain, size, window.scrollY);
@@ -46,6 +49,7 @@ export function startRain(
     }
     lastFrame = time;
     draw();
+    rabbit?.draw(ctx, time, size, window.scrollY);
     rain = stepRain(rain, { resetChance });
   }
 

@@ -31,6 +31,9 @@
 - Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
   subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
   ultrawide sizes.
+- Content sections after Home render through `SectionShell` with an entry in `SECTION_SHELLS`
+  (heading, eyebrow rabbit, rain rabbit, fade). Put a `RabbitSeam` between sections, never on Home's
+  bottom edge (Home has the rabbit button). Blur layers holding a -z-20 image separately via `fadeRefs`.
 
 ## Phones
 

@@ -7,6 +7,7 @@ import { startRain } from './startRain';
  * (marked with `data-rain-home`); a few keep falling down the page. Pauses when the tab is hidden.
  * Layers: black backdrop (-z-30), section images (-z-20), rain (-z-10), content. Sections that
  * hold an image must not `isolate`, or the image would cover the rain.
+ * Sections tagged data-rain-rabbit get a rare dark-gray rabbit in their side gutters (see rainRabbit.ts).
  */
 export const MatrixRain = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
