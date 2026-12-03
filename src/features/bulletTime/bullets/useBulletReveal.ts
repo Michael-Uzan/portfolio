@@ -6,18 +6,24 @@ import type { BulletRevealOptions } from './useBulletReveal.types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Fades the bullet field in as Neo decodes, fully shown once the section reaches the top; hidden bullets can't be clicked. */
-export function useBulletReveal({ sectionRef, fieldRef, enabled }: BulletRevealOptions): void {
+/** Fades the bullet field and heading in as Neo decodes, fully shown once the section reaches the top; hidden bullets can't be clicked. */
+export function useBulletReveal({
+  sectionRef,
+  fieldRef,
+  headingRef,
+  enabled,
+}: BulletRevealOptions): void {
   useGSAP(
     () => {
       const section = sectionRef.current;
       const field = fieldRef.current;
-      if (!enabled || !section || !field) {
+      const heading = headingRef.current;
+      if (!enabled || !section || !field || !heading) {
         return;
       }
 
       gsap.fromTo(
-        field,
+        [field, heading],
         { autoAlpha: 0 },
         {
           autoAlpha: 1,
