@@ -44,5 +44,11 @@ describe('StackInvadersSection', () => {
       fireEvent.click(screen.getByRole('button', { name: /wake up, visitor/i }));
       expect(screen.getByRole('button', { name: /fire/i })).toHaveFocus();
     });
+
+    it('is tagged for rain rabbits and has a hopping eyebrow rabbit', () => {
+      const { container } = render(<StackInvadersSection />);
+      expect(container.querySelector('section')).toHaveAttribute('data-rain-rabbit', 'both');
+      expect(container.querySelector('.eyebrow-hop')).not.toBeNull();
+    });
   });
 });

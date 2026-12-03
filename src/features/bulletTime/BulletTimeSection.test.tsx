@@ -66,4 +66,11 @@ describe('BulletTimeSection', () => {
       expect(screen.getAllByText(block.lines[0] ?? '').length).toBeGreaterThan(0);
     }
   });
+
+  it('is tagged for outline rain rabbits and shows a peeking eyebrow rabbit', () => {
+    const { container } = render(<BulletTimeSection />);
+
+    expect(container.querySelector('section')).toHaveAttribute('data-rain-rabbit', 'both');
+    expect(container.querySelector('.eyebrow-peek')).not.toBeNull();
+  });
 });
