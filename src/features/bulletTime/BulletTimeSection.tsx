@@ -87,7 +87,7 @@ export const BulletTimeSection = () => {
       />
       <div
         ref={contentRef}
-        className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-24 md:pb-32"
+        className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-6 md:pb-32"
       >
         <SectionHeading
           {...SECTION_HEADINGS.bulletTime}
