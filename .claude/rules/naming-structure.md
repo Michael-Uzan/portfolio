@@ -50,6 +50,16 @@ Files in shared folders keep the suffix too: `src/config/journey.config.ts`.
 - A module named after its single main export (`buildPath.ts`, `formatPeriod.ts`, `startRain.ts`) may skip the suffix; files that group several types/consts/config/utils must use one.
 - Routes live in `src/routes/` (`routes.consts.ts`, `routes.config.ts`).
 
+## Theme
+
+- Fonts, colors and glows live in `src/theme/theme.css` as Tailwind tokens (`text-matrix`, `bg-alert`,
+  `box-glow`). Components use the tokens, never raw hex or `rgb()`.
+- Canvas code that can't use classes imports the mirrors in `src/theme/colors.ts` / `fonts.ts`;
+  `theme.test.ts` fails if they drift from `theme.css`.
+- Green roles: `matrix` for text, borders and glows; `matrix-bright` for rain-like light; `matrix-neon`
+  for live game signals only (score, healthy hull bar, ship light).
+- Exempt: brand colors in `src/content/stack.ts`, and detailed SVG art (the ship's hull).
+
 ## Styles
 
 - Tailwind classes inline in the component by default.

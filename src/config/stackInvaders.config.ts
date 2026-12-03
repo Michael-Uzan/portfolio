@@ -1,3 +1,4 @@
+import { MATRIX_GREEN } from '@/theme/colors';
 import type { StackCategory } from '@/types/stack.types';
 
 /** Game tuning. Positions are % of the arena (x: 0 left → 100 right, y: 0 top → 100 bottom). */
@@ -59,7 +60,7 @@ export const STACK_INVADERS = {
 
 export const STACK_CATEGORY_COLORS: Record<StackCategory, string> = {
   languages: '#bef264',
-  frontend: '#00ff41',
+  frontend: MATRIX_GREEN.bright,
   backend: '#22d3ee',
   ai: '#a78bfa',
   workflow: '#e5e5e5',

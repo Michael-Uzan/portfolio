@@ -25,6 +25,7 @@ src/
   content/      site content + zod schemas
   config/       behavior/tuning values (spacing, fps, breakpoints)
   consts/       values shown on the site (links, email)
+  theme/        fonts, colors, glows (theme.css) + TS mirrors for canvas (colors.ts, fonts.ts)
   types/        types shared across the project
   utils/        pure shared functions
   lib/          third-party wrappers only

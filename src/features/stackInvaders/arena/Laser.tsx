@@ -9,7 +9,7 @@ export const Laser = ({ laserRef }: LaserProps) => {
       hidden
       data-laser=""
       aria-hidden="true"
-      className="absolute h-2.5 w-0.5 rounded-[1px] bg-linear-to-b from-[#f00] to-transparent shadow-[0_0_4px_#f00] max-md:h-2"
+      className="absolute h-2.5 w-0.5 rounded-[1px] bg-linear-to-b from-alert to-transparent shadow-[0_0_4px_var(--color-alert)] max-md:h-2"
     />
   );
 };

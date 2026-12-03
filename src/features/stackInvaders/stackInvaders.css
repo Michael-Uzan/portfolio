@@ -71,7 +71,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgb(255 0 0 / 0.27);
+  background: --alpha(var(--color-alert) / 27%);
   animation: si-flash 0.3s forwards;
 }
 .si-drip {

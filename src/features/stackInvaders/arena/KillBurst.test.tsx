@@ -2,9 +2,17 @@ import { act, render } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { STACK_INVADERS } from '@/config/stackInvaders.config';
+import { MATRIX_GREEN } from '@/theme/colors';
 import { KillBurst } from './KillBurst';
 
-const burst = { id: 'React:1', name: 'React', color: '#00ff41', x: 50, y: 50, from: null };
+const burst = {
+  id: 'React:1',
+  name: 'React',
+  color: MATRIX_GREEN.bright,
+  x: 50,
+  y: 50,
+  from: null,
+};
 
 describe('KillBurst', () => {
   beforeEach(() => {

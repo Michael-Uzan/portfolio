@@ -20,15 +20,15 @@ export const UnlockedStack = ({ unlocked, total, endRef }: UnlockedStackProps) =
   const newestFirst = [...unlocked].reverse();
 
   return (
-    <div className="font-terminal w-full border border-[#1c2a1c] bg-[#020402] px-2.5 py-2 text-[#00ff41]">
+    <div className="font-terminal w-full border border-matrix-line bg-matrix-void px-2.5 py-2 text-matrix">
       <p className="flex justify-between text-base">
         <span>
-          <span className="text-[#8a9]">$</span> stack --unlocked{' '}
+          <span className="text-matrix-muted">$</span> stack --unlocked{' '}
           <span aria-hidden="true" className="terminal-cursor">
             ▌
           </span>
         </span>
-        <span className="text-[#8a9]">
+        <span className="text-matrix-muted">
           {unlocked.length}/{total}
         </span>
       </p>

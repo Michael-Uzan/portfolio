@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MATRIX_GREEN } from '@/theme/colors';
 import { stack } from '@/content/stack';
 import { categoryColor, groupByCategory, techSlug } from './stack.utils';
 
@@ -37,7 +38,7 @@ describe('categoryColor', () => {
   });
 
   it('falls back to frontend green for an unknown name', () => {
-    expect(categoryColor('Cobol')).toBe('#00ff41');
+    expect(categoryColor('Cobol')).toBe(MATRIX_GREEN.bright);
   });
 });
 
