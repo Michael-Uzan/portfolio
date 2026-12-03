@@ -3,17 +3,15 @@ import neo1280 from '@/assets/bullet-time/neo-1280.webp';
 import neo2400 from '@/assets/bullet-time/neo-2400.webp';
 import neo3456 from '@/assets/bullet-time/neo-3456.webp';
 import neo640 from '@/assets/bullet-time/neo-640.webp';
-import { SectionHeading } from '@/components/SectionHeading';
-import { BULLET_FADE, BULLET_GROUP, NEO_IMAGE } from '@/config/bulletTime.config';
-import { SECTION_HEADINGS, SECTION_IDS } from '@/consts/sections.consts';
+import { SectionHeading, SectionShell } from '@/components/SectionShell';
+import { BULLET_GROUP, NEO_FADE_MASK, NEO_IMAGE } from '@/config/bulletTime.config';
+import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { useScrollFade } from '@/hooks/useScrollFade';
 import { BulletGroup } from './bullets/BulletGroup';
 import { BulletTimeTerminal } from './terminal/BulletTimeTerminal';
 import { GROUPS } from './bullets/bulletGroups';
 import { NeoDecode } from './decode/NeoDecode';
-import { NEO_FADE_MASK } from './decode/neoDecode.utils';
 import { useBulletReveal } from './bullets/useBulletReveal';
 import { useBulletDrift } from './bullets/useBulletDrift';
 import { useBulletTime } from './useBulletTime';
@@ -24,7 +22,6 @@ export const BulletTimeSection = () => {
   const headingRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const veilRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const inView = useInView(sectionRef);
   const [started, setStarted] = useState(false);
@@ -38,13 +35,8 @@ export const BulletTimeSection = () => {
   });
 
   useBulletReveal({ sectionRef, fieldRef, headingRef, enabled: !reducedMotion });
-  useScrollFade({
-    sectionRef,
-    contentRefs: [photoRef, contentRef],
-    veilRef,
-    enabled: !reducedMotion,
-    config: BULLET_FADE,
-  });
+
+  const shell = SECTION_SHELLS.bulletTime;
 
   // The intro types the first time the visitor actually reaches the section.
   if (inView && !started) {
@@ -57,11 +49,11 @@ export const BulletTimeSection = () => {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id={SECTION_IDS.bulletTime}
-      aria-labelledby={SECTION_HEADINGS.bulletTime.id}
-      className="relative h-svh min-h-[34rem] overflow-hidden"
+    <SectionShell
+      config={shell}
+      sectionRef={sectionRef}
+      fadeRefs={[photoRef, contentRef]}
+      className="h-svh min-h-[34rem]"
     >
       <div ref={photoRef} className="absolute inset-x-0 top-0 -z-20 h-[70%] md:inset-0 md:h-full">
         <img
@@ -77,7 +69,7 @@ export const BulletTimeSection = () => {
           className="size-full object-cover object-[40%_10%] opacity-70 md:object-[50%_20%]"
         />
       </div>
-      {!reducedMotion && <NeoDecode />}
+      {!reducedMotion ? <NeoDecode /> : null}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgb(0_0_0/0.85)_100%)]"
@@ -91,7 +83,7 @@ export const BulletTimeSection = () => {
         className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-6 md:pb-32"
       >
         <div ref={headingRef} className="pointer-events-none absolute inset-x-0 top-4 z-10 px-4">
-          <SectionHeading {...SECTION_HEADINGS.bulletTime} />
+          <SectionHeading {...shell.heading} rabbit={shell.eyebrowRabbit} />
         </div>
         <div
           ref={fieldRef}
@@ -112,19 +104,14 @@ export const BulletTimeSection = () => {
           ))}
         </div>
         <div className="relative flex w-full justify-center">
-          {started && (
+          {started ? (
             <BulletTimeTerminal
               key={`${state.round}:${state.stoppedIds.length}`}
               block={state.current}
             />
-          )}
+          ) : null}
         </div>
       </div>
-      <div
-        ref={veilRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0"
-      />
-    </section>
+    </SectionShell>
   );
 };

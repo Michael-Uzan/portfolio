@@ -44,9 +44,9 @@ describe('pickEvenly', () => {
     const count = 90;
     const picks = [...pickEvenly(count, longRatio, 1, createSeededRandom(seed))];
     expect(picks).toHaveLength(Math.round(count * longRatio));
-    picks.forEach((pick, k) => {
-      expect(pick).toBeGreaterThanOrEqual(Math.floor((k * count) / picks.length));
-      expect(pick).toBeLessThan(Math.floor(((k + 1) * count) / picks.length));
+    picks.forEach((pick, index) => {
+      expect(pick).toBeGreaterThanOrEqual(Math.floor((index * count) / picks.length));
+      expect(pick).toBeLessThan(Math.floor(((index + 1) * count) / picks.length));
     });
   });
 
@@ -59,12 +59,14 @@ describe('pickEvenly', () => {
 describe('createRain long columns', () => {
   it.each(SEEDS)('gives a phone-width screen at least longMin long columns (seed %d)', (seed) => {
     const { columns } = createRain({ width: 390, home: HOME, random: createSeededRandom(seed) });
-    expect(columns.filter((c) => c.long).length).toBeGreaterThanOrEqual(MATRIX_RAIN.longMin);
+    expect(columns.filter((column) => column.long).length).toBeGreaterThanOrEqual(
+      MATRIX_RAIN.longMin,
+    );
   });
 
   it.each(SEEDS)('makes about longRatio of the columns long (seed %d)', (seed) => {
     const { columns } = rainFor(seed);
-    const share = columns.filter((c) => c.long).length / columns.length;
+    const share = columns.filter((column) => column.long).length / columns.length;
     expect(share).toBeGreaterThan(longRatio - 0.05);
     expect(share).toBeLessThan(longRatio + 0.05);
   });
@@ -73,8 +75,8 @@ describe('createRain long columns', () => {
     'leaves no wide empty stretch of the width without a long column (seed %d)',
     (seed) => {
       const xs = rainFor(seed)
-        .columns.filter((c) => c.long)
-        .map((c) => c.x)
+        .columns.filter((column) => column.long)
+        .map((column) => column.x)
         .sort((a, b) => a - b);
       const edges = [0, ...xs, WIDTH];
       const gaps = edges.slice(1).map((edge, i) => edge - (edges[i] ?? 0));
@@ -86,20 +88,22 @@ describe('createRain long columns', () => {
   it.each(SEEDS)(
     'gives long columns a period in range, a px trail and no stored glyphs (seed %d)',
     (seed) => {
-      for (const c of rainFor(seed).columns.filter((col) => col.long)) {
-        expect(c.period).toBeGreaterThanOrEqual(longPeriod[0]);
-        expect(c.period).toBeLessThanOrEqual(longPeriod[1]);
-        expect(c.y * c.fontSize).toBeLessThan(c.period);
-        expect(c.glyphs).toHaveLength(0);
-        expect(Math.abs(c.trail * c.fontSize - longTrail)).toBeLessThanOrEqual(c.fontSize / 2);
+      for (const column of rainFor(seed).columns.filter((col) => col.long)) {
+        expect(column.period).toBeGreaterThanOrEqual(longPeriod[0]);
+        expect(column.period).toBeLessThanOrEqual(longPeriod[1]);
+        expect(column.y * column.fontSize).toBeLessThan(column.period);
+        expect(column.glyphs).toHaveLength(0);
+        expect(Math.abs(column.trail * column.fontSize - longTrail)).toBeLessThanOrEqual(
+          column.fontSize / 2,
+        );
       }
     },
   );
 
   it('keeps short columns inside the home section with a full trail', () => {
-    for (const c of rainFor(9).columns.filter((col) => !col.long)) {
-      expect(c.y * c.fontSize).toBeLessThanOrEqual(HOME);
-      expect(c.glyphs).toHaveLength(trailLength);
+    for (const column of rainFor(9).columns.filter((col) => !col.long)) {
+      expect(column.y * column.fontSize).toBeLessThanOrEqual(HOME);
+      expect(column.glyphs).toHaveLength(trailLength);
     }
   });
 
@@ -107,16 +111,16 @@ describe('createRain long columns', () => {
     const maxLongAlpha = (width: number) =>
       Math.max(
         ...createRain({ width, home: HOME, random: createSeededRandom(5) })
-          .columns.filter((c) => c.long)
-          .map((c) => c.alpha / MATRIX_RAIN.depths[c.depth].alpha[1]),
+          .columns.filter((column) => column.long)
+          .map((column) => column.alpha / MATRIX_RAIN.depths[column.depth].alpha[1]),
       );
     expect(maxLongAlpha(390)).toBeLessThanOrEqual(MATRIX_RAIN.longAlphaMobile);
     expect(maxLongAlpha(1440)).toBeGreaterThan(MATRIX_RAIN.longAlphaMobile);
   });
 
   it('dims long columns', () => {
-    const mid = rainFor(4).columns.filter((c) => c.depth === 'mid');
-    const maxLong = Math.max(...mid.filter((c) => c.long).map((c) => c.alpha));
+    const mid = rainFor(4).columns.filter((column) => column.depth === 'mid');
+    const maxLong = Math.max(...mid.filter((column) => column.long).map((column) => column.alpha));
     expect(maxLong).toBeLessThanOrEqual(MATRIX_RAIN.depths.mid.alpha[1] * MATRIX_RAIN.longAlpha);
   });
 });
@@ -242,7 +246,7 @@ describe('drawFrame', () => {
   it('draws the same glyph for the same page row on every frame', () => {
     const rowGlyph = (scrollY: number) =>
       draw(scrollY, [longColumn({ y: 5 })]).fillText.mock.calls.find(
-        (c) => c[2] === 50 - scrollY,
+        (call) => call[2] === 50 - scrollY,
       )?.[0];
     expect(rowGlyph(0)).toBe(glyphAt(1, 5));
     expect(rowGlyph(10)).toBe(rowGlyph(0));

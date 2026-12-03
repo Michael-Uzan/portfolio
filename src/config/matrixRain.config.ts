@@ -20,6 +20,8 @@ export const MATRIX_RAIN = {
   longPeriod: [1000, 1800],
   /** Marks the element whose height the short columns fall through (the home section). */
   homeSelector: '[data-rain-home]',
+  /** Sections whose rain may show a rabbit; the attribute value is a `RAIN_RABBIT` mode. */
+  rabbitSelector: '[data-rain-rabbit]',
   /** Chance per frame that a column past the bottom restarts at the top. */
   resetChance: 0.06,
   /** Characters the rain picks from: digits, half-width Katakana and symbols. */
@@ -39,3 +41,6 @@ export const MATRIX_RAIN = {
   /** Columns per cluster for each depth, and the gap after each cluster (in mid-size columns). */
   cluster: { far: [2, 4], mid: [2, 4], near: [0, 1], gap: [0, 1] },
 } as const;
+
+/** `MATRIX_RAIN.glyphs` split once into single characters (Katakana are multi-byte), for random picks. */
+export const RAIN_GLYPHS = Array.from(MATRIX_RAIN.glyphs);

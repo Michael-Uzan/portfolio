@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clamp, round } from './math.utils';
+import { clamp, easeInOutQuad, round } from './math.utils';
 
 describe('round', () => {
   it.each([
@@ -19,5 +19,14 @@ describe('clamp', () => {
     [11, 0, 10, 10],
   ])('clamp(%d, %d, %d) → %d', (value, min, max, expected) => {
     expect(clamp(value, min, max)).toBe(expected);
+  });
+});
+
+describe('easeInOutQuad', () => {
+  it('starts at 0, passes 0.5 at the middle and ends at 1', () => {
+    expect(easeInOutQuad(0)).toBe(0);
+    expect(easeInOutQuad(0.25)).toBe(0.125);
+    expect(easeInOutQuad(0.5)).toBe(0.5);
+    expect(easeInOutQuad(1)).toBe(1);
   });
 });

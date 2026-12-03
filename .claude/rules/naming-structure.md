@@ -7,7 +7,7 @@
 | `.types.ts`                   | types / interfaces                                                                                                 | `MatrixRain.types.ts` |
 | `.consts.ts`                  | values shown on the site (names, titles, links) and fixed value sets (statuses, event names) as `as const` objects | `links.consts.ts`     |
 | `.config.ts`                  | behavior / tuning: spacing, fps, breakpoints, route table                                                          | `journey.config.ts`   |
-| `.utils.ts`                   | plain functions — no components or hooks (may touch DOM, canvas, GSAP)                                             | `math.utils.ts`       |
+| `.utils.ts`                   | functions only — no components, hooks or module-level `const`/`let` (may touch DOM, canvas, GSAP)                  | `math.utils.ts`       |
 | `.schemas.ts`                 | zod schemas                                                                                                        | `journey.schemas.ts`  |
 | `.styles.ts` / `.variants.ts` | styles pulled out of a component                                                                                   | `Button.variants.ts`  |
 | `.test.ts(x)`                 | tests, next to the file under test                                                                                 | `rain.test.ts`        |
@@ -22,10 +22,15 @@ Files in shared folders keep the suffix too: `src/config/journey.config.ts`.
 ## Where constants live
 
 - Tuning values (numbers, easing names, ratios, seeds, which sprites a zone uses) → `.config.ts`.
-  Never as a module-level const in a component, a hook or a `.utils.ts`.
+  Never as a module-level const in a component or a hook.
 - Text the site shows → `src/content/` or `.consts.ts`.
 - A pattern or rule (a regex, "is this line masked?") → a named function in `.utils.ts`, not a const.
-- A value derived from config (a CSS string built from it) → an exported const in the feature's `.utils.ts`.
+- `.utils.ts` holds functions only: no module-level `const` or `let`, exported or not. That includes
+  `const { a, b } = CONFIG;`: write `CONFIG.a` inline, or destructure inside the function.
+- A value derived from config (a CSS string, a split array, a joined path, an `Object.fromEntries` map) →
+  exported from the `.config.ts` (or `.consts.ts`) that holds its source value.
+- A style object built from config → `<name>.styles.ts` next to the component.
+- A fixed value set a util needs (initial state, allowed modes) → the matching `.consts.ts`, or `.config.ts` if it is tuning.
 - A trivial internal default (`new Set()`, `0`) can stay inline.
 
 ## Global vs local

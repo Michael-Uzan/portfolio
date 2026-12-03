@@ -57,12 +57,12 @@ describe('createRain lanes', () => {
   it.each(SEEDS)('gives long columns side-by-side lanes that cover the width (seed %d)', (seed) => {
     const width = 1440;
     const long = createRain({ width, home: 800, random: createSeededRandom(seed) })
-      .columns.filter((c) => c.long)
+      .columns.filter((column) => column.long)
       .sort((a, b) => a.laneFrom - b.laneFrom);
-    long.forEach((c, i) => {
-      expect(c.laneWidth).toBeCloseTo(width / long.length);
-      expect(c.laneFrom).toBeCloseTo((i * width) / long.length);
-      expect(c.wraps).toBe(0);
+    long.forEach((column, index) => {
+      expect(column.laneWidth).toBeCloseTo(width / long.length);
+      expect(column.laneFrom).toBeCloseTo((index * width) / long.length);
+      expect(column.wraps).toBe(0);
     });
   });
 });

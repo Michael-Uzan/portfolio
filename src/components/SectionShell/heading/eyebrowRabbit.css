@@ -1,0 +1,76 @@
+/* Animation shapes for the eyebrow rabbits; timing comes from EYEBROW_RABBIT_TUNING via CSS vars. */
+.eyebrow-peek-slot {
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.eyebrow-peek[data-state='hidden'] {
+  transform: translateY(100%);
+}
+.eyebrow-peek[data-state='play'] {
+  animation: eyebrow-peek var(--eyebrow-peek-ms) ease-out forwards;
+}
+.eyebrow-peek[data-state='rest'] {
+  transform: translateY(35%);
+}
+@keyframes eyebrow-peek {
+  0% {
+    transform: translateY(100%);
+  }
+  30%,
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(100%);
+  }
+  85%,
+  100% {
+    transform: translateY(35%);
+  }
+}
+
+.eyebrow-hop {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.eyebrow-hop[data-state='hidden'] {
+  opacity: 0;
+}
+.eyebrow-hop[data-state='play'] {
+  animation: eyebrow-hop var(--eyebrow-hop-ms) ease-in-out forwards;
+}
+.eyebrow-hop[data-state='rest'] {
+  transform: translateX(var(--hop-end));
+}
+@keyframes eyebrow-hop {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, 8px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-20px, 0);
+  }
+  25% {
+    transform: translate(calc(var(--hop-end) * 0.1), -10px);
+  }
+  40% {
+    transform: translate(calc(var(--hop-end) * 0.25), 0);
+  }
+  55% {
+    transform: translate(calc(var(--hop-end) * 0.45), -10px);
+  }
+  70% {
+    transform: translate(calc(var(--hop-end) * 0.65), 0);
+  }
+  85% {
+    transform: translate(calc(var(--hop-end) * 0.85), -8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--hop-end), 0);
+  }
+}

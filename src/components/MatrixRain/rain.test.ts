@@ -19,20 +19,20 @@ function sequence(...values: number[]): () => number {
 
 /** Small seeded PRNG (mulberry32) for property checks over many layouts. */
 function seeded(seed: number): () => number {
-  let a = seed;
+  let state = seed;
 
   return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
 
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };
 }
 
 const SEEDS = Array.from({ length: 25 }, (_, i) => i + 1);
 function count(list: RainDepth[], depth: RainDepth): number {
-  return list.filter((d) => d === depth).length;
+  return list.filter((item) => item === depth).length;
 }
 
 describe('buildCluster', () => {
@@ -115,7 +115,9 @@ describe('createRain', () => {
 
   it('varies opacity between columns of the same depth', () => {
     const { columns } = createRain({ width: 1280, home: 600, random: seeded(7) });
-    const midAlphas = new Set(columns.filter((c) => c.depth === 'mid').map((c) => c.alpha));
+    const midAlphas = new Set(
+      columns.filter((column) => column.depth === 'mid').map((column) => column.alpha),
+    );
     expect(midAlphas.size).toBeGreaterThan(3);
   });
 

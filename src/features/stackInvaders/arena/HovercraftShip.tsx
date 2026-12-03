@@ -34,10 +34,10 @@ export const HovercraftShip = ({ className }: HovercraftShipProps) => {
         [78, 93, 8],
         [22, 112, 7],
         [78, 112, 7],
-      ].map(([cx = 0, cy = 0, r = 0]) => (
+      ].map(([cx = 0, cy = 0, radius = 0]) => (
         <g key={`${cx}-${cy}`} className="si-pulse">
-          <circle cx={cx} cy={cy} r={r} fill="#2b3a33" stroke="#7fd6e8" strokeWidth="3" />
-          <circle cx={cx} cy={cy} r={r * 0.35} fill="#7fd6e8" />
+          <circle cx={cx} cy={cy} r={radius} fill="#2b3a33" stroke="#7fd6e8" strokeWidth="3" />
+          <circle cx={cx} cy={cy} r={radius * 0.35} fill="#7fd6e8" />
         </g>
       ))}
     </svg>

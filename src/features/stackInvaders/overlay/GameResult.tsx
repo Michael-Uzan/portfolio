@@ -38,14 +38,14 @@ export const GameResult = ({ failed, score, unlockedCount, total, onRestart }: G
         >
           {failed ? 'SYSTEM FAILURE' : 'THERE IS NO BUG'}
         </p>
-        {failed && <p className="text-sm text-neutral-300">The Matrix has you.</p>}
+        {failed ? <p className="text-sm text-neutral-300">The Matrix has you.</p> : null}
         <p className="text-sm text-neutral-300">
           Score {formatScore(score)} ·{' '}
           {failed ? `${unlockedCount} of ${total} unlocked` : 'full stack unlocked'}
         </p>
       </div>
       <RabbitButton failed={failed} onClick={onRestart} buttonRef={restartRef} />
-      {!failed && <StackSummary items={stack} />}
+      {!failed ? <StackSummary items={stack} /> : null}
     </div>
   );
 };

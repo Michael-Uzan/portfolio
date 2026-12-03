@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { MATRIX_RAIN } from '@/config/matrixRain.config';
+import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import { STACK_INVADERS } from '@/config/stackInvaders.config';
 import { randomGlyphs } from '@/utils/random.utils';
 import type { Burst } from './arena.types';
@@ -15,10 +15,8 @@ interface KillBurstProps {
 /** Katakana drip + a name pill flying to the list; the pill is portalled so the shaking arena can't offset it. */
 export const KillBurst = ({ burst, targetRef, onDone }: KillBurstProps) => {
   const [columns] = useState(() => {
-    const glyphs = Array.from(MATRIX_RAIN.glyphs);
-
     return Array.from({ length: STACK_INVADERS.burstColumns }, () =>
-      randomGlyphs(STACK_INVADERS.burstGlyphs, glyphs).join(''),
+      randomGlyphs(STACK_INVADERS.burstGlyphs, RAIN_GLYPHS).join(''),
     );
   });
   const [pill, setPill] = useState(burst.from);
@@ -63,23 +61,24 @@ export const KillBurst = ({ burst, targetRef, onDone }: KillBurstProps) => {
           <DripColumn key={index} text={text} index={index} color={burst.color} />
         ))}
       </div>
-      {pill &&
-        createPortal(
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed z-50 rounded-lg px-1.5 text-xs text-black transition-[left,top] ease-[cubic-bezier(.5,0,.2,1)]"
-            style={{
-              left: pill.left,
-              top: pill.top,
-              transitionDuration: `${STACK_INVADERS.pillFlightMs}ms`,
-              background: burst.color,
-              boxShadow: `0 0 10px ${burst.color}`,
-            }}
-          >
-            {burst.name}
-          </div>,
-          document.body,
-        )}
+      {pill
+        ? createPortal(
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed z-50 rounded-lg px-1.5 text-xs text-black transition-[left,top] ease-[cubic-bezier(.5,0,.2,1)]"
+              style={{
+                left: pill.left,
+                top: pill.top,
+                transitionDuration: `${STACK_INVADERS.pillFlightMs}ms`,
+                background: burst.color,
+                boxShadow: `0 0 10px ${burst.color}`,
+              }}
+            >
+              {burst.name}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 };

@@ -8,6 +8,16 @@
 - Merge classes with `cn` (`@/lib/utils`) — it resolves Tailwind conflicts.
   Generated shadcn files in `components/ui/` import `cn` from `'cn'` directly; app code uses `@/lib/utils`.
 
+## JSX conditionals
+
+- Conditional rendering is a ternary with `null`, never `&&`:
+
+  ```tsx
+  <p>{showCursor ? <Cursor /> : null}</p>
+  ```
+
+  Not `<p>{showCursor && <Cursor />}</p>`. Enforced by ESLint.
+
 ## Accessibility
 
 - Semantic elements first (`button`, `nav`, `ol`); `aria-*` only where semantics fall short.
@@ -31,6 +41,19 @@
 - Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
   subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
   ultrawide sizes.
+- Content sections after Home render through `SectionShell`. A new section:
+  1. Adds an entry to `SECTION_SHELLS` (`src/config/sectionShell.config.ts`): heading, `eyebrowRabbit`,
+     `rainRabbit`, `fade`. Use `headingPlacement: section` only when the section reveals its heading
+     itself (Bullet Time); then it renders `SectionHeading` with `rabbit` and the eyebrow `playRootMargin`
+     must match when the heading is actually visible.
+  2. Passes `fadeRefs`: one ref per layer to blur. A layer holding a `-z-20` image gets its own ref,
+     because a `filter` on a shared wrapper lifts the image above the rain.
+  3. Goes between `RabbitSeam`s in `HomePage`: `kind="fall"` between sections, and the one `kind="land"`
+     seam stays last on the page (move it when adding a section at the end). Never a seam on Home's
+     bottom edge: Home has the rabbit button.
+- Stacking: section veils are `z-20`, the falling rabbit and its trail `z-30`. Keep section overlays
+  below `z-30` near the seams, and keep seams and sections free of z-index / `isolate` so these
+  compete in the page's root stacking context.
 
 ## Phones
 

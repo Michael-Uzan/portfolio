@@ -64,3 +64,11 @@ export const STACK_CATEGORY_COLORS: Record<StackCategory, string> = {
   ai: '#a78bfa',
   workflow: '#e5e5e5',
 };
+
+/** Scroll-out fade into the seam below, matching Bullet Time's. */
+export const STACK_FADE = {
+  start: 'top top',
+  end: '80% top',
+  scrub: true,
+  maxBlurPx: 8,
+} as const;

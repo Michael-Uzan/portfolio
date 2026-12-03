@@ -6,7 +6,7 @@ import type { Bug, GameState } from './game.types';
 import { canFire, createGame, fireLaser, pauseGame, startGame, stepGame } from './game.utils';
 
 const ARENA = { width: 500, height: 500 };
-const R = STACK_INVADERS.hitRadiusPx.mouse;
+const HIT_RADIUS_PX = STACK_INVADERS.hitRadiusPx.mouse;
 
 function bug(over: Partial<Bug> = {}): Bug {
   return {
@@ -58,22 +58,22 @@ describe('createGame / start / pause', () => {
 describe('stepGame', () => {
   it('does nothing unless playing', () => {
     const state = playing({ status: 'paused' });
-    expect(stepGame(state, 16, ARENA, R).state).toBe(state);
+    expect(stepGame(state, 16, ARENA, HIT_RADIUS_PX).state).toBe(state);
   });
 
   it('moves bugs by speed × dt', () => {
-    const { state } = stepGame(playing(), 1000 / 50, ARENA, R);
+    const { state } = stepGame(playing(), 1000 / 50, ARENA, HIT_RADIUS_PX);
     expect(state.bugs[0]?.y).toBeCloseTo(20 + 2 * 0.02);
   });
 
   it('caps dt so a long frame cannot jump a bug into the ship', () => {
-    const { state } = stepGame(playing(), 5000, ARENA, R);
+    const { state } = stepGame(playing(), 5000, ARENA, HIT_RADIUS_PX);
     expect(state.bugs[0]?.y).toBeCloseTo(20 + 2 * (STACK_INVADERS.maxDtMs / 1000));
   });
 
   it('a laser hit takes one hp and emits hit', () => {
     const laser = { id: 0, x: 50, y: 21, vx: 0, vy: 0, angleDeg: 0 };
-    const { state, events } = stepGame(playing({ lasers: [laser] }), 16, ARENA, R);
+    const { state, events } = stepGame(playing({ lasers: [laser] }), 16, ARENA, HIT_RADIUS_PX);
     expect(state.bugs[0]?.hp).toBe(1);
     expect(state.lasers).toHaveLength(0);
     expect(events).toContainEqual({ type: 'hit', bugId: 'React', hp: 1 });
@@ -85,7 +85,7 @@ describe('stepGame', () => {
       bugs: [bug({ hp: 1, maxHp: 3 }), bug({ id: 'Git', name: 'Git', x: 10 })],
       lasers: [laser],
     });
-    const { state, events } = stepGame(start, 16, ARENA, R);
+    const { state, events } = stepGame(start, 16, ARENA, HIT_RADIUS_PX);
     expect(state.bugs[0]?.alive).toBe(false);
     expect(state.score).toBe(300);
     expect(events).toContainEqual({ type: 'kill', bugId: 'React', name: 'React', points: 300 });
@@ -93,7 +93,7 @@ describe('stepGame', () => {
 
   it('a fast laser cannot tunnel through a bug between frames', () => {
     const fast = { id: 0, x: 50, y: 30, vx: 0, vy: -1400, angleDeg: 0 };
-    const { state, events } = stepGame(playing({ lasers: [fast] }), 50, ARENA, R);
+    const { state, events } = stepGame(playing({ lasers: [fast] }), 50, ARENA, HIT_RADIUS_PX);
     expect(state.bugs[0]?.hp).toBe(1);
     expect(state.lasers).toHaveLength(0);
     expect(events).toContainEqual({ type: 'hit', bugId: 'React', hp: 1 });
@@ -102,13 +102,13 @@ describe('stepGame', () => {
   it('a laser that misses keeps flying; one that leaves the arena is dropped', () => {
     const miss = { id: 0, x: 90, y: 50, vx: 0, vy: -10, angleDeg: 0 };
     const gone = { id: 1, x: 50, y: -10, vx: 0, vy: -10, angleDeg: 0 };
-    const { state } = stepGame(playing({ lasers: [miss, gone] }), 16, ARENA, R);
+    const { state } = stepGame(playing({ lasers: [miss, gone] }), 16, ARENA, HIT_RADIUS_PX);
     expect(state.lasers.map((laser) => laser.id)).toEqual([0]);
   });
 
   it('a bug reaching the ship costs hull and respawns at the top with full hp', () => {
     const start = playing({ bugs: [bug({ y: STACK_INVADERS.shipLineYPct, hp: 1, maxHp: 3 })] });
-    const { state, events } = stepGame(start, 16, ARENA, R);
+    const { state, events } = stepGame(start, 16, ARENA, HIT_RADIUS_PX);
     expect(state.hull).toBe(STACK_INVADERS.hullMax - STACK_INVADERS.hullDamage);
     expect(state.bugs[0]).toMatchObject({ y: STACK_INVADERS.respawnYPct, hp: 3, alive: true });
     expect(events).toContainEqual({ type: 'shipHit', bugId: 'React' });
@@ -116,7 +116,7 @@ describe('stepGame', () => {
 
   it('hull at 0 fails the game', () => {
     const start = playing({ hull: 10, bugs: [bug({ y: 99 })] });
-    const { state, events } = stepGame(start, 16, ARENA, R);
+    const { state, events } = stepGame(start, 16, ARENA, HIT_RADIUS_PX);
     expect(state.hull).toBe(0);
     expect(state.status).toBe('failed');
     expect(events).toContainEqual({ type: 'failed' });
@@ -128,7 +128,7 @@ describe('stepGame', () => {
       playing({ bugs: [bug({ hp: 1 })], lasers: [laser] }),
       16,
       ARENA,
-      R,
+      HIT_RADIUS_PX,
     );
     expect(state.status).toBe('won');
     expect(events).toContainEqual({ type: 'won' });
@@ -141,7 +141,7 @@ describe('stepGame', () => {
       lasers: [laser],
       bugs: [bug({ hp: 1 }), bug({ id: 'Git', name: 'Git', x: 10, y: 99 })],
     });
-    const { state, events } = stepGame(start, 16, ARENA, R);
+    const { state, events } = stepGame(start, 16, ARENA, HIT_RADIUS_PX);
     expect(state.status).toBe('failed');
     expect(events).not.toContainEqual({ type: 'won' });
   });

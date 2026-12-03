@@ -35,6 +35,9 @@ export const NEO_IMAGE = {
   fadePct: 22,
 } as const;
 
+/** Fades the Neo photo into black at both ends. */
+export const NEO_FADE_MASK = `linear-gradient(to bottom, transparent, black ${NEO_IMAGE.fadePct}%, black ${100 - NEO_IMAGE.fadePct}%, transparent)`;
+
 /**
  * Scroll-driven "decode": rain falls through black, and a soft curtain over Neo pulls down behind it.
  * `delay` and `span` are fractions of scroll progress; max delay + max span is 1, so every column is clear at the end.
@@ -97,6 +100,9 @@ export const BULLET_GROUP = {
     pulseChance: 0.35,
   },
 } as const;
+
+/** The group size as CSS; the same rule as `groupDiameterPx`. */
+export const GROUP_DIAMETER_CSS = `clamp(${BULLET_GROUP.diameter.minPx}px, min(${BULLET_GROUP.diameter.widthRatio * 100}vw, ${BULLET_GROUP.diameter.heightRatio * 100}svh), ${BULLET_GROUP.diameter.maxPx}px)`;
 
 /**
  * One group per terminal block: 3 left, 3 right, 2 in the middle (left/right groups mix side-view and center bullets; center groups are all center). Hand-placed and staggered so it

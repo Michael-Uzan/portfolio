@@ -5,8 +5,6 @@ import type {
   TypewriterTiming,
 } from './Terminal.types';
 
-export const INITIAL_STATE: TypewriterState = { lineIndex: 0, charIndex: 0 };
-
 export function isComplete(lines: readonly string[], state: TypewriterState): boolean {
   const lastIndex = lines.length - 1;
   const lastLine = lines[lastIndex];

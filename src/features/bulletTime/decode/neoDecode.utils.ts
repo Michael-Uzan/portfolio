@@ -1,30 +1,10 @@
-import { NEO_DECODE, NEO_IMAGE } from '@/config/bulletTime.config';
-import { MATRIX_RAIN } from '@/config/matrixRain.config';
+import { NEO_DECODE } from '@/config/bulletTime.config';
+import { MATRIX_RAIN, RAIN_GLYPHS } from '@/config/matrixRain.config';
 import type { DecodeColumn, DecodePositions } from '@/types/bulletTime.types';
 import type { CanvasSize } from '@/types/canvas.types';
 import type { Random } from '@/types/random.types';
 import { clamp } from '@/utils/math.utils';
 import { between, intBetween, randomGlyphs } from '@/utils/random.utils';
-
-const {
-  columnWidthPx,
-  fontSizePx,
-  trailRows,
-  glyphCount,
-  delay,
-  span,
-  smoothRadius,
-  featherRatio,
-  leadPx,
-  topFadePx,
-  coverColor,
-} = NEO_DECODE;
-const { headColor, headGlow, trailColor, fontFamily } = MATRIX_RAIN;
-
-export const DECODE_GLYPHS = Array.from(MATRIX_RAIN.glyphs);
-
-/** Fades the Neo photo into black at both ends. */
-export const NEO_FADE_MASK = `linear-gradient(to bottom, transparent, black ${NEO_IMAGE.fadePct}%, black ${100 - NEO_IMAGE.fadePct}%, transparent)`;
 
 /** Averages each value with `radius` neighbours on each side (fewer at the ends). */
 export function smoothNeighbours(values: readonly number[], radius: number): number[] {
@@ -37,6 +17,7 @@ export function smoothNeighbours(values: readonly number[], radius: number): num
 
 /** One column per strip of the screen; timings are smoothed across neighbours so the edge moves as a wave. */
 export function createDecodeColumns(width: number, random: Random): DecodeColumn[] {
+  const { columnWidthPx, trailRows, glyphCount, delay, span, smoothRadius, leadPx } = NEO_DECODE;
   const count = Math.ceil(width / columnWidthPx);
   const delays = smoothNeighbours(
     Array.from({ length: count }, () => between(delay, random)),
@@ -48,7 +29,7 @@ export function createDecodeColumns(width: number, random: Random): DecodeColumn
   );
 
   return delays.map((start, index) => {
-    const glyphs = randomGlyphs(glyphCount, DECODE_GLYPHS, random);
+    const glyphs = randomGlyphs(glyphCount, RAIN_GLYPHS, random);
 
     return {
       x: index * columnWidthPx,
@@ -75,8 +56,8 @@ export function columnPositions(
   column: DecodeColumn,
   height: number,
 ): DecodePositions {
-  const featherPx = Math.round(height * featherRatio);
-  const maxLead = leadPx[1];
+  const featherPx = Math.round(height * NEO_DECODE.featherRatio);
+  const maxLead = NEO_DECODE.leadPx[1];
   const edgeY = Math.round(reveal * (height + maxLead + featherPx)) - maxLead;
   const headY = edgeY + column.leadPx;
   const fadeTop = edgeY - featherPx;
@@ -86,6 +67,8 @@ export function columnPositions(
 
 /** A green trail with a glowing white head ending at `headY`; it fades in near the section top. */
 function drawTrail(ctx: CanvasRenderingContext2D, column: DecodeColumn, headY: number): void {
+  const { fontSizePx, glyphCount, topFadePx } = NEO_DECODE;
+  const { headColor, headGlow, trailColor } = MATRIX_RAIN;
   const headRow = Math.floor(headY / fontSizePx);
   for (let row = column.trailRows - 1; row >= 0; row--) {
     const glyph = column.glyphs[(headRow + row) % glyphCount] ?? '';
@@ -105,13 +88,14 @@ export function drawDecode(
   columns: readonly DecodeColumn[],
   progress: number,
 ): void {
+  const { columnWidthPx, fontSizePx, featherRatio, coverColor } = NEO_DECODE;
   const featherPx = Math.round(height * featherRatio);
   const feather = ctx.createLinearGradient(0, 0, 0, featherPx);
   feather.addColorStop(0, 'transparent');
   feather.addColorStop(1, coverColor);
   ctx.clearRect(0, 0, width, height);
-  ctx.font = `${fontSizePx}px ${fontFamily}`;
-  ctx.shadowColor = headColor;
+  ctx.font = `${fontSizePx}px ${MATRIX_RAIN.fontFamily}`;
+  ctx.shadowColor = MATRIX_RAIN.headColor;
   for (const column of columns) {
     const reveal = columnReveal(progress, column);
     const { headY, edgeY, fadeTop } = columnPositions(reveal, column, height);

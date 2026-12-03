@@ -40,9 +40,9 @@ export const Terminal = ({ lines, label, className }: TerminalProps) => {
           {typed.map((line, index) => (
             <p key={index} className="min-h-[1lh] whitespace-pre-wrap">
               {line}
-              {index === lastIndex && (
+              {index === lastIndex ? (
                 <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] bg-matrix" />
-              )}
+              ) : null}
             </p>
           ))}
         </div>
