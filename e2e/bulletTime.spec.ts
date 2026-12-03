@@ -46,7 +46,7 @@ test.describe('bullet time', () => {
 });
 
 test.describe('neo decode', () => {
-  const section = (page: Page) => page.getByRole('region', { name: 'Wake up' });
+  const section = (page: Page) => page.getByRole('region', { name: 'FREEZE THEM TO MEET ME' });
 
   test('covers Neo as the section enters and clears it once in view', async ({ page }) => {
     await page.goto('/');

@@ -3,3 +3,17 @@ export const SECTION_IDS = {
   bulletTime: 'bullet-time',
   stackInvaders: 'stack-invaders',
 } as const;
+
+/** Eyebrow + title shown at the top of the game-style sections. */
+export const SECTION_HEADINGS = {
+  bulletTime: {
+    id: 'bullet-time-title',
+    eyebrow: '// about me bullets',
+    title: 'FREEZE THEM TO MEET ME',
+  },
+  stackInvaders: {
+    id: 'stack-invaders-title',
+    eyebrow: '// stack invaders',
+    title: 'EXTERMINATE THE STACK BUGS',
+  },
+} as const;

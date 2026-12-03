@@ -110,6 +110,14 @@ export const GROUP_SLOTS: readonly GroupSlot[] = [
   { zone: 'right', xPct: 89, yPct: 8 },
   { zone: 'right', xPct: 78, yPct: 27 },
   { zone: 'right', xPct: 91, yPct: 46 },
-  { zone: 'center', xPct: 44, yPct: 9 },
+  { zone: 'center', xPct: 44, yPct: 16 },
   { zone: 'center', xPct: 58, yPct: 47 },
 ];
+
+/** Leaving the section: Neo blurs into black, like Home, so Stack Invaders starts from black. */
+export const BULLET_FADE = {
+  start: 'top top',
+  end: '80% top',
+  scrub: true,
+  maxBlurPx: 8,
+} as const;
