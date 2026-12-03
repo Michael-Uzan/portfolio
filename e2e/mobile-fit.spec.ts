@@ -18,6 +18,8 @@ const RABBIT = { name: /follow the white rabbit/i };
 const CHUNK_MS = 10_000;
 const MAX_CHUNKS = 12;
 const ONE_LINE_RATIO = 1.6;
+/** Largest drift of a bullet group (`BULLET_GROUP.driftPx` max); the config imports `@/` paths e2e can't resolve. */
+const MAX_DRIFT_PX = 16;
 
 function shotPath(project: string, name: string): string {
   return `${SHOTS_DIR}/${project.replaceAll(/\W+/g, '-')}--${name}.png`;
@@ -105,6 +107,23 @@ test.describe('fits on phones', () => {
       await page.waitForTimeout(SETTLE_MS);
       await page.screenshot({ path: shotPath(testInfo.project.name, `0-home-fade-${step}`) });
     }
+  });
+
+  test('bullet groups stay above the terminal, drift included', async ({ page }) => {
+    const section = page.locator(`#${SECTION_IDS.bulletTime}`);
+    await section.evaluate((el) => {
+      scrollTo(0, el.getBoundingClientRect().top + scrollY);
+    });
+    const terminal = section.getByRole('region', { name: 'Terminal about Michael' });
+    await expect(terminal).toBeVisible();
+    await page.waitForTimeout(SETTLE_MS);
+    const terminalTop = (await terminal.boundingBox())?.y ?? 0;
+    const groupBottoms = await section
+      .locator('[data-group]')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom));
+
+    expect(groupBottoms.length).toBeGreaterThan(0);
+    expect(Math.max(...groupBottoms) + MAX_DRIFT_PX).toBeLessThanOrEqual(terminalTop);
   });
 
   test('stack invaders fits: title, HUD, arena, start text, tag strip', async ({
