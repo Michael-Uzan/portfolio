@@ -1,0 +1,83 @@
+/*
+ * Site theme: fonts, the green scale and glows. `colors.ts` and `fonts.ts` mirror these values
+ * for canvas code; `theme.test.ts` keeps them in sync.
+ */
+
+/*
+ * Bebas Neue is self-hosted (public/fonts, copied from @fontsource/bebas-neue, SIL OFL) so
+ * index.html can preload it. `optional` means a late font is skipped for that page view
+ * instead of swapped in: the narrow display font changes how the title wraps, and a swap
+ * would shift the whole journey (CLS).
+ */
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
+}
+
+/* VT323 is self-hosted (public/fonts, from @fontsource/vt323, SIL OFL) and preloaded; same `optional` reasoning as Bebas Neue. */
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2');
+}
+
+@theme {
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-terminal: 'VT323', ui-monospace, 'Courier New', monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* One green scale: bright for rain-like light, base for text, borders and glows. */
+  --color-matrix-bright: #4ade80;
+  --color-matrix: #1fa84f;
+  --color-matrix-dim: #0f6b2f;
+  --color-matrix-deep: #003b00;
+  /* Shiny neon for live game signals: score, healthy hull bar, ship light. */
+  --color-matrix-neon: #00ff41;
+  /* Green-tinted neutrals for terminal labels, frames and fills. */
+  --color-matrix-muted: #88aa99;
+  --color-matrix-line: #1c2a1c;
+  --color-matrix-void: #050a05;
+
+  /* Game states: hull warning, damage and failure. */
+  --color-warn: #ff9f1a;
+  --color-alert: #ff2a2a;
+  --color-alert-deep: #3a0000;
+}
+
+/* Dark shadow keeps text legible over the rain; the green halo ties it to the palette. */
+@utility text-glow {
+  text-shadow:
+    3px 8px 5px rgb(0 0 0 / 0.9),
+    0 0 8px rgb(0 0 0 / 0.8),
+    0 0 16px --alpha(var(--color-matrix) / 80%),
+    0 0 32px --alpha(var(--color-matrix) / 60%),
+    0 0 64px --alpha(var(--color-matrix) / 40%);
+}
+
+/* Soft halo for terminal titles. */
+@utility text-glow-sm {
+  text-shadow: 0 0 10px var(--color-matrix);
+}
+
+/* Terminal panels. */
+@utility box-glow {
+  box-shadow:
+    0 0 0 1px --alpha(var(--color-matrix) / 50%),
+    0 0 24px --alpha(var(--color-matrix) / 60%),
+    0 0 64px --alpha(var(--color-matrix) / 40%),
+    0 0 120px --alpha(var(--color-matrix) / 25%);
+}
+
+/* Round buttons and the portrait. */
+@utility box-glow-sm {
+  box-shadow: 0 0 16px --alpha(var(--color-matrix) / 40%);
+}
+@utility box-glow-md {
+  box-shadow: 0 0 32px --alpha(var(--color-matrix) / 50%);
+}

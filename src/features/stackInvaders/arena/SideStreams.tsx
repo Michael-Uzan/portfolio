@@ -23,7 +23,7 @@ export const SideStreams = ({ side }: SideStreamsProps) => {
           key={index}
           data-text={stream.text}
           data-head={stream.head}
-          className="si-stream w-3.5 text-center text-[13px] leading-[14px] break-all text-[#00ff41] [text-shadow:0_0_6px_#00ff41] before:content-[attr(data-text)] after:block after:text-white after:content-[attr(data-head)] after:[text-shadow:0_0_10px_#fff]"
+          className="si-stream w-3.5 text-center text-[13px] leading-[14px] break-all text-matrix-bright [text-shadow:0_0_6px_var(--color-matrix-bright)] before:content-[attr(data-text)] after:block after:text-white after:content-[attr(data-head)] after:[text-shadow:0_0_10px_#fff]"
           style={{
             animationDuration: `${stream.durationS}s`,
             animationDelay: `-${stream.delayS}s`,

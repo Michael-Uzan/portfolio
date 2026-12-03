@@ -19,7 +19,7 @@ export const Terminal = ({ lines, label, className }: TerminalProps) => {
     <section
       aria-label={label}
       className={cn(
-        'border-matrix/60 rounded-md border bg-black/80 px-5 py-3 text-left font-terminal text-xl leading-tight md:text-2xl text-matrix shadow-[0_0_0_1px_rgb(31_168_79/0.5),0_0_24px_rgb(31_168_79/0.6),0_0_64px_rgb(31_168_79/0.4),0_0_120px_rgb(31_168_79/0.25)] backdrop-blur-sm',
+        'border-matrix/60 rounded-md border bg-black/80 px-5 py-3 text-left font-terminal text-xl leading-tight md:text-2xl text-matrix box-glow backdrop-blur-sm',
         className,
       )}
     >

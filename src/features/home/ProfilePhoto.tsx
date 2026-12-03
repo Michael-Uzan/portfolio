@@ -6,7 +6,7 @@ import { PORTRAIT } from './home.config';
 // The brightness filter lives on the image only; on the ring it would wash the green out.
 export const ProfilePhoto = () => {
   return (
-    <div className="relative z-10 size-(--home-photo) overflow-hidden rounded-full border-2 border-matrix bg-black shadow-[0_0_32px_rgb(31_168_79/0.5)] md:size-44">
+    <div className="relative z-10 size-(--home-photo) overflow-hidden rounded-full border-2 border-matrix bg-black box-glow-md md:size-44">
       <img
         src={portrait448}
         srcSet={`${portrait320} 320w, ${portrait448} 448w`}

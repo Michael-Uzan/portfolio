@@ -24,16 +24,16 @@ export const GameResult = ({ failed, score, unlockedCount, total, onRestart }: G
     <div
       className={
         failed
-          ? 'absolute inset-0 z-10 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[radial-gradient(circle,#3a000088,#000c_70%)] p-4 text-center'
-          : 'absolute inset-0 z-10 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[radial-gradient(circle,#00300088,#000c_70%)] p-4 text-center'
+          ? 'absolute inset-0 z-10 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-alert-deep)_53%,transparent),#000c_70%)] p-4 text-center'
+          : 'absolute inset-0 z-10 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-matrix-deep)_55%,transparent),#000c_70%)] p-4 text-center'
       }
     >
       <div role="status" className="flex flex-col items-center gap-3">
         <p
           className={
             failed
-              ? 'font-mono text-3xl font-bold tracking-widest text-[#ff2a2a] [text-shadow:0_0_12px_#ff2a2a,3px_0_#0ff8] md:text-4xl'
-              : 'font-mono text-3xl font-bold tracking-widest text-[#00ff41] [text-shadow:0_0_12px_#00ff41] md:text-4xl'
+              ? 'font-mono text-3xl font-bold tracking-widest text-alert [text-shadow:0_0_12px_var(--color-alert),3px_0_#0ff8] md:text-4xl'
+              : 'font-mono text-3xl font-bold tracking-widest text-matrix text-glow-sm md:text-4xl'
           }
         >
           {failed ? 'SYSTEM FAILURE' : 'THERE IS NO BUG'}

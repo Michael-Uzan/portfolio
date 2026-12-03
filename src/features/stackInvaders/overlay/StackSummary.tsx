@@ -9,7 +9,7 @@ interface StackSummaryProps {
 export const StackSummary = ({ items }: StackSummaryProps) => {
   return (
     <div className="font-terminal flex w-full max-w-md flex-col gap-1 text-left text-base">
-      <p className="text-[#8a9]">$ stack --all</p>
+      <p className="text-matrix-muted">$ stack --all</p>
       {groupByCategory(items).map((group) => (
         <div key={group.category} className="grid grid-cols-[5.5rem_1fr] items-start gap-1">
           <span style={{ color: STACK_CATEGORY_COLORS[group.category] }}>{group.category}</span>

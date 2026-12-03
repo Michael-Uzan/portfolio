@@ -1,3 +1,6 @@
+import { MATRIX_GREEN } from '@/theme/colors';
+import { FONT_STACK } from '@/theme/fonts';
+
 /** Digital-rain background behind the page. Ranges are [min, max]. */
 export const MATRIX_RAIN = {
   /** Frame cap — the effect reads as smooth at 30 fps and halves the work of 60. */
@@ -28,8 +31,8 @@ export const MATRIX_RAIN = {
   headColor: '#ffffff',
   /** Blur radius (px) of the leading character's glow; 0 turns it off. */
   headGlow: 8,
-  trailColor: '#4ade80',
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  trailColor: MATRIX_GREEN.bright,
+  fontFamily: FONT_STACK.mono,
   /** Depth layers: far columns are small, slow and dim; near ones big, fast and bright. Speed is rows per frame. */
   depths: {
     far: { fontSize: 10, speed: [0.3, 0.5], alpha: [0.35, 0.6] },

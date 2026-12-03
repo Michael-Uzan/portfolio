@@ -11,7 +11,7 @@ export const HullBar = ({ hull }: HullBarProps) => {
   const level = hullLevel(hull);
 
   return (
-    <span className="flex items-center gap-2 text-xs text-[#8a9]">
+    <span className="flex items-center gap-2 text-xs text-matrix-muted">
       HULL
       <span
         role="meter"
@@ -20,7 +20,7 @@ export const HullBar = ({ hull }: HullBarProps) => {
         aria-valuemax={STACK_INVADERS.hullMax}
         aria-valuenow={hull}
         data-level={level}
-        className="h-2 w-20 border border-[#2a3a2a] bg-[#0b120b] md:w-30"
+        className="h-2 w-20 border border-matrix-line bg-matrix-void md:w-30"
       >
         <i
           className={cn(
