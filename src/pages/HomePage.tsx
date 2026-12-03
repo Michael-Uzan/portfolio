@@ -1,7 +1,8 @@
 import { profile } from '@/content/profile';
 import { BulletTimeSection } from '@/features/bulletTime/BulletTimeSection';
 import { HomeSection } from '@/features/home/HomeSection';
-import { JourneySection } from '@/features/journey/JourneySection';
+// import { JourneySection } from '@/features/journey/JourneySection';
+import { StackInvadersSection } from '@/features/stackInvaders/StackInvadersSection';
 
 export const HomePage = () => {
   return (
@@ -9,7 +10,9 @@ export const HomePage = () => {
       <title>{`${profile.name} · ${profile.headline}`}</title>
       <HomeSection />
       <BulletTimeSection />
-      <JourneySection />
+      <StackInvadersSection />
+      {/* TODO: add Journey Section  */}
+      {/* <JourneySection /> */}
     </>
   );
 };
