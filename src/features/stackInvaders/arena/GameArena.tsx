@@ -40,7 +40,7 @@ export const GameArena = ({
       aria-label="Game arena: click or press Enter to fire"
       disabled={!playing}
       onClick={fire}
-      className="relative block size-full cursor-crosshair touch-manipulation overflow-hidden rounded-none border border-[#1c2a1c] p-0 hover:bg-transparent dark:hover:bg-transparent disabled:opacity-100"
+      className="relative block size-full cursor-crosshair touch-manipulation overflow-hidden rounded-none p-0 hover:bg-transparent dark:hover:bg-transparent disabled:opacity-100"
     >
       {bugs.map((bug) => {
         const item = itemOf(bug);

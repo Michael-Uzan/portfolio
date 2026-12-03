@@ -1,7 +1,9 @@
 import type { CSSProperties, Ref } from 'react';
 import { STACK_INVADERS } from '@/config/stackInvaders.config';
+import { cn } from '@/lib/utils';
 import { unlockedBoxRem } from './hud.utils';
 import { categoryColor, techSlug } from '../stack.utils';
+import { PANEL_FRAME } from '../stackInvaders.styles';
 
 interface UnlockedStackProps {
   unlocked: readonly string[];
@@ -20,7 +22,9 @@ export const UnlockedStack = ({ unlocked, total, endRef }: UnlockedStackProps) =
   const newestFirst = [...unlocked].reverse();
 
   return (
-    <div className="font-terminal w-full border border-[#1c2a1c] bg-[#020402] px-2.5 py-2 text-[#00ff41]">
+    <div
+      className={cn('font-terminal w-full bg-[#020402] px-2.5 py-2 text-[#00ff41]', PANEL_FRAME)}
+    >
       <p className="flex justify-between text-base">
         <span>
           <span className="text-[#8a9]">$</span> stack --unlocked{' '}
