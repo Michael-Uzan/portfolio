@@ -21,6 +21,7 @@ import { useBulletTime } from './useBulletTime';
 export const BulletTimeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
@@ -36,7 +37,7 @@ export const BulletTimeSection = () => {
     paused: !inView,
   });
 
-  useBulletReveal({ sectionRef, fieldRef, enabled: !reducedMotion });
+  useBulletReveal({ sectionRef, fieldRef, headingRef, enabled: !reducedMotion });
   useScrollFade({
     sectionRef,
     contentRefs: [photoRef, contentRef],
@@ -89,10 +90,9 @@ export const BulletTimeSection = () => {
         ref={contentRef}
         className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-6 md:pb-32"
       >
-        <SectionHeading
-          {...SECTION_HEADINGS.bulletTime}
-          className="pointer-events-none absolute inset-x-0 top-4 z-10 px-4"
-        />
+        <div ref={headingRef} className="pointer-events-none absolute inset-x-0 top-4 z-10 px-4">
+          <SectionHeading {...SECTION_HEADINGS.bulletTime} />
+        </div>
         <div
           ref={fieldRef}
           className="absolute inset-y-0 left-1/2 w-full -translate-x-1/2"
