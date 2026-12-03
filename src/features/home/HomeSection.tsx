@@ -3,11 +3,12 @@ import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
 import { terminalLines } from '@/content/terminal';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useScrollFade } from '@/hooks/useScrollFade';
 import { HomeLinks } from './links/HomeLinks';
 import { HomeScrollCue } from './scroll/HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
+import { HOME_FADE } from './home.config';
 import { HOME_FLUID_VARS } from './home.utils';
-import { useHomeFade } from './scroll/useHomeFade';
 
 export const HomeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,7 +16,13 @@ export const HomeSection = () => {
   const veilRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
-  useHomeFade({ sectionRef, contentRef, veilRef, enabled: !reducedMotion });
+  useScrollFade({
+    sectionRef,
+    contentRefs: [contentRef],
+    veilRef,
+    enabled: !reducedMotion,
+    config: HOME_FADE,
+  });
 
   return (
     <section

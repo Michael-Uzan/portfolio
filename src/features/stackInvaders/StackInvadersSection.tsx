@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { SECTION_IDS } from '@/consts/sections.consts';
+import { SectionHeading } from '@/components/SectionHeading';
+import { SECTION_HEADINGS, SECTION_IDS } from '@/consts/sections.consts';
 import { stack } from '@/content/stack';
 import { COARSE_POINTER_QUERY } from '@/config/breakpoints.config';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -26,18 +27,12 @@ export const StackInvadersSection = () => {
     <section
       ref={sectionRef}
       id={SECTION_IDS.stackInvaders}
-      aria-labelledby="stack-invaders-title"
+      aria-labelledby={SECTION_HEADINGS.stackInvaders.id}
       className="relative flex h-svh min-h-[36rem] flex-col items-center overflow-hidden px-4 pt-4 pb-3"
     >
       {!reducedMotion && <SideStreams side="left" />}
       {!reducedMotion && <SideStreams side="right" />}
-      <p className="text-[11px] tracking-[0.3em] text-[#00ff41]/80">// stack invaders</p>
-      <h2
-        id="stack-invaders-title"
-        className="font-terminal text-center text-xl tracking-wider text-[#00ff41] [text-shadow:0_0_10px_#00ff41] md:text-3xl"
-      >
-        EXTERMINATE THE STACK BUGS
-      </h2>
+      <SectionHeading {...SECTION_HEADINGS.stackInvaders} />
       {reducedMotion ? (
         <div className="mt-6 flex flex-col items-center gap-4">
           <p className="text-sm text-neutral-300">Motion is off. Here&apos;s the stack.</p>
