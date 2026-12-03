@@ -5,6 +5,7 @@ import { stack } from '@/content/stack';
 import { COARSE_POINTER_QUERY } from '@/config/breakpoints.config';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { cn } from '@/lib/utils';
 import { GameArena } from './arena/GameArena';
 import { SideStreams } from './arena/SideStreams';
 import { GAME_STATUS } from './engine/game.consts';
@@ -14,6 +15,7 @@ import { UnlockedStack } from './hud/UnlockedStack';
 import { useStackInvaders } from './loop/useStackInvaders';
 import { GameOverlay } from './overlay/GameOverlay';
 import { StackSummary } from './overlay/StackSummary';
+import { PANEL_FRAME } from './stackInvaders.styles';
 import './stackInvaders.css';
 
 export const StackInvadersSection = () => {
@@ -46,7 +48,7 @@ export const StackInvadersSection = () => {
             </span>
             <HullBar hull={ui.hull} />
           </div>
-          <div className="relative min-h-0 flex-1 md:max-h-[38rem]">
+          <div className={cn('relative min-h-0 flex-1 md:max-h-[38rem]', PANEL_FRAME)}>
             <div
               className={
                 ui.status === GAME_STATUS.failed || ui.status === GAME_STATUS.won
