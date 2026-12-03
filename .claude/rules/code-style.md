@@ -36,6 +36,11 @@
 - One blank line before `return` (unless it is the first line of the block).
 - Prettier owns everything else. Don't hand-format.
 
+## No magic values
+
+- No bare string literals for states, events or data attributes: use an `as const` object and derive the type (`GAME_STATUS.playing`, `type GameStatus = (typeof GAME_STATUS)[keyof typeof GAME_STATUS]`). No TS `enum` (`erasableSyntaxOnly`).
+- No unexplained numbers in logic: name them (`dxPx`, `ARENA_FULL_PCT`) or move them to config.
+
 ## Types
 
 - Component Props may stay inline in the component file (one small interface).

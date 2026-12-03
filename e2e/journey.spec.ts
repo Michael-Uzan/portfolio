@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('journey', () => {
+// Journey hidden on the home page until it is reworked (TODO)
+test.describe.skip('journey', () => {
   test('shows the title and the milestone list', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 2, name: /my evolution/i })).toBeVisible();
@@ -39,7 +40,9 @@ test.describe('journey', () => {
       await expect(button).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
     }
   });
+});
 
+test.describe('not found', () => {
   test('unknown routes show the 404 page', async ({ page }) => {
     await page.goto('/no-such-page');
     await expect(page.getByRole('heading', { level: 1, name: '404' })).toBeVisible();
@@ -48,7 +51,8 @@ test.describe('journey', () => {
   });
 });
 
-test.describe('journey with reduced motion', () => {
+// Journey hidden on the home page until it is reworked (TODO)
+test.describe.skip('journey with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('does not pin the section and draws a static digital-rain background', async ({ page }) => {

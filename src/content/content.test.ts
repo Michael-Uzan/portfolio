@@ -8,6 +8,8 @@ import { terminalLinesSchema } from './terminal.schemas';
 import { BULLET_TERMINAL } from '@/config/bulletTime.config';
 import { introBlock, terminalBlocks } from './bulletTime';
 import { terminalBlocksSchema } from './bulletTime.schemas';
+import { stack } from './stack';
+import { stackSchema } from './stack.schemas';
 
 const station = {
   id: 'sample',
@@ -102,4 +104,39 @@ describe('bullet time content', () => {
       expect(block.lines[0]).toMatch(/^\$ \S/);
     },
   );
+});
+
+const tech = {
+  name: 'React',
+  label: 'React',
+  category: 'frontend',
+  color: '#61dafb',
+  sprite: 'a',
+} as const;
+
+describe('stack content', () => {
+  it('passes the stack schema', () => {
+    const result = stackSchema.safeParse(stack);
+    expect(result.error?.issues).toBeUndefined();
+  });
+
+  it('has 29 techs', () => {
+    expect(stack).toHaveLength(29);
+  });
+
+  it('rejects duplicate names', () => {
+    expect(stackSchema.safeParse([tech, tech]).success).toBe(false);
+  });
+
+  it('rejects a bug label longer than 8 characters', () => {
+    expect(stackSchema.safeParse([{ ...tech, label: 'Microservices' }]).success).toBe(false);
+  });
+
+  it('rejects an unknown category', () => {
+    expect(stackSchema.safeParse([{ ...tech, category: 'devops' }]).success).toBe(false);
+  });
+
+  it('rejects a color that is not #rrggbb', () => {
+    expect(stackSchema.safeParse([{ ...tech, color: 'red' }]).success).toBe(false);
+  });
 });

@@ -1,0 +1,82 @@
+/* Keyframes for the Stack Invaders section. Only runs when the game runs (reduced motion never mounts it). */
+@keyframes si-fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes si-glitch {
+  0% {
+    transform: translate(0);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  100% {
+    transform: translate(-3px, 1px);
+  }
+}
+@keyframes si-shake {
+  25% {
+    transform: translate(-4px, 2px);
+  }
+  50% {
+    transform: translate(4px, -2px);
+  }
+  75% {
+    transform: translate(-2px, 1px);
+  }
+}
+@keyframes si-drip {
+  from {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+}
+@keyframes si-pulse {
+  50% {
+    opacity: 0.65;
+  }
+}
+.si-stream {
+  animation: si-fall linear infinite;
+  mask-image: linear-gradient(transparent, #000 85%);
+}
+/* Set by the game loop: data-hit on a bug for 200 ms, data-shake on the arena for 300 ms. !important beats the inline muted-color filter. */
+[data-hit] > .si-bug-body {
+  background: #fff;
+  animation: si-glitch 0.2s steps(2) 1;
+  filter: drop-shadow(3px 0 0 #f0f) drop-shadow(-3px 0 0 #0ff) !important;
+}
+[data-shake] {
+  animation: si-shake 0.3s;
+}
+/* Red flash over the arena on a ship hit. */
+@keyframes si-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+[data-shake]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(255 0 0 / 0.27);
+  animation: si-flash 0.3s forwards;
+}
+.si-drip {
+  animation: si-drip 0.8s ease-in forwards;
+}
+.si-pulse {
+  animation: si-pulse 1.2s ease-in-out infinite;
+}
