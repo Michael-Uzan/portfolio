@@ -15,9 +15,9 @@ export const TerminalLine = ({ line, active }: TerminalLineProps) => {
   return (
     <p className={cn('min-h-[1lh] whitespace-pre-wrap', isInput && 'text-white')}>
       {line}
-      {active && (
+      {active ? (
         <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] bg-matrix" />
-      )}
+      ) : null}
     </p>
   );
 };

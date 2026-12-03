@@ -5,14 +5,14 @@ test.use({ reducedMotion: 'no-preference' });
 /** Scrolls so the seam is at `progress` of its ScrollTrigger range (top at bottom → bottom at 60%). */
 async function scrollSeamTo(page: Page, kind: string, progress: number) {
   await page.evaluate(
-    ([seamKind, p]) => {
+    ([seamKind, seamProgress]) => {
       const seam = document.querySelector<HTMLElement>(`[data-seam="${seamKind}"]`);
       if (!seam) {
         throw new Error(`no ${seamKind} seam`);
       }
       const top = seam.getBoundingClientRect().top + window.scrollY;
       const range = seam.offsetHeight + window.innerHeight * 0.4;
-      window.scrollTo(0, top - window.innerHeight + range * p);
+      window.scrollTo(0, top - window.innerHeight + range * seamProgress);
     },
     [kind, progress] as const,
   );

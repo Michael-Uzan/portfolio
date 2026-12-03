@@ -37,8 +37,8 @@ async function killBugsUntil(page: Page, count: number): Promise<void> {
       const centres = [...(arena?.querySelectorAll(':scope > div:has(> .si-bug-body)') ?? [])]
         .filter((el) => !el.hasAttribute('data-dead'))
         .map((el) => el.getBoundingClientRect())
-        .filter((r) => box && r.top > box.top && r.bottom < box.bottom - 60)
-        .map((r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 }));
+        .filter((rect) => box && rect.top > box.top && rect.bottom < box.bottom - 60)
+        .map((rect) => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }));
 
       return centres.sort((a, b) => b.y - a.y).at(0) ?? null;
     });
@@ -101,8 +101,8 @@ test.describe('fits on phones', () => {
     await expect(page.locator(`#${SECTION_IDS.bulletTime}`)).toBeAttached();
 
     for (const [step, ratio] of FADE_STEPS.entries()) {
-      await page.evaluate((r) => {
-        scrollTo(0, innerHeight * r);
+      await page.evaluate((fraction) => {
+        scrollTo(0, innerHeight * fraction);
       }, ratio);
       await page.waitForTimeout(SETTLE_MS);
       await page.screenshot({ path: shotPath(testInfo.project.name, `0-home-fade-${step}`) });
@@ -145,7 +145,7 @@ test.describe('fits on phones', () => {
     const startText = await page
       .getByRole('button', { name: /wake up, visitor/i })
       .evaluate((el) =>
-        [...el.querySelectorAll('span')].every((s) => s.scrollWidth <= s.clientWidth),
+        [...el.querySelectorAll('span')].every((span) => span.scrollWidth <= span.clientWidth),
       );
     const strip = page.getByRole('list', { name: 'Unlocked stack' });
     const boxHeight = () => strip.evaluate((el) => el.getBoundingClientRect().height);
@@ -195,7 +195,7 @@ test.describe('fits on phones', () => {
       await page.clock.runFor(CHUNK_MS);
     }
     await expect(failure).toBeVisible();
-    const m = await section.getByRole('button', RABBIT).evaluate((el) => {
+    const metrics = await section.getByRole('button', RABBIT).evaluate((el) => {
       const style = getComputedStyle(el);
       const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
 
@@ -208,10 +208,10 @@ test.describe('fits on phones', () => {
         clientWidth: el.clientWidth,
       };
     });
-    testInfo.annotations.push({ type: 'rabbit-width', description: String(m.width) });
+    testInfo.annotations.push({ type: 'rabbit-width', description: String(metrics.width) });
     await page.screenshot({ path: shotPath(testInfo.project.name, 'stack-invaders-failed') });
 
-    expect(m.height).toBeLessThan(m.line * ONE_LINE_RATIO + m.padding);
-    expect(m.scrollWidth).toBeLessThanOrEqual(m.clientWidth);
+    expect(metrics.height).toBeLessThan(metrics.line * ONE_LINE_RATIO + metrics.padding);
+    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
   });
 });

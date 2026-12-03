@@ -4,7 +4,8 @@ import { SEAM_KIND } from '@/consts/rabbit.consts';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { SeamKind } from '@/types/rabbit.types';
 import { FallingRabbit } from './FallingRabbit';
-import { FALLING_RABBIT_STYLE, seamHeight } from './rabbitFall.utils';
+import { FALLING_RABBIT_STYLE } from './rabbitFall.styles';
+import { seamHeight } from './rabbitFall.utils';
 import { useRabbitFall } from './useRabbitFall';
 
 interface RabbitSeamProps {
@@ -29,12 +30,12 @@ export const RabbitSeam = ({ kind }: RabbitSeamProps) => {
       className="pointer-events-none relative"
       style={{ height: seamHeight(reducedMotion) }}
     >
-      {!reducedMotion && <FallingRabbit rabbitRef={rabbitRef} trailRef={trailRef} />}
-      {showStill && (
+      {!reducedMotion ? <FallingRabbit rabbitRef={rabbitRef} trailRef={trailRef} /> : null}
+      {showStill ? (
         <div data-landed-rabbit className="absolute bottom-0 left-1/2" style={FALLING_RABBIT_STYLE}>
           <Rabbit className="size-full" />
         </div>
-      )}
+      ) : null}
     </div>
   );
 };

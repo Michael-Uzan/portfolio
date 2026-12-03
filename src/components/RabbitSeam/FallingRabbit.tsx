@@ -1,8 +1,9 @@
 import { Rabbit } from 'lucide-react';
 import { useState, type Ref } from 'react';
+import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import { FALL_TRAIL } from '@/config/rabbit.config';
 import { randomGlyphs } from '@/utils/random.utils';
-import { FALLING_RABBIT_STYLE, TRAIL_GLYPH_STYLE, TRAIL_GLYPHS } from './rabbitFall.utils';
+import { FALLING_RABBIT_STYLE, TRAIL_GLYPH_STYLE } from './rabbitFall.styles';
 
 interface FallingRabbitProps {
   rabbitRef: Ref<HTMLDivElement>;
@@ -11,7 +12,7 @@ interface FallingRabbitProps {
 
 /** Hidden until the fall hook moves it; sits above the section veils (z-20). */
 export const FallingRabbit = ({ rabbitRef, trailRef }: FallingRabbitProps) => {
-  const [glyphs] = useState(() => randomGlyphs(FALL_TRAIL.count, TRAIL_GLYPHS));
+  const [glyphs] = useState(() => randomGlyphs(FALL_TRAIL.count, RAIN_GLYPHS));
 
   return (
     <>

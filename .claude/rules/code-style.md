@@ -48,6 +48,17 @@
 - Test and e2e files may keep small local helper types inline.
 - Prefer `interface` for object shapes, `type` for unions and aliases.
 
+## Names
+
+- No single-letter identifiers, except `i` and `j` (loop indexes), `x` and `y` (coordinates),
+  `a` and `b` (sort comparators) and `_` (unused). A name says what the value is:
+
+  ```ts
+  const eased = easeInOutQuad(progress); // not `p`
+  sections.filter((section) => section.visible); // not `(s) =>`
+  element.addEventListener('click', (event) => …); // not `(e) =>`
+  ```
+
 ## Size
 
 - Source files ≤ 200 lines, tests ≤ 300 (ESLint `max-lines`). Split before they sprawl.
@@ -55,5 +66,5 @@
 ## Enforced by ESLint
 
 `curly`, `max-lines`, `@stylistic/padding-line-between-statements` (return),
-`no-restricted-syntax` (function style). `pnpm lint` must pass with zero warnings.
+`id-length` (names), `no-restricted-syntax` (function style, JSX ternary, `.utils.ts` holds functions only). `pnpm lint` must pass with zero warnings.
 `curly` is re-enabled after `eslint-config-prettier`, which turns it off.

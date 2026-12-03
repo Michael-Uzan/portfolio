@@ -31,9 +31,9 @@ export function segmentDistancePx(
   segEnd: Point,
   arena: ArenaSize,
 ): number {
-  const toPx = (p: Point): Point => ({
-    x: pctToPx(p.x, arena.width),
-    y: pctToPx(p.y, arena.height),
+  const toPx = (pointPct: Point): Point => ({
+    x: pctToPx(pointPct.x, arena.width),
+    y: pctToPx(pointPct.y, arena.height),
   });
   const pointPx = toPx(point);
   const closest = closestPointOnSegment(pointPx, toPx(segStart), toPx(segEnd));

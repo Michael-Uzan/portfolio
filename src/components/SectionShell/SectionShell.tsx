@@ -46,7 +46,7 @@ export const SectionShell = ({
       data-rain-rabbit={config.rainRabbit}
       className={cn('relative overflow-hidden', className)}
     >
-      {shellHeading && <SectionHeading {...config.heading} rabbit={config.eyebrowRabbit} />}
+      {shellHeading ? <SectionHeading {...config.heading} rabbit={config.eyebrowRabbit} /> : null}
       {children}
       <div
         ref={veilRef}

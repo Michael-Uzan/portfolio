@@ -33,8 +33,8 @@ export const StackInvadersSection = () => {
       fadeRefs={[contentRef]}
       className="flex h-svh min-h-[36rem] flex-col items-center px-4 pt-4 pb-3"
     >
-      {!reducedMotion && <SideStreams side="left" />}
-      {!reducedMotion && <SideStreams side="right" />}
+      {!reducedMotion ? <SideStreams side="left" /> : null}
+      {!reducedMotion ? <SideStreams side="right" /> : null}
       <div ref={contentRef} className="flex min-h-0 w-full flex-1 flex-col items-center">
         {reducedMotion ? (
           <div className="mt-6 flex flex-col items-center gap-4">

@@ -1,4 +1,5 @@
 import { RAIN_RABBIT_TUNING } from '@/config/rabbit.config';
+import { RABBIT_ICON_PATH } from '@/consts/rabbit.consts';
 import type { Random } from '@/types/random.types';
 import { drawRainRabbit } from './drawRainRabbit';
 import { readTargets } from './rainRabbit.dom.utils';
@@ -6,7 +7,6 @@ import type { RabbitArt, RainRabbit, RainRabbitEvent } from './rainRabbit.types'
 import {
   canAddOutline,
   isEventDone,
-  RABBIT_ICON_PATH,
   rabbitMask,
   scheduleNext,
   spawnEvent,
@@ -63,7 +63,7 @@ export function createRainRabbit(random: Random = Math.random): RainRabbit {
       for (const event of events) {
         drawRainRabbit(ctx, event, now, scrollY, art, random);
       }
-      events = events.filter((e) => !isEventDone(e, now, scrollY, viewport.height));
+      events = events.filter((event) => !isEventDone(event, now, scrollY, viewport.height));
     },
   };
 }

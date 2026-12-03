@@ -41,3 +41,6 @@ export const MATRIX_RAIN = {
   /** Columns per cluster for each depth, and the gap after each cluster (in mid-size columns). */
   cluster: { far: [2, 4], mid: [2, 4], near: [0, 1], gap: [0, 1] },
 } as const;
+
+/** `MATRIX_RAIN.glyphs` split once into single characters (Katakana are multi-byte), for random picks. */
+export const RAIN_GLYPHS = Array.from(MATRIX_RAIN.glyphs);

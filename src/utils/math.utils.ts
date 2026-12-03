@@ -11,10 +11,10 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 /** Quadratic ease-in-out over [0, 1]. */
-export function easeInOutQuad(t: number): number {
-  if (t < 0.5) {
-    return 2 * t * t;
+export function easeInOutQuad(progress: number): number {
+  if (progress < 0.5) {
+    return 2 * progress * progress;
   }
 
-  return 1 - (-2 * t + 2) ** 2 / 2;
+  return 1 - (-2 * progress + 2) ** 2 / 2;
 }

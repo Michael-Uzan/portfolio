@@ -1,16 +1,10 @@
-import { MATRIX_RAIN } from '@/config/matrixRain.config';
+import { MATRIX_RAIN, RAIN_GLYPHS } from '@/config/matrixRain.config';
 import { RABBIT_COLORS, RAIN_RABBIT_TUNING } from '@/config/rabbit.config';
 import { RABBIT_ICON_SIZE, RAIN_RABBIT } from '@/consts/rabbit.consts';
 import type { Random } from '@/types/random.types';
 import { randomGlyph } from '@/utils/random.utils';
 import type { RabbitArt, RabbitCell, RainRabbitEvent } from './rainRabbit.types';
-import {
-  glyphHeadY,
-  outlineCellAlpha,
-  outlineDriftRows,
-  RAIN_RABBIT_GLYPHS,
-  shapeBoxWidth,
-} from './rainRabbit.utils';
+import { glyphHeadY, outlineCellAlpha, outlineDriftRows, shapeBoxWidth } from './rainRabbit.utils';
 
 const { alpha, glyph, outline } = RAIN_RABBIT_TUNING;
 
@@ -61,7 +55,7 @@ function drawOutline(
       return;
     }
     if (random() < outline.rerollChance) {
-      event.glyphs[index] = randomGlyph(RAIN_RABBIT_GLYPHS, random);
+      event.glyphs[index] = randomGlyph(RAIN_GLYPHS, random);
     }
     ctx.globalAlpha = outline.alpha * cellAlpha;
     ctx.fillText(

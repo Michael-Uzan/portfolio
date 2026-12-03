@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
+import { GROUP_DIAMETER_CSS } from '@/config/bulletTime.config';
 import { cn } from '@/lib/utils';
 import type { GroupSpec } from '@/types/bulletTime.types';
-import { GROUP_DIAMETER_CSS } from './bulletGroups.utils';
 import { BULLET_SPRITES } from './bulletSprites';
 
 interface BulletGroupProps {

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { round } from '@/utils/math.utils';
 import { HOME_FLUID } from './home.config';
 import type { FluidSize } from './home.types';
@@ -13,8 +12,3 @@ export function fluidHeightSize({ min, max, maxVw }: FluidSize): string {
 
   return maxVw === undefined ? fluid : `min(${fluid}, ${maxVw}vw)`;
 }
-
-/** CSS variables the mobile hero classes read (`--home-title`, `--home-photo`, …). */
-export const HOME_FLUID_VARS = Object.fromEntries(
-  Object.entries(HOME_FLUID.sizes).map(([name, size]) => [`--home-${name}`, fluidHeightSize(size)]),
-) as CSSProperties;

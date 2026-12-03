@@ -1,5 +1,5 @@
 import { DESKTOP_MIN_WIDTH } from '@/config/breakpoints.config';
-import { MATRIX_RAIN } from '@/config/matrixRain.config';
+import { MATRIX_RAIN, RAIN_GLYPHS } from '@/config/matrixRain.config';
 import type { Random } from '@/types/random.types';
 import { between, intBetween, randomGlyphs } from '@/utils/random.utils';
 import type {
@@ -15,7 +15,6 @@ import type {
 const {
   depths,
   cluster,
-  glyphs,
   longAlpha,
   longAlphaMobile,
   longMin,
@@ -26,8 +25,6 @@ const {
   trailLength,
 } = MATRIX_RAIN;
 const DEPTH_ORDER: Record<RainDepth, number> = { far: 0, mid: 1, near: 2 };
-/** Split once: every step may pick a glyph and Katakana are multi-byte. */
-const GLYPHS = Array.from(glyphs);
 
 /** One group of columns, e.g. 2 far + 3 mid + 1 near, shuffled so every cluster looks different. */
 export function buildCluster(random: Random = Math.random): RainDepth[] {
@@ -74,9 +71,9 @@ export function pickEvenly(
 ): Set<number> {
   const picks = Math.min(count, Math.max(min, Math.round(count * ratio)));
   const chosen = new Set<number>();
-  for (let k = 0; k < picks; k++) {
-    const from = Math.floor((k * count) / picks);
-    const to = Math.floor(((k + 1) * count) / picks);
+  for (let pick = 0; pick < picks; pick++) {
+    const from = Math.floor((pick * count) / picks);
+    const to = Math.floor(((pick + 1) * count) / picks);
     chosen.add(from + Math.floor(random() * (to - from)));
   }
 
@@ -84,19 +81,19 @@ export function pickEvenly(
 }
 
 function randomTrail(length: number, random: Random): string[] {
-  return randomGlyphs(length, GLYPHS, random);
+  return randomGlyphs(length, RAIN_GLYPHS, random);
 }
 
 /** Stable number in [0, 1) for a seed and an integer: the same pair always gives the same value. */
-function hash01(seed: number, n: number): number {
-  const mixed = Math.imul(seed ^ Math.imul(n, 0x9e3779b1), 0x85ebca6b);
+function hash01(seed: number, index: number): number {
+  const mixed = Math.imul(seed ^ Math.imul(index, 0x9e3779b1), 0x85ebca6b);
 
   return ((mixed ^ (mixed >>> 15)) >>> 0) / 2 ** 32;
 }
 
 /** Stable glyph for a row of a long column: the same seed and row always give the same character. */
 export function glyphAt(seed: number, row: number): string {
-  return GLYPHS[Math.floor(hash01(seed, row) * GLYPHS.length)] ?? '';
+  return RAIN_GLYPHS[Math.floor(hash01(seed, row) * RAIN_GLYPHS.length)] ?? '';
 }
 
 /** x of one streak of a column: a stable random spot inside a long column's lane, or a short column's own x. */
@@ -181,7 +178,7 @@ export function stepRain(
       if (rows <= 0) {
         return { ...column, y };
       }
-      const fresh = randomGlyphs(rows, GLYPHS, random);
+      const fresh = randomGlyphs(rows, RAIN_GLYPHS, random);
 
       return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, column.trail) };
     }),

@@ -4,7 +4,7 @@ import neo2400 from '@/assets/bullet-time/neo-2400.webp';
 import neo3456 from '@/assets/bullet-time/neo-3456.webp';
 import neo640 from '@/assets/bullet-time/neo-640.webp';
 import { SectionHeading, SectionShell } from '@/components/SectionShell';
-import { BULLET_GROUP, NEO_IMAGE } from '@/config/bulletTime.config';
+import { BULLET_GROUP, NEO_FADE_MASK, NEO_IMAGE } from '@/config/bulletTime.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -12,7 +12,6 @@ import { BulletGroup } from './bullets/BulletGroup';
 import { BulletTimeTerminal } from './terminal/BulletTimeTerminal';
 import { GROUPS } from './bullets/bulletGroups';
 import { NeoDecode } from './decode/NeoDecode';
-import { NEO_FADE_MASK } from './decode/neoDecode.utils';
 import { useBulletReveal } from './bullets/useBulletReveal';
 import { useBulletDrift } from './bullets/useBulletDrift';
 import { useBulletTime } from './useBulletTime';
@@ -70,7 +69,7 @@ export const BulletTimeSection = () => {
           className="size-full object-cover object-[40%_10%] opacity-70 md:object-[50%_20%]"
         />
       </div>
-      {!reducedMotion && <NeoDecode />}
+      {!reducedMotion ? <NeoDecode /> : null}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgb(0_0_0/0.85)_100%)]"
@@ -105,12 +104,12 @@ export const BulletTimeSection = () => {
           ))}
         </div>
         <div className="relative flex w-full justify-center">
-          {started && (
+          {started ? (
             <BulletTimeTerminal
               key={`${state.round}:${state.stoppedIds.length}`}
               block={state.current}
             />
-          )}
+          ) : null}
         </div>
       </div>
     </SectionShell>

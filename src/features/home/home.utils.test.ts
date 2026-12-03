@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HOME_FLUID } from './home.config';
-import { fluidHeightSize, HOME_FLUID_VARS } from './home.utils';
+import { HOME_FLUID_VARS } from './home.styles';
+import { fluidHeightSize } from './home.utils';
 
 /** Evaluates the svh-linear part of a fluid size at a given screen height. */
 function sizeAt(css: string, heightPx: number): number {

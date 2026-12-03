@@ -8,6 +8,16 @@
 - Merge classes with `cn` (`@/lib/utils`) — it resolves Tailwind conflicts.
   Generated shadcn files in `components/ui/` import `cn` from `'cn'` directly; app code uses `@/lib/utils`.
 
+## JSX conditionals
+
+- Conditional rendering is a ternary with `null`, never `&&`:
+
+  ```tsx
+  <p>{showCursor ? <Cursor /> : null}</p>
+  ```
+
+  Not `<p>{showCursor && <Cursor />}</p>`. Enforced by ESLint.
+
 ## Accessibility
 
 - Semantic elements first (`button`, `nav`, `ol`); `aria-*` only where semantics fall short.

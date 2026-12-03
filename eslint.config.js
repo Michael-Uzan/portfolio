@@ -8,6 +8,22 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const baseRestrictedSyntax = [
+  {
+    selector: 'FunctionDeclaration:has(JSXElement), FunctionDeclaration:has(JSXFragment)',
+    message: 'Components use arrow functions: export const X = () => …',
+  },
+  {
+    selector:
+      ':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression:not(:has(JSXElement)):not(:has(JSXFragment))',
+    message: 'Plain logic, utils and hooks use `function name() {}`.',
+  },
+  {
+    selector: "JSXExpressionContainer > LogicalExpression[operator='&&']",
+    message: 'Use `cond ? <X /> : null`, not `&&`, in JSX.',
+  },
+];
+
 export default defineConfig([
   globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results', '.lighthouseci']),
   {
@@ -33,18 +49,11 @@ export default defineConfig([
         'error',
         { blankLine: 'always', prev: '*', next: 'return' },
       ],
-      'no-restricted-syntax': [
+      'id-length': [
         'error',
-        {
-          selector: 'FunctionDeclaration:has(JSXElement), FunctionDeclaration:has(JSXFragment)',
-          message: 'Components use arrow functions: export const X = () => …',
-        },
-        {
-          selector:
-            ':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression:not(:has(JSXElement)):not(:has(JSXFragment))',
-          message: 'Plain logic, utils and hooks use `function name() {}`.',
-        },
+        { min: 2, exceptions: ['i', 'j', 'x', 'y', 'a', 'b', '_'], properties: 'never' },
       ],
+      'no-restricted-syntax': ['error', ...baseRestrictedSyntax],
     },
   },
   {
@@ -55,6 +64,22 @@ export default defineConfig([
   {
     files: ['**/*.test.{ts,tsx}'],
     rules: { 'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }] },
+  },
+  {
+    // Not *.utils.test.ts: the glob needs the file to end in .utils.ts.
+    files: ['**/*.utils.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...baseRestrictedSyntax,
+        {
+          selector:
+            'Program > VariableDeclaration, Program > ExportNamedDeclaration > VariableDeclaration',
+          message:
+            '`.utils.ts` holds functions only: put styles in `.styles.ts`, derived values in `.config.ts`.',
+        },
+      ],
+    },
   },
   prettier,
   {

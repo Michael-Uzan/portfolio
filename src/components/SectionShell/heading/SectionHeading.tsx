@@ -17,7 +17,7 @@ export const SectionHeading = ({ id, eyebrow, title, rabbit, className }: Sectio
     <header className={cn('flex flex-col items-center', className)}>
       <p className="relative inline-flex items-center gap-1.5 text-[11px] tracking-[0.3em] text-[#00ff41]/80">
         <span>{eyebrow}</span>
-        {rabbit && <EyebrowRabbitIcon kind={rabbit} />}
+        {rabbit ? <EyebrowRabbitIcon kind={rabbit} /> : null}
       </p>
       <h2
         id={id}

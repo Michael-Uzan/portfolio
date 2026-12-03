@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TypewriterState, TypewriterTiming } from './Terminal.types';
-import { INITIAL_STATE, isComplete, nextStep, visibleLines } from './useTypewriter.utils';
+import { INITIAL_STATE } from './useTypewriter.consts';
+import { isComplete, nextStep, visibleLines } from './useTypewriter.utils';
 
 const TIMING: TypewriterTiming = { charDelayMs: 10, lineDelayMs: 100 };
 

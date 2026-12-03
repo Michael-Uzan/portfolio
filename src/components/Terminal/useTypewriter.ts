@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { LineModes, TypewriterState, TypewriterTiming } from './Terminal.types';
-import { INITIAL_STATE, isComplete, nextStep, visibleLines } from './useTypewriter.utils';
+import { INITIAL_STATE } from './useTypewriter.consts';
+import { isComplete, nextStep, visibleLines } from './useTypewriter.utils';
 
 export interface UseTypewriterResult {
   lines: string[];

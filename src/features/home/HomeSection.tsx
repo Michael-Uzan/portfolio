@@ -8,7 +8,7 @@ import { HomeLinks } from './links/HomeLinks';
 import { HomeScrollCue } from './scroll/HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
 import { HOME_FADE } from './home.config';
-import { HOME_FLUID_VARS } from './home.utils';
+import { HOME_FLUID_VARS } from './home.styles';
 
 export const HomeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);

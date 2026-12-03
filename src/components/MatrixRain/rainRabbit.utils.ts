@@ -1,30 +1,10 @@
-import { MATRIX_RAIN } from '@/config/matrixRain.config';
+import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import { RAIN_RABBIT_TUNING } from '@/config/rabbit.config';
-import {
-  GUTTER_SIDE,
-  RABBIT_ICON_PATHS,
-  RABBIT_ICON_SIZE,
-  RAIN_RABBIT,
-} from '@/consts/rabbit.consts';
+import { GUTTER_SIDE, RABBIT_ICON_SIZE, RAIN_RABBIT } from '@/consts/rabbit.consts';
 import type { Random } from '@/types/random.types';
 import type { GutterSide, RainRabbitMode, RainRabbitShape } from '@/types/rabbit.types';
 import { between, randomGlyphs } from '@/utils/random.utils';
 import type { RabbitCell, RainRabbitEvent, SpawnOptions, TaggedSection } from './rainRabbit.types';
-
-const {
-  gutterRatio,
-  marginPx,
-  minVisiblePx,
-  intervalMs,
-  outlineChance,
-  maxOutlines,
-  leftChance,
-  glyph,
-  outline,
-} = RAIN_RABBIT_TUNING;
-
-export const RABBIT_ICON_PATH = RABBIT_ICON_PATHS.join(' ');
-export const RAIN_RABBIT_GLYPHS = Array.from(MATRIX_RAIN.glyphs);
 
 /** Cells of a grid laid over the 24px icon whose centre lies on the stroke. */
 export function rabbitMask(
@@ -46,10 +26,10 @@ export function rabbitMask(
 
 export function shapeBoxWidth(shape: RainRabbitShape): number {
   if (shape === RAIN_RABBIT.outline) {
-    return outline.grid * outline.fontPx;
+    return RAIN_RABBIT_TUNING.outline.grid * RAIN_RABBIT_TUNING.outline.fontPx;
   }
 
-  return glyph.fontPx * glyph.iconScale;
+  return RAIN_RABBIT_TUNING.glyph.fontPx * RAIN_RABBIT_TUNING.glyph.iconScale;
 }
 
 /** Left edge (screen px) of a box inside one side gutter, or null when the gutter is too narrow. */
@@ -59,11 +39,12 @@ export function gutterX(
   side: GutterSide,
   random: Random,
 ): number | null {
-  const room = viewportWidth * gutterRatio - boxWidth - marginPx;
+  const room =
+    viewportWidth * RAIN_RABBIT_TUNING.gutterRatio - boxWidth - RAIN_RABBIT_TUNING.marginPx;
   if (room < 0) {
     return null;
   }
-  const offset = marginPx + random() * room;
+  const offset = RAIN_RABBIT_TUNING.marginPx + random() * room;
   const x = side === GUTTER_SIDE.left ? offset : viewportWidth - offset - boxWidth;
 
   return x;
@@ -77,7 +58,9 @@ export function visibleTargets(
   const viewBottom = scrollY + viewportHeight;
 
   return sections.filter(
-    (s) => Math.min(s.bottom, viewBottom) - Math.max(s.top, scrollY) >= minVisiblePx,
+    (section) =>
+      Math.min(section.bottom, viewBottom) - Math.max(section.top, scrollY) >=
+      RAIN_RABBIT_TUNING.minVisiblePx,
   );
 }
 
@@ -85,21 +68,22 @@ export function resolveShape(mode: RainRabbitMode, random: Random): RainRabbitSh
   if (mode !== RAIN_RABBIT.both) {
     return mode;
   }
-  const shape = random() < outlineChance ? RAIN_RABBIT.outline : RAIN_RABBIT.glyph;
+  const shape =
+    random() < RAIN_RABBIT_TUNING.outlineChance ? RAIN_RABBIT.outline : RAIN_RABBIT.glyph;
 
   return shape;
 }
 
 export function countOutlines(events: readonly RainRabbitEvent[]): number {
-  return events.filter((e) => e.shape === RAIN_RABBIT.outline).length;
+  return events.filter((event) => event.shape === RAIN_RABBIT.outline).length;
 }
 
 export function canAddOutline(events: readonly RainRabbitEvent[]): boolean {
-  return countOutlines(events) < maxOutlines;
+  return countOutlines(events) < RAIN_RABBIT_TUNING.maxOutlines;
 }
 
 export function scheduleNext(now: number, random: Random): number {
-  return now + between(intervalMs, random);
+  return now + between(RAIN_RABBIT_TUNING.intervalMs, random);
 }
 
 /** Page-px top of an outline box: inside the visible part of the section, fully on screen. */
@@ -109,7 +93,7 @@ function outlineTop(
   viewportHeight: number,
   random: Random,
 ): number {
-  const boxHeight = outline.grid * outline.fontPx;
+  const boxHeight = RAIN_RABBIT_TUNING.outline.grid * RAIN_RABBIT_TUNING.outline.fontPx;
   const from = Math.max(target.top, scrollY);
   const to = Math.min(target.bottom, scrollY + viewportHeight) - boxHeight;
   const top = to <= from ? from : from + random() * (to - from);
@@ -130,7 +114,7 @@ export function spawnEvent({
   if (!target) {
     return null;
   }
-  const side = random() < leftChance ? GUTTER_SIDE.left : GUTTER_SIDE.right;
+  const side = random() < RAIN_RABBIT_TUNING.leftChance ? GUTTER_SIDE.left : GUTTER_SIDE.right;
   const preferred = resolveShape(target.mode, random);
   const outlineBlocked = preferred === RAIN_RABBIT.outline && !allowOutline;
   const fits =
@@ -144,23 +128,31 @@ export function spawnEvent({
   const top = isGlyph
     ? scrollY - shapeBoxWidth(shape)
     : outlineTop(target, scrollY, viewport.height, random);
-  const glyphs = randomGlyphs(isGlyph ? glyph.trail : cellCount, RAIN_RABBIT_GLYPHS, random);
+  const glyphs = randomGlyphs(
+    isGlyph ? RAIN_RABBIT_TUNING.glyph.trail : cellCount,
+    RAIN_GLYPHS,
+    random,
+  );
 
   return { shape, x, top, startedAt: now, glyphs };
 }
 
 /** Page-px y of a glyph stream's head. */
 export function glyphHeadY(event: RainRabbitEvent, now: number): number {
-  return event.top + (now - event.startedAt) * glyph.speedPxPerMs;
+  return event.top + (now - event.startedAt) * RAIN_RABBIT_TUNING.glyph.speedPxPerMs;
 }
 
 function outlineFadeFrom(index: number): number {
-  return outline.inMs + outline.holdMs + (index % outline.staggerEvery) * outline.staggerMs;
+  return (
+    RAIN_RABBIT_TUNING.outline.inMs +
+    RAIN_RABBIT_TUNING.outline.holdMs +
+    (index % RAIN_RABBIT_TUNING.outline.staggerEvery) * RAIN_RABBIT_TUNING.outline.staggerMs
+  );
 }
 
 /** Rows light up top to bottom during `inMs`, hold, then fade out slightly staggered. */
 export function outlineCellAlpha(cell: RabbitCell, index: number, elapsedMs: number): number {
-  const appearAt = (cell.row / outline.grid) * outline.inMs;
+  const appearAt = (cell.row / RAIN_RABBIT_TUNING.outline.grid) * RAIN_RABBIT_TUNING.outline.inMs;
   if (elapsedMs < appearAt) {
     return 0;
   }
@@ -169,11 +161,11 @@ export function outlineCellAlpha(cell: RabbitCell, index: number, elapsedMs: num
     return 1;
   }
 
-  return Math.max(0, 1 - (elapsedMs - fadeFrom) / outline.outMs);
+  return Math.max(0, 1 - (elapsedMs - fadeFrom) / RAIN_RABBIT_TUNING.outline.outMs);
 }
 
 export function outlineDriftRows(elapsedMs: number): number {
-  return elapsedMs * outline.driftRowsPerMs;
+  return elapsedMs * RAIN_RABBIT_TUNING.outline.driftRowsPerMs;
 }
 
 export function isEventDone(
@@ -184,10 +176,14 @@ export function isEventDone(
 ): boolean {
   const elapsed = now - event.startedAt;
   if (event.shape === RAIN_RABBIT.outline) {
-    return elapsed > outlineFadeFrom(outline.staggerEvery - 1) + outline.outMs;
+    return (
+      elapsed >
+      outlineFadeFrom(RAIN_RABBIT_TUNING.outline.staggerEvery - 1) +
+        RAIN_RABBIT_TUNING.outline.outMs
+    );
   }
   const belowScreen =
     glyphHeadY(event, now) - scrollY > viewportHeight + shapeBoxWidth(event.shape);
 
-  return belowScreen || elapsed > glyph.maxMs;
+  return belowScreen || elapsed > RAIN_RABBIT_TUNING.glyph.maxMs;
 }

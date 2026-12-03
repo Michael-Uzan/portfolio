@@ -1,9 +1,7 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
-import { RAIN_RABBIT } from '@/consts/rabbit.consts';
+import { RAIN_RABBIT_MODES } from '@/consts/rabbit.consts';
 import type { RainRabbitMode } from '@/types/rabbit.types';
 import type { TaggedSection } from './rainRabbit.types';
-
-const RAIN_RABBIT_MODES: readonly string[] = Object.values(RAIN_RABBIT);
 
 function isRainRabbitMode(value: string | undefined): value is RainRabbitMode {
   return value !== undefined && RAIN_RABBIT_MODES.includes(value);

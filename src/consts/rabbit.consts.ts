@@ -4,6 +4,9 @@ export const SEAM_KIND = { fall: 'fall', land: 'land' } as const;
 /** What a section's rain shows: one stream headed by the rabbit, a rabbit outline of glyphs, or either. */
 export const RAIN_RABBIT = { glyph: 'glyph', outline: 'outline', both: 'both' } as const;
 
+/** Every `RAIN_RABBIT` value, for checking a `data-rain-rabbit` attribute. */
+export const RAIN_RABBIT_MODES: readonly string[] = Object.values(RAIN_RABBIT);
+
 /** The tiny rabbit in a section's `// eyebrow` line. */
 export const EYEBROW_RABBIT = { peek: 'peek', hop: 'hop' } as const;
 
@@ -23,6 +26,9 @@ export const RABBIT_ICON_PATHS = [
   'M20 8.54V4a2 2 0 1 0-4 0v3',
   'M7.612 12.524a3 3 0 1 0-1.6 4.3',
 ] as const;
+
+/** The icon paths joined into one `Path2D` string. */
+export const RABBIT_ICON_PATH = RABBIT_ICON_PATHS.join(' ');
 
 /** Side of the lucide viewBox the paths are drawn in. */
 export const RABBIT_ICON_SIZE = 24;

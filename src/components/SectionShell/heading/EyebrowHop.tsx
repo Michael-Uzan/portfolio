@@ -1,7 +1,7 @@
 import { Rabbit } from 'lucide-react';
 import { useRef } from 'react';
 import { EYEBROW_RABBIT } from '@/consts/rabbit.consts';
-import { EYEBROW_RABBIT_STYLE } from './eyebrow.utils';
+import { EYEBROW_RABBIT_STYLE } from './eyebrow.styles';
 import { useEyebrowState } from './useEyebrowState';
 import { useHopEnd } from './useHopEnd';
 

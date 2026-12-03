@@ -16,11 +16,14 @@ export const journeyStationSchema = z.object({
 export const journeySchema = z
   .array(journeyStationSchema)
   .min(1)
-  .refine((stations) => new Set(stations.map((s) => s.id)).size === stations.length, {
+  .refine((stations) => new Set(stations.map((station) => station.id)).size === stations.length, {
     message: 'Station ids must be unique',
   })
   .refine(
     (stations) =>
-      stations.every((s, index) => index === 0 || s.year >= (stations[index - 1]?.year ?? s.year)),
+      stations.every(
+        (station, index) =>
+          index === 0 || station.year >= (stations[index - 1]?.year ?? station.year),
+      ),
     { message: 'Stations must be ordered oldest first' },
   );

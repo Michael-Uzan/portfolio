@@ -3,8 +3,6 @@ import type { CanvasSize } from '@/types/canvas.types';
 import type { RainColumn, RainState } from './MatrixRain.types';
 import { glyphAt, streakX } from './rain';
 
-const { headColor, headGlow, trailColor, fontFamily } = MATRIX_RAIN;
-
 /** A streak head reaching the viewport: its page row and a streak id that stays put as it falls. */
 interface VisibleHead {
   row: number;
@@ -42,7 +40,7 @@ export function drawFrame(
   scrollY: number,
 ): void {
   ctx.clearRect(0, 0, width, height);
-  ctx.shadowColor = headColor;
+  ctx.shadowColor = MATRIX_RAIN.headColor;
   let font = 0;
   for (const column of rain.columns) {
     const { fontSize, trail } = column;
@@ -53,7 +51,7 @@ export function drawFrame(
     // Columns are sorted by depth, so the font only changes a few times per frame.
     if (fontSize !== font) {
       font = fontSize;
-      ctx.font = `${font}px ${fontFamily}`;
+      ctx.font = `${font}px ${MATRIX_RAIN.fontFamily}`;
     }
     // Short columns overshoot the home bottom before they restart; cut them there so they never spill.
     const floor = column.long ? Infinity : column.bound - scrollY;
@@ -64,7 +62,7 @@ export function drawFrame(
         continue;
       }
       ctx.shadowBlur = 0;
-      ctx.fillStyle = trailColor;
+      ctx.fillStyle = MATRIX_RAIN.trailColor;
       for (let i = trail - 1; i >= 1; i--) {
         const y = headY - i * fontSize;
         if (y + fontSize < 0 || y > height || y + fontSize > floor) {
@@ -81,8 +79,8 @@ export function drawFrame(
         continue;
       }
       ctx.globalAlpha = column.alpha;
-      ctx.shadowBlur = headGlow;
-      ctx.fillStyle = headColor;
+      ctx.shadowBlur = MATRIX_RAIN.headGlow;
+      ctx.fillStyle = MATRIX_RAIN.headColor;
       ctx.fillText(
         column.long ? glyphAt(column.seed, headRow) : (column.glyphs[0] ?? ''),
         x,
