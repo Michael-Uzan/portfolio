@@ -3,11 +3,11 @@ import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
 import { terminalLines } from '@/content/terminal';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { HomeLinks } from './HomeLinks';
-import { HomeScrollCue } from './HomeScrollCue';
+import { HomeLinks } from './links/HomeLinks';
+import { HomeScrollCue } from './scroll/HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
 import { HOME_FLUID_VARS } from './home.utils';
-import { useHomeFade } from './useHomeFade';
+import { useHomeFade } from './scroll/useHomeFade';
 
 export const HomeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);

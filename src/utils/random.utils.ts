@@ -15,6 +15,15 @@ export function randomGlyph(glyphs: readonly string[], random: Random = Math.ran
   return glyphs[Math.floor(random() * glyphs.length)] ?? '';
 }
 
+/** `count` random glyphs from the set. */
+export function randomGlyphs(
+  count: number,
+  glyphs: readonly string[],
+  random: Random = Math.random,
+): string[] {
+  return Array.from({ length: count }, () => randomGlyph(glyphs, random));
+}
+
 /** Deterministic Random (mulberry32): the same seed always gives the same sequence. */
 export function createSeededRandom(seed: number): Random {
   let state = seed >>> 0;

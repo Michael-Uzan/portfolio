@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { terminalBlocks } from '@/content/bulletTime';
-import { GROUPS } from './bulletGroups';
+import { GROUPS } from './bullets/bulletGroups';
 import { BulletTimeSection } from './BulletTimeSection';
 
 function firstBullet(): HTMLElement {

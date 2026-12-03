@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_FADE } from './home.config';
+import { HOME_FADE } from '../home.config';
 import { applyHomeFade } from './useHomeFade.utils';
 
 function setup() {

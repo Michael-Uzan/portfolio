@@ -1,7 +1,7 @@
 import { DESKTOP_MIN_WIDTH } from '@/config/breakpoints.config';
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { Random } from '@/types/random.types';
-import { between, intBetween, randomGlyph } from '@/utils/random.utils';
+import { between, intBetween, randomGlyphs } from '@/utils/random.utils';
 import type {
   CreateRainOptions,
   LayoutColumn,
@@ -84,7 +84,7 @@ export function pickEvenly(
 }
 
 function randomTrail(length: number, random: Random): string[] {
-  return Array.from({ length }, () => randomGlyph(GLYPHS, random));
+  return randomGlyphs(length, GLYPHS, random);
 }
 
 /** Stable number in [0, 1) for a seed and an integer: the same pair always gives the same value. */
@@ -181,7 +181,7 @@ export function stepRain(
       if (rows <= 0) {
         return { ...column, y };
       }
-      const fresh = Array.from({ length: rows }, () => randomGlyph(GLYPHS, random));
+      const fresh = randomGlyphs(rows, GLYPHS, random);
 
       return { ...column, y, glyphs: [...fresh, ...column.glyphs].slice(0, column.trail) };
     }),

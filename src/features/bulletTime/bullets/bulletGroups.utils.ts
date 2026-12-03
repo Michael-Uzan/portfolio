@@ -1,3 +1,4 @@
+import { GROUP_ZONE } from '@/consts/bulletTime.consts';
 import { BULLET_GROUP } from '@/config/bulletTime.config';
 import type { Random } from '@/types/random.types';
 import type {
@@ -40,7 +41,7 @@ function randomSign(random: Random): number {
 function pickSprite(zone: GroupZone, dotIndex: number, random: Random): BulletSprite {
   const pool: readonly BulletSprite[] = zoneSprites[zone];
   // Side groups always get one side-view and one center bullet; the rest are random from the pool.
-  if (zone !== 'center' && dotIndex < 2) {
+  if (zone !== GROUP_ZONE.center && dotIndex < 2) {
     return dotIndex === 0 ? (pool[0] ?? 'centerA') : (zoneSprites.center[0] ?? 'centerA');
   }
 
