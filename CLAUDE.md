@@ -4,6 +4,9 @@ Personal portfolio of Michael Uzan: a home hero (portrait, auto-typing terminal)
 clusters of bullets you click to make a terminal print about me), then "Stack Invaders" (shoot bugs labeled
 with my stack to unlock it). A scroll-driven "My Evolution" journey is hidden until it is reworked.
 Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section.
+Down the rabbit hole: content sections share a `SectionShell` (heading with a tiny peek/hop rabbit, scroll-out
+fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the last one;
+and small gray rabbits now and then in the section rain.
 Single page, static, deployed on Vercel.
 
 ## Stack

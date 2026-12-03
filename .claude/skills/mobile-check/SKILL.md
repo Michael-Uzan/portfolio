@@ -25,8 +25,13 @@ Every UI change must fit on these five phones (real viewports, browser bars incl
 3. Open every screenshot in `test-results/mobile/` with the Read tool. All of them, every phone.
    Look for: clipped or overlapping text, buttons off screen or too small to tap, awkward line
    wraps, content hidden behind other content, broken transitions in the `home-fade` shots.
-4. Fix anything you find, run again, and look again.
-5. Tell the user which phones you checked and what you fixed.
+4. The suite does not screenshot the rabbit seams. When a change touches sections, seams or
+   `SectionShell`, also check them on the Galaxy Z Fold 5 (344×882, motion on) with a throwaway Playwright
+   script: scroll the `[data-seam="fall"]` seam to mid-fall and the page to its bottom (`land` seam),
+   screenshot both, and check the rabbit and trail stay on screen and the rabbit lands upright at the
+   seam's bottom.
+5. Fix anything you find, run again, and look again.
+6. Tell the user which phones you checked and what you fixed.
 
 ## New section or screen
 
