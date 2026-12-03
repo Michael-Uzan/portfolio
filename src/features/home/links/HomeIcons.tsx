@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react';
+import { HOME_LINK_ICON } from './homeLinks.consts';
 import type { HomeLinkIcon } from './homeLinks.types';
 
 const ICON_CLASS = 'size-[45%]';
@@ -17,10 +18,10 @@ const LinkedInIcon = () => (
 );
 
 export const HomeIcon = ({ name }: { name: HomeLinkIcon }) => {
-  if (name === 'github') {
+  if (name === HOME_LINK_ICON.github) {
     return <GitHubIcon />;
   }
-  if (name === 'linkedin') {
+  if (name === HOME_LINK_ICON.linkedin) {
     return <LinkedInIcon />;
   }
 

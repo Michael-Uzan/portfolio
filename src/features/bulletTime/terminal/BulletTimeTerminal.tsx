@@ -3,7 +3,7 @@ import { useTypewriter } from '@/components/Terminal/useTypewriter';
 import { BULLET_TERMINAL, BULLET_TIME } from '@/config/bulletTime.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { TerminalBlock } from '@/types/bulletTime.types';
-import { isMaskedLine, outputLineIndexes, typedInputLineIndexes } from './bulletTime.utils';
+import { isMaskedLine, outputLineIndexes, typedInputLineIndexes } from './terminalLines.utils';
 import { TerminalLine } from './TerminalLine';
 
 interface BulletTimeTerminalProps {

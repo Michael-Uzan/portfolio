@@ -1,6 +1,6 @@
 import { BULLET_TERMINAL } from '@/config/bulletTime.config';
 import { cn } from '@/lib/utils';
-import { isMaskedLine } from './bulletTime.utils';
+import { isMaskedLine } from './terminalLines.utils';
 
 interface TerminalLineProps {
   line: string;

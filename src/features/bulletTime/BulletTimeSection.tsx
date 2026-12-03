@@ -7,13 +7,13 @@ import { BULLET_GROUP, NEO_IMAGE } from '@/config/bulletTime.config';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { BulletGroup } from './BulletGroup';
-import { BulletTimeTerminal } from './BulletTimeTerminal';
-import { GROUPS } from './bulletGroups';
-import { NeoDecode } from './NeoDecode';
-import { NEO_FADE_MASK } from './neoDecode.utils';
-import { useBulletReveal } from './useBulletReveal';
-import { useBulletDrift } from './useBulletDrift';
+import { BulletGroup } from './bullets/BulletGroup';
+import { BulletTimeTerminal } from './terminal/BulletTimeTerminal';
+import { GROUPS } from './bullets/bulletGroups';
+import { NeoDecode } from './decode/NeoDecode';
+import { NEO_FADE_MASK } from './decode/neoDecode.utils';
+import { useBulletReveal } from './bullets/useBulletReveal';
+import { useBulletDrift } from './bullets/useBulletDrift';
 import { useBulletTime } from './useBulletTime';
 
 export const BulletTimeSection = () => {

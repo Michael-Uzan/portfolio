@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HOME_FADE } from './home.config';
+import { HOME_FADE } from '../home.config';
 import { applyHomeFade } from './useHomeFade.utils';
 import type { HomeFadeOptions } from './useHomeFade.types';
 

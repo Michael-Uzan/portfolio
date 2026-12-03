@@ -1,4 +1,4 @@
-import { HOME_FADE } from './home.config';
+import { HOME_FADE } from '../home.config';
 
 /**
  * At rest the filter is removed, not set to blur(0): any filter makes the content a backdrop root,

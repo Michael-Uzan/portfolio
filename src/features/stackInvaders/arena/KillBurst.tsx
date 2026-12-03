@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 're
 import { createPortal } from 'react-dom';
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import { STACK_INVADERS } from '@/config/stackInvaders.config';
-import { randomGlyph } from '@/utils/random.utils';
+import { randomGlyphs } from '@/utils/random.utils';
 import type { Burst } from './arena.types';
 import { DripColumn } from './DripColumn';
 
@@ -18,7 +18,7 @@ export const KillBurst = ({ burst, targetRef, onDone }: KillBurstProps) => {
     const glyphs = Array.from(MATRIX_RAIN.glyphs);
 
     return Array.from({ length: STACK_INVADERS.burstColumns }, () =>
-      Array.from({ length: STACK_INVADERS.burstGlyphs }, () => randomGlyph(glyphs)).join(''),
+      randomGlyphs(STACK_INVADERS.burstGlyphs, glyphs).join(''),
     );
   });
   const [pill, setPill] = useState(burst.from);

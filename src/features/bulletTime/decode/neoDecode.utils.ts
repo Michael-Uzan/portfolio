@@ -4,7 +4,7 @@ import type { DecodeColumn, DecodePositions } from '@/types/bulletTime.types';
 import type { CanvasSize } from '@/types/canvas.types';
 import type { Random } from '@/types/random.types';
 import { clamp } from '@/utils/math.utils';
-import { between, intBetween, randomGlyph } from '@/utils/random.utils';
+import { between, intBetween, randomGlyphs } from '@/utils/random.utils';
 
 const {
   columnWidthPx,
@@ -48,7 +48,7 @@ export function createDecodeColumns(width: number, random: Random): DecodeColumn
   );
 
   return delays.map((start, index) => {
-    const glyphs = Array.from({ length: glyphCount }, () => randomGlyph(DECODE_GLYPHS, random));
+    const glyphs = randomGlyphs(glyphCount, DECODE_GLYPHS, random);
 
     return {
       x: index * columnWidthPx,

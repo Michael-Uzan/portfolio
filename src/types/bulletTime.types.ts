@@ -1,3 +1,4 @@
+import type { GROUP_ZONE } from '@/consts/bulletTime.consts';
 import type { z } from 'zod';
 import type { terminalBlockSchema } from '@/content/bulletTime.schemas';
 
@@ -21,7 +22,7 @@ export interface DotSpec {
 
 /** A cluster of dots the visitor clicks as one. Position is the group's center, in percent of the section. */
 /** Which side of Neo a group sits on; it decides which bullets fly in it. */
-export type GroupZone = 'left' | 'center' | 'right';
+export type GroupZone = (typeof GROUP_ZONE)[keyof typeof GROUP_ZONE];
 
 export interface GroupSpec {
   id: string;
