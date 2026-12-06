@@ -175,3 +175,33 @@
     animation: terminal-blink 1.06s steps(1) infinite;
   }
 }
+
+@keyframes tap-hint-ring {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+@keyframes tap-hint-finger {
+  0%,
+  60%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  75% {
+    transform: translate(-6px, -8px) scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tap-hint-ring {
+    animation: tap-hint-ring 2s ease-in-out infinite;
+  }
+  .tap-hint-finger {
+    animation: tap-hint-finger 2s ease-in-out infinite;
+  }
+}

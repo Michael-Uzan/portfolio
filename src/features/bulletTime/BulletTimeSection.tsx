@@ -4,8 +4,15 @@ import neo2400 from '@/assets/bullet-time/neo-2400.webp';
 import neo3456 from '@/assets/bullet-time/neo-3456.webp';
 import neo640 from '@/assets/bullet-time/neo-640.webp';
 import { SectionHeading, SectionShell } from '@/components/SectionShell';
-import { BULLET_GROUP, NEO_FADE_MASK, NEO_IMAGE } from '@/config/bulletTime.config';
+import {
+  BULLET_GROUP,
+  BULLET_LOCK,
+  NEO_FADE_MASK,
+  NEO_IMAGE,
+  TAP_HINT,
+} from '@/config/bulletTime.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
+import { cn } from '@/lib/utils';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { BulletGroup } from './bullets/BulletGroup';
@@ -25,6 +32,8 @@ export const BulletTimeSection = () => {
   const reducedMotion = usePrefersReducedMotion();
   const inView = useInView(sectionRef);
   const [started, setStarted] = useState(false);
+  const [doneKey, setDoneKey] = useState('');
+  const [everStopped, setEverStopped] = useState(false);
   const { state, stop } = useBulletTime();
   const { holdGroup, releaseGroup, freezeGroup } = useBulletDrift({
     scopeRef: sectionRef,
@@ -36,6 +45,12 @@ export const BulletTimeSection = () => {
 
   useBulletReveal({ sectionRef, fieldRef, headingRef, enabled: !reducedMotion });
 
+  const blockKey = `${state.round}:${state.stoppedIds.length}`;
+  const typing = doneKey !== blockKey;
+  // The intro locks without dimming, so the bullets are bright when the section first rests at top.
+  const dimmed = typing && state.stoppedIds.length > 0;
+  const hintGroupId = GROUPS[TAP_HINT.slotIndex]?.id;
+
   const shell = SECTION_SHELLS.bulletTime;
 
   // The intro types the first time the visitor actually reaches the section.
@@ -46,6 +61,17 @@ export const BulletTimeSection = () => {
   const handleStop = (id: string) => {
     freezeGroup(id);
     stop(id);
+    setEverStopped(true);
+  };
+
+  const shouldShowHint = (id: string) => {
+    const hintVisible = !typing && !everStopped;
+
+    return hintVisible && id === hintGroupId;
+  };
+
+  const handleTypingDone = () => {
+    setDoneKey(blockKey);
   };
 
   return (
@@ -90,24 +116,38 @@ export const BulletTimeSection = () => {
           className="absolute inset-y-0 left-1/2 w-full -translate-x-1/2"
           style={{ maxWidth: BULLET_GROUP.fieldMaxWidthPx }}
         >
-          {GROUPS.map((spec, index) => (
-            <BulletGroup
-              key={`${state.round}:${spec.id}`}
-              spec={spec}
-              index={index}
-              total={GROUPS.length}
-              stopped={state.stoppedIds.includes(spec.id)}
-              onHold={holdGroup}
-              onRelease={releaseGroup}
-              onStop={handleStop}
-            />
-          ))}
+          <div
+            className={cn(
+              'absolute inset-0 transition-opacity',
+              typing ? 'pointer-events-none' : '',
+            )}
+            style={{
+              opacity: dimmed ? BULLET_LOCK.dimmedOpacity : 1,
+              transitionDuration: `${BULLET_LOCK.transitionMs}ms`,
+            }}
+          >
+            {GROUPS.map((spec, index) => (
+              <BulletGroup
+                key={`${state.round}:${spec.id}`}
+                spec={spec}
+                index={index}
+                total={GROUPS.length}
+                stopped={state.stoppedIds.includes(spec.id)}
+                locked={typing}
+                showHint={shouldShowHint(spec.id)}
+                onHold={holdGroup}
+                onRelease={releaseGroup}
+                onStop={handleStop}
+              />
+            ))}
+          </div>
         </div>
         <div className="relative flex w-full justify-center">
           {started ? (
             <BulletTimeTerminal
-              key={`${state.round}:${state.stoppedIds.length}`}
+              key={blockKey}
               block={state.current}
+              onTypingDone={handleTypingDone}
             />
           ) : null}
         </div>

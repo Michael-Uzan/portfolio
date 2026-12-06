@@ -1,5 +1,8 @@
 import type { TerminalBlock } from '@/types/bulletTime.types';
 
+/** The ghost hint label under the first cluster. */
+export const tapHintLabel = 'click to stop';
+
 export const introBlock: TerminalBlock = {
   id: 'intro',
   lines: [

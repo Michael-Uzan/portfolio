@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTypewriter } from '@/components/Terminal/useTypewriter';
 import { BULLET_TERMINAL, BULLET_TIME } from '@/config/bulletTime.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -8,10 +8,11 @@ import { TerminalLine } from './TerminalLine';
 
 interface BulletTimeTerminalProps {
   block: TerminalBlock;
+  onTypingDone: () => void;
 }
 
 /** Types one block. Remount it (new `key`) to type the next block from scratch. */
-export const BulletTimeTerminal = ({ block }: BulletTimeTerminalProps) => {
+export const BulletTimeTerminal = ({ block, onTypingDone }: BulletTimeTerminalProps) => {
   const reducedMotion = usePrefersReducedMotion();
   const lineModes = useMemo(
     () => ({
@@ -20,7 +21,19 @@ export const BulletTimeTerminal = ({ block }: BulletTimeTerminalProps) => {
     }),
     [block.lines],
   );
-  const { lines } = useTypewriter(block.lines, BULLET_TIME.typing, !reducedMotion, lineModes);
+  const { lines, isDone } = useTypewriter(
+    block.lines,
+    BULLET_TIME.typing,
+    !reducedMotion,
+    lineModes,
+  );
+
+  useEffect(() => {
+    if (isDone) {
+      onTypingDone();
+    }
+  }, [isDone, onTypingDone]);
+
   const lastIndex = lines.length - 1;
 
   return (
