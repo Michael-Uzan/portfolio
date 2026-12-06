@@ -1,14 +1,13 @@
 import type { RefObject } from 'react';
 import type { SeamKind } from '@/types/rabbit.types';
 
-/** Screen-space numbers a pose needs. `landY` = where the landed rabbit's top rests on screen. */
-export interface FallViewport {
+/** What a pose needs: screen width (caps the sway) and the seam's height (the rabbit stays inside it). */
+export interface FallSpace {
   width: number;
-  height: number;
-  landY: number;
+  seamHeight: number;
 }
 
-/** Screen-space position (px, `x` from the centre), rotation (deg) and opacity (0–1). */
+/** Position inside the seam (px, `x` from the centre, `y` from the top), rotation (deg) and opacity (0–1). */
 export interface FallPose {
   x: number;
   y: number;

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference' });
 
-/** Scrolls so the seam is at `progress` of its ScrollTrigger range (top at bottom → bottom at 60%). */
+/** Scrolls so a fall seam is at `progress` of its ScrollTrigger range (top at 80% → bottom at 20%). */
 async function scrollSeamTo(page: Page, kind: string, progress: number) {
   await page.evaluate(
     ([seamKind, seamProgress]) => {
@@ -11,8 +11,9 @@ async function scrollSeamTo(page: Page, kind: string, progress: number) {
         throw new Error(`no ${seamKind} seam`);
       }
       const top = seam.getBoundingClientRect().top + window.scrollY;
-      const range = seam.offsetHeight + window.innerHeight * 0.4;
-      window.scrollTo(0, top - window.innerHeight + range * seamProgress);
+      const start = top - window.innerHeight * 0.8;
+      const range = seam.offsetHeight + window.innerHeight * 0.6;
+      window.scrollTo(0, start + range * seamProgress);
     },
     [kind, progress] as const,
   );
@@ -29,6 +30,23 @@ test('the rabbit is mid-fall in the Neo → Stack seam', async ({ page }) => {
   await expect
     .poll(() => opacityOf(page, '[data-seam="fall"] [data-falling-rabbit]'))
     .toBeGreaterThan(0.9);
+});
+
+test('the falling rabbit stays inside the black seam', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-seam="fall"]').waitFor({ state: 'attached' });
+  for (const progress of [0.2, 0.5, 0.8]) {
+    await scrollSeamTo(page, 'fall', progress);
+    await expect
+      .poll(() => opacityOf(page, '[data-seam="fall"] [data-falling-rabbit]'))
+      .toBeGreaterThan(0.9);
+    const seamBox = await page.locator('[data-seam="fall"]').boundingBox();
+    const rabbitBox = await page.locator('[data-seam="fall"] [data-falling-rabbit]').boundingBox();
+    expect(rabbitBox?.y ?? 0).toBeGreaterThanOrEqual((seamBox?.y ?? 0) - 1);
+    expect((rabbitBox?.y ?? 0) + (rabbitBox?.height ?? 0)).toBeLessThanOrEqual(
+      (seamBox?.y ?? 0) + (seamBox?.height ?? 0) + 1,
+    );
+  }
 });
 
 test('the rabbit lands at the bottom of the last seam and stays', async ({ page }) => {
