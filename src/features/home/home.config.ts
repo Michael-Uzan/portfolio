@@ -1,3 +1,5 @@
+import { SCROLL_FADE } from '@/config/scrollFade.config';
+
 /** Portrait display size in CSS px; the image keeps these as width/height to avoid layout shift. */
 export const PORTRAIT = {
   sizePx: 176,
@@ -5,14 +7,8 @@ export const PORTRAIT = {
   sizesAttr: '176px',
 } as const;
 
-/** Home fades, blurs and goes black as it scrolls away. */
-export const HOME_FADE = {
-  start: 'top top',
-  /** Fully black once this much of Home has left the top, so Neo's decode starts from black. */
-  end: '80% top',
-  scrub: true,
-  maxBlurPx: 8,
-} as const;
+/** Home fades, blurs and goes black as it scrolls away; fully black before Neo's decode starts. */
+export const HOME_FADE = SCROLL_FADE;
 
 /** Rabbit click → scroll to the next section. Slower than native smooth scroll so the fade can play. */
 export const RABBIT_SCROLL = {

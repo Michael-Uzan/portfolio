@@ -1,3 +1,4 @@
+import { SCROLL_FADE } from './scrollFade.config';
 import type { StackCategory } from '@/types/stack.types';
 
 /** Game tuning. Positions are % of the arena (x: 0 left → 100 right, y: 0 top → 100 bottom). */
@@ -66,9 +67,4 @@ export const STACK_CATEGORY_COLORS: Record<StackCategory, string> = {
 };
 
 /** Scroll-out fade into the seam below, matching Bullet Time's. */
-export const STACK_FADE = {
-  start: 'top top',
-  end: '80% top',
-  scrub: true,
-  maxBlurPx: 8,
-} as const;
+export const STACK_FADE = SCROLL_FADE;
