@@ -1,3 +1,4 @@
+import { SCROLL_FADE } from './scrollFade.config';
 import type { BulletSprite, GroupSlot, GroupZone } from '@/types/bulletTime.types';
 
 export const BULLET_TIME = {
@@ -121,12 +122,7 @@ export const GROUP_SLOTS: readonly GroupSlot[] = [
 ];
 
 /** Leaving the section: Neo blurs into black, like Home, so Stack Invaders starts from black. */
-export const BULLET_FADE = {
-  start: 'top top',
-  end: '80% top',
-  scrub: true,
-  maxBlurPx: 8,
-} as const;
+export const BULLET_FADE = SCROLL_FADE;
 
 /** While a block types, clicks are ignored (so the text isn't cut off) and the field dims, except during the intro. */
 export const BULLET_LOCK = { dimmedOpacity: 0.45, transitionMs: 300 } as const;
