@@ -1,8 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FALL_TRAIL, SEAM } from '@/config/rabbit.config';
-import { SEAM_KIND } from '@/consts/rabbit.consts';
+import { FALL_TRAIL, SEAM_RANGE } from '@/config/rabbit.config';
 import type { RabbitFallOptions } from './rabbitFall.types';
 import { applyFall, rerollTrail } from './rabbitFall.utils';
 
@@ -25,7 +24,6 @@ export function useRabbitFall({
         return;
       }
       const trail = Array.from(trailBox.querySelectorAll('span'));
-      const end = kind === SEAM_KIND.land ? SEAM.endLand : SEAM.end;
       let rerollId = 0;
 
       const update = (self: ScrollTrigger) => {
@@ -42,8 +40,7 @@ export function useRabbitFall({
 
       ScrollTrigger.create({
         trigger: seam,
-        start: SEAM.start,
-        end,
+        ...SEAM_RANGE[kind],
         onUpdate: update,
         onRefresh: update,
         onToggle: toggleReroll,

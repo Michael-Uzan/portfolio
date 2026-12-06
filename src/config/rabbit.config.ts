@@ -1,14 +1,21 @@
+import type { SeamKind } from '@/types/rabbit.types';
+
 /** Empty black gap between sections where the rabbit falls. */
 export const SEAM = {
   heightSvh: 35,
   /** Reduced motion: no fall, so the gap only needs room for a still rabbit. */
   reducedHeightSvh: 12,
-  /** ScrollTrigger range: the seam's top entering at the bottom, until its bottom reaches 60% down. */
-  start: 'top bottom',
-  end: 'bottom 60%',
-  /** The landing seam is the page's last block, so the page can't scroll past 'bottom bottom'. */
-  endLand: 'bottom bottom',
 } as const;
+
+/**
+ * ScrollTrigger range per seam kind. A fall starts once the seam is 20% up the screen and runs until its
+ * bottom is 20% from the top. The landing seam is the page's last block: it can't scroll past
+ * 'bottom bottom', so it starts as soon as it enters, or the landing would be rushed.
+ */
+export const SEAM_RANGE = {
+  fall: { start: 'top 80%', end: 'bottom 20%' },
+  land: { start: 'top bottom', end: 'bottom bottom' },
+} as const satisfies Record<SeamKind, { start: string; end: string }>;
 
 /** The falling rabbit: Alice-style sway plus a tumble. */
 export const FALL = {

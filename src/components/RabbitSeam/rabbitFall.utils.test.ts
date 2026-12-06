@@ -2,23 +2,33 @@ import { describe, expect, it } from 'vitest';
 import { FALL, FALL_TRAIL } from '@/config/rabbit.config';
 import { SEAM_KIND } from '@/consts/rabbit.consts';
 import { fallPose, trailPoses } from './rabbitFall.utils';
-import type { FallViewport } from './rabbitFall.types';
+import type { FallSpace } from './rabbitFall.types';
 
-const DESKTOP: FallViewport = { width: 1280, height: 800, landY: 600 };
-const FOLD: FallViewport = { width: 344, height: 882, landY: 700 };
+const DESKTOP: FallSpace = { width: 1280, seamHeight: 280 };
+const FOLD: FallSpace = { width: 344, seamHeight: 309 };
 const STEPS = Array.from({ length: 101 }, (_, i) => i / 100);
 
 describe('fallPose', () => {
-  it('fall: starts hidden above the viewport', () => {
+  it('fall: starts hidden at the seam top', () => {
     const pose = fallPose(0, SEAM_KIND.fall, DESKTOP);
-    expect(pose.y).toBe(-FALL.sizePx);
+    expect(pose.y).toBe(0);
     expect(pose.opacity).toBe(0);
   });
 
-  it('fall: ends hidden below the viewport', () => {
+  it('fall: ends hidden at the seam bottom', () => {
     const pose = fallPose(1, SEAM_KIND.fall, DESKTOP);
-    expect(pose.y).toBe(DESKTOP.height + FALL.sizePx);
+    expect(pose.y).toBe(DESKTOP.seamHeight - FALL.sizePx);
     expect(pose.opacity).toBe(0);
+  });
+
+  it('never leaves the seam, so it never covers a section', () => {
+    for (const kind of Object.values(SEAM_KIND)) {
+      for (const progress of STEPS) {
+        const { y } = fallPose(progress, kind, FOLD);
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y + FALL.sizePx).toBeLessThanOrEqual(FOLD.seamHeight);
+      }
+    }
   });
 
   it('fall: fully visible and half-tumbled in the middle', () => {
@@ -27,9 +37,9 @@ describe('fallPose', () => {
     expect(pose.rotation).toBe(FALL.turnsDeg / 2);
   });
 
-  it('land: comes to rest upright at the landing spot', () => {
+  it('land: comes to rest upright on the seam bottom', () => {
     const pose = fallPose(1, SEAM_KIND.land, DESKTOP);
-    expect(pose.y).toBe(DESKTOP.landY);
+    expect(pose.y).toBe(DESKTOP.seamHeight - FALL.sizePx);
     expect(pose.x).toBeCloseTo(0);
     expect(pose.rotation).toBe(0);
     expect(pose.opacity).toBe(1);
