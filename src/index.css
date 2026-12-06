@@ -155,6 +155,16 @@
   --color-matrix-deep: #003b00;
 }
 
+/*
+ * VT323 glyphs are 0.4em wide, the fallback monospace 0.6em. When `optional` skips VT323 (slow phone),
+ * this scales the fallback to the same width, so terminal lines wrap the same and fit their boxes.
+ */
+@layer utilities {
+  .font-terminal {
+    font-size-adjust: ch-width 0.4;
+  }
+}
+
 /* Dark shadow keeps text legible over the rain; the green halo ties it to the palette. */
 @utility text-glow {
   text-shadow:

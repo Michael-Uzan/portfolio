@@ -41,7 +41,7 @@ export const Terminal = ({ lines, label, className }: TerminalProps) => {
             <p key={index} className="min-h-[1lh] whitespace-pre-wrap">
               {line}
               {index === lastIndex ? (
-                <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] bg-matrix" />
+                <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.125em] bg-matrix align-top" />
               ) : null}
             </p>
           ))}

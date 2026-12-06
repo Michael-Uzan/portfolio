@@ -61,6 +61,8 @@
   only by width: fluid `clamp()` sizes from config (see `HOME_FLUID` / `fluidHeightSize`), capped by vw
   for text. Too big cuts content off on short phones; too small leaves empty space on tall ones.
 - `cn` drops an earlier `leading-*` when a later class sets font-size. Re-add `leading-*` after it.
+- Web fonts are `font-display: optional`: on a slow phone the fallback renders for the whole visit.
+  Text-fit checks must pass with the fallback too (block the woff2, see `e2e/mobile-terminal.spec.ts`).
 
 ## Content
 
