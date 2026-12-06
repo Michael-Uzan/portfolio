@@ -3,12 +3,16 @@ import { GROUP_DIAMETER_CSS } from '@/config/bulletTime.config';
 import { cn } from '@/lib/utils';
 import type { GroupSpec } from '@/types/bulletTime.types';
 import { BULLET_SPRITES } from './bulletSprites';
+import { TapHint } from './TapHint';
 
 interface BulletGroupProps {
   spec: GroupSpec;
   index: number;
   total: number;
   stopped: boolean;
+  /** The terminal is typing: a press or click does nothing. */
+  locked: boolean;
+  showHint: boolean;
   /** Pressed: pause the drift so the click can land. */
   onHold: (id: string) => void;
   /** The press ended without a click (a scroll or a drag): drift again. */
@@ -24,6 +28,8 @@ export const BulletGroup = ({
   index,
   total,
   stopped,
+  locked,
+  showHint,
   onHold,
   onRelease,
   onStop,
@@ -36,8 +42,12 @@ export const BulletGroup = ({
       data-group={spec.id}
       aria-label={`Stop bullet group ${index + 1} of ${total}`}
       aria-hidden={stopped}
+      aria-disabled={locked}
       tabIndex={stopped ? -1 : 0}
       onPointerDown={() => {
+        if (locked) {
+          return;
+        }
         onHold(spec.id);
       }}
       onPointerCancel={() => {
@@ -47,6 +57,9 @@ export const BulletGroup = ({
         onRelease(spec.id);
       }}
       onClick={() => {
+        if (locked) {
+          return;
+        }
         onStop(spec.id);
       }}
       className={cn(
@@ -89,6 +102,7 @@ export const BulletGroup = ({
           />
         ))}
       </span>
+      {showHint ? <TapHint /> : null}
     </Button>
   );
 };

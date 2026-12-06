@@ -127,3 +127,15 @@ export const BULLET_FADE = {
   scrub: true,
   maxBlurPx: 8,
 } as const;
+
+/** While a block types, clicks are ignored (so the text isn't cut off) and the field dims, except during the intro. */
+export const BULLET_LOCK = { dimmedOpacity: 0.45, transitionMs: 300 } as const;
+
+/** A ghost "click here" on one center cluster, until the first bullet is stopped. */
+export const TAP_HINT = {
+  /** Index into GROUP_SLOTS: the center cluster at the top. */
+  slotIndex: 6,
+  idleDelayMs: 1500,
+  fadeInMs: 600,
+  iconSizePx: 28,
+} as const;
