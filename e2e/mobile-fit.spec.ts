@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SECTION_IDS } from '../src/consts/sections.consts.ts';
+import { shotPath } from './mobile.utils.ts';
 
-const SHOTS_DIR = 'test-results/mobile';
 const SETTLE_MS = 800;
 /** Scroll positions, in viewport heights, for the Home fade screenshots. */
 const FADE_STEPS = [0.3, 0.6];
@@ -20,10 +20,6 @@ const MAX_CHUNKS = 12;
 const ONE_LINE_RATIO = 1.6;
 /** Largest drift of a bullet group (`BULLET_GROUP.driftPx` max); the config imports `@/` paths e2e can't resolve. */
 const MAX_DRIFT_PX = 16;
-
-function shotPath(project: string, name: string): string {
-  return `${SHOTS_DIR}/${project.replaceAll(/\W+/g, '-')}--${name}.png`;
-}
 
 /** Shoots the lowest visible bug until the strip holds `count` tags (bugs fall slowly, so this converges). */
 async function killBugsUntil(page: Page, count: number): Promise<void> {
