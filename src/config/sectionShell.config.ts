@@ -1,5 +1,6 @@
 import type { SectionShellConfig } from '@/components/SectionShell/sectionShell.types';
 import { BULLET_FADE } from '@/config/bulletTime.config';
+import { JOURNEY_FADE } from '@/config/journey.config';
 import { STACK_FADE } from '@/config/stackInvaders.config';
 import { EYEBROW_RABBIT, HEADING_PLACEMENT, RAIN_RABBIT } from '@/consts/rabbit.consts';
 import { SECTION_HEADINGS, SECTION_IDS } from '@/consts/sections.consts';
@@ -22,5 +23,13 @@ export const SECTION_SHELLS = {
     eyebrowRabbit: EYEBROW_RABBIT.hop,
     rainRabbit: RAIN_RABBIT.both,
     fade: STACK_FADE,
+  },
+  journey: {
+    sectionId: SECTION_IDS.journey,
+    heading: SECTION_HEADINGS.journey,
+    // Journey draws its heading over the route so the rabbit can tunnel under it.
+    headingPlacement: HEADING_PLACEMENT.section,
+    rainRabbit: RAIN_RABBIT.both,
+    fade: JOURNEY_FADE,
   },
 } as const satisfies Record<string, SectionShellConfig>;

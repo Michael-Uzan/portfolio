@@ -151,6 +151,7 @@
 @theme {
   --font-terminal: 'VT323', ui-monospace, 'Courier New', monospace;
   --color-matrix: #1fa84f;
+  --color-matrix-bright: #4ade80;
   --color-matrix-dim: #0f6b2f;
   --color-matrix-deep: #003b00;
 }

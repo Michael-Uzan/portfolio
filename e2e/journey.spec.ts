@@ -1,44 +1,55 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-// Journey hidden on the home page until it is reworked (TODO)
-test.describe.skip('journey', () => {
-  test('shows the title and the milestone list', async ({ page }) => {
+function stations(page: Page) {
+  return page.getByRole('list', { name: 'Career milestones' }).getByRole('button');
+}
+
+test.describe('journey', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('shows the heading', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 2, name: /my evolution/i })).toBeVisible();
+    await page.locator('#journey').scrollIntoViewIfNeeded();
     await expect(
-      page.getByRole('list', { name: 'Career milestones' }).getByRole('listitem').first(),
-    ).toBeAttached();
+      page.getByRole('heading', { level: 2, name: 'DECODE MY CAREER PATH' }),
+    ).toBeVisible();
   });
 
-  test('scrolling to the end activates the last milestone', async ({ page }) => {
+  test('walking to station 4 turns passed segments into binary', async ({ page }) => {
     await page.goto('/');
-    const stations = page.getByRole('list', { name: 'Career milestones' }).getByRole('button');
-    await expect(stations.first()).toHaveAttribute('aria-current', 'step');
+    await page.locator('#journey').scrollIntoViewIfNeeded();
+    const fourth = stations(page).nth(3);
+    await fourth.click();
+    await expect(fourth).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
 
-    // Re-scroll on each attempt: a scroll issued before ScrollTrigger has added the pin
-    // spacer only reaches the unpinned page height and never hits the end of the journey.
-    await expect(async () => {
-      await page.evaluate(() => {
-        window.scrollTo(0, document.documentElement.scrollHeight);
-      });
-      await expect(stations.last()).toHaveAttribute('aria-current', 'step', { timeout: 1_000 });
-    }).toPass({ timeout: 10_000 });
-  });
-
-  test('selecting a station activates that exact station', async ({ page }, testInfo) => {
-    test.skip(
-      testInfo.project.name !== 'desktop',
-      'station buttons are only scroll-driven on desktop',
-    );
-    await page.goto('/');
-    const stations = page.getByRole('list', { name: 'Career milestones' }).getByRole('button');
-    await expect(stations.first()).toHaveAttribute('aria-current', 'step');
-    const count = await stations.count();
-    for (let i = 0; i < count; i++) {
-      const button = stations.nth(i);
-      await button.click();
-      await expect(button).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
+    const binaries = page.locator('#journey [data-binary]');
+    for (const index of [0, 1, 2, 3]) {
+      await expect(binaries.nth(index)).not.toHaveText('');
     }
+    await expect(binaries.nth(5)).toHaveText('');
+    await expect(page.getByText('$ cat coding-academy.log')).toBeVisible();
+  });
+
+  test('the last stop types its card', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#journey').scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: "What's next" }).click();
+    await expect(page.getByText('$ ./whats-next --decrypt')).toBeVisible({ timeout: 10_000 });
+  });
+
+  test('only one rabbit after the hand-off', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#journey').scrollIntoViewIfNeeded();
+    await stations(page).nth(1).click();
+    await expect(stations(page).nth(1)).toHaveAttribute('aria-current', 'step', {
+      timeout: 10_000,
+    });
+
+    await expect(page.locator('[data-seam="land"] [data-falling-rabbit]')).toHaveCSS(
+      'visibility',
+      'hidden',
+    );
+    await expect(page.locator('[data-route-rabbit]')).toHaveCSS('opacity', '1');
   });
 });
 
@@ -51,15 +62,18 @@ test.describe('not found', () => {
   });
 });
 
-// Journey hidden on the home page until it is reworked (TODO)
-test.describe.skip('journey with reduced motion', () => {
+test.describe('journey with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('does not pin the section and draws a static digital-rain background', async ({ page }) => {
+  test('shows the whole route, the first card and the ending', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 2, name: /my evolution/i })).toBeVisible();
-    await expect(page.locator('.pin-spacer')).toHaveCount(0);
-    await expect(page.locator('video')).toHaveCount(0);
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await page.locator('#journey').scrollIntoViewIfNeeded();
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'DECODE MY CAREER PATH' }),
+    ).toBeVisible();
+    await expect(page.locator('#journey [data-binary]').first()).not.toHaveText('');
+    await expect(stations(page).first()).toHaveAttribute('aria-current', 'step');
+    await page.getByRole('button', { name: "What's next" }).click();
+    await expect(page.getByText('ACCESS PENDING…', { exact: true })).toBeVisible();
   });
 });

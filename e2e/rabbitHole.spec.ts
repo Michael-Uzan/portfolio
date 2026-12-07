@@ -49,15 +49,24 @@ test('the falling rabbit stays inside the black seam', async ({ page }) => {
   }
 });
 
-test('the rabbit lands at the bottom of the last seam and stays', async ({ page }) => {
+test('the rabbit lands at the bottom of the land seam on the hand-off line', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-seam="land"]').waitFor({ state: 'attached' });
+  const seam = page.locator('[data-seam="land"]');
+  await seam.waitFor({ state: 'attached' });
+  // Seam bottom one px above mid-screen: landing done, Journey's route not started yet.
   await page.evaluate(() => {
-    window.scrollTo(0, document.body.scrollHeight);
+    const element = document.querySelector<HTMLElement>('[data-seam="land"]');
+    if (!element) {
+      throw new Error('no land seam');
+    }
+    const bottom = element.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo(0, bottom - window.innerHeight * 0.5 - 1);
   });
   const rabbit = page.locator('[data-seam="land"] [data-falling-rabbit]');
-  await expect.poll(() => opacityOf(page, '[data-seam="land"] [data-falling-rabbit]')).toBe(1);
-  const seamBox = await page.locator('[data-seam="land"]').boundingBox();
+  await expect
+    .poll(() => opacityOf(page, '[data-seam="land"] [data-falling-rabbit]'))
+    .toBeGreaterThan(0.99);
+  const seamBox = await seam.boundingBox();
   const rabbitBox = await rabbit.boundingBox();
   const rabbitBottom = (rabbitBox?.y ?? 0) + (rabbitBox?.height ?? 0);
   const seamBottom = (seamBox?.y ?? 0) + (seamBox?.height ?? 0);

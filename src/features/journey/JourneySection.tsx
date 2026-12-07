@@ -1,115 +1,118 @@
 import { useMemo, useRef, useState } from 'react';
+import { SectionShell } from '@/components/SectionShell';
 import { DESKTOP_QUERY } from '@/config/breakpoints.config';
+import { STATION_LAYOUT } from '@/config/journey.config';
+import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { journey } from '@/content/journey';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useWindowSize } from '@/hooks/useWindowSize';
-import { cn } from '@/lib/utils';
-import type { PathLayout } from './journeyLayout.types';
-import { buildPath } from './buildPath';
-import { JourneyPath } from './JourneyPath';
-import { Station } from './Station';
-import { StationCard } from './StationCard';
-import { useJourneyTimeline } from './useJourneyTimeline';
+import { TunnelHeading } from './decode/TunnelHeading';
+import { EndingNode } from './ending/EndingNode';
+import { JOURNEY_TAIL_STYLE } from './journey.styles';
+import { RouteLines } from './path/RouteLines';
+import { RouteRabbit } from './path/RouteRabbit';
+import { buildRoute } from './route/buildRoute';
+import { NO_STATION } from './scroll/journeyScroll.consts';
+import { useJourneyScroll } from './scroll/useJourneyScroll';
+import { CARD_PLACEMENT } from './station/station.consts';
+import { cardPlacement, cardPosition, labelSide } from './station/station.utils';
+import { ActiveCard } from './station/ActiveCard';
+import { StationAnnouncer } from './station/StationAnnouncer';
+import { StationList } from './station/StationList';
 
 export const JourneySection = () => {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const reducedMotion = usePrefersReducedMotion();
-  const { width, height } = useWindowSize();
-  const [activeIndex, setActiveIndex] = useState(0);
-
+  const { width } = useWindowSize();
   const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const drawnPathRef = useRef<SVGPathElement>(null);
-  const rabbitRef = useRef<SVGGElement>(null);
+  const rabbitRef = useRef<HTMLDivElement>(null);
+  const titleLettersRef = useRef<HTMLSpanElement>(null);
+  const [activeIndex, setActiveIndex] = useState<number>(NO_STATION);
+  const [exitReached, setExitReached] = useState(false);
 
-  const pinned = isDesktop && !reducedMotion;
-  const layout: PathLayout = pinned ? 'horizontal' : 'vertical';
-  // The vertical layout ignores viewport height; pinning it to 0 avoids rebuilds when
-  // mobile browsers resize the viewport as the address bar hides.
-  const pathHeight = pinned ? height : 0;
-  const geometry = useMemo(
-    () =>
-      buildPath({
-        count: journey.length,
-        viewportWidth: width,
-        viewportHeight: pathHeight,
-        layout,
-      }),
-    [width, pathHeight, layout],
-  );
-  const activeStation = journey[activeIndex];
-
-  const scrollToStation = useJourneyTimeline({
-    sectionRef,
+  const route = useMemo(() => buildRoute({ slots: STATION_LAYOUT, viewportWidth: width }), [width]);
+  const scrollToStation = useJourneyScroll({
     sceneRef,
-    drawnPathRef,
     rabbitRef,
-    geometry,
-    pinned,
-    animate: !reducedMotion,
-    onActiveIndexChange: setActiveIndex,
+    titleLettersRef,
+    route,
+    enabled: !reducedMotion,
+    onActiveChange: setActiveIndex,
+    onExitReachedChange: setExitReached,
   });
 
+  // Reduced motion has no scroll-driven station: show the first until one is clicked.
+  // The ending is the stop one past the last station: reached by scroll with motion, clicked without.
+  const shownIndex = reducedMotion ? Math.max(activeIndex, 0) : activeIndex;
+  const showEnding = reducedMotion ? shownIndex === journey.length : exitReached;
+  const activeStation = journey[shownIndex];
+  const activePoint = showEnding ? route.end : route.points[shownIndex];
+  const besideAllowed = isDesktop && !reducedMotion && activePoint !== undefined;
+  const placement = besideAllowed
+    ? cardPlacement(activePoint, route.width, width)
+    : CARD_PLACEMENT.dock;
+  const hasCard = showEnding || activeStation !== undefined;
+  const isBeside = placement !== CARD_PLACEMENT.dock && activePoint !== undefined && hasCard;
+  const isDocked = placement === CARD_PLACEMENT.dock && hasCard;
+  const selectStop = reducedMotion ? setActiveIndex : scrollToStation;
+  const sceneSize = { width: route.width, height: route.height };
+  const animate = !reducedMotion;
+  const restAt = reducedMotion ? route.end : null;
+  const besideStyle = isBeside ? cardPosition(activePoint, placement, route.width) : undefined;
+  const selectEnding = () => {
+    selectStop(journey.length);
+  };
+
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="journey-title"
-      className={cn('relative isolate overflow-clip text-white', pinned ? 'h-svh' : 'pb-32')}
+    // overflow-clip, not hidden: hidden makes the section a scroll container and the docked card never sticks.
+    <SectionShell
+      config={SECTION_SHELLS.journey}
+      sectionRef={sectionRef}
+      fadeRefs={[contentRef]}
+      className="overflow-clip"
     >
-      <h2
-        id="journey-title"
-        className={cn(
-          'z-10 px-4 text-center font-display leading-none text-amber-50 uppercase',
-          pinned ? 'absolute inset-x-0 top-20' : 'pt-28',
-        )}
-      >
-        <span className="text-3xl md:text-5xl">My</span>{' '}
-        <span className="text-6xl md:text-9xl">Evolution</span>
-      </h2>
-
-      {/* Unpinned: the sticky card's containing block starts below the title, so it never shows above it. */}
-      <div className={pinned ? 'contents' : 'relative'}>
-        <div
-          ref={sceneRef}
-          className={pinned ? 'absolute inset-y-0 left-0' : 'relative mx-auto mt-8'}
-          style={{ width: geometry.width, height: geometry.height }}
-        >
-          <JourneyPath geometry={geometry} drawnPathRef={drawnPathRef} rabbitRef={rabbitRef} />
-          {/* Explicit role: Tailwind's list reset makes Safari/VoiceOver drop list semantics. */}
-          {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
-          <ol role="list" aria-label="Career milestones">
-            {journey.map((station, index) => {
-              const point = geometry.points[index];
-              if (!point) {
-                return null;
-              }
-
-              return (
-                <Station
-                  key={station.id}
-                  station={station}
-                  point={point}
-                  isActive={index === activeIndex}
-                  isReached={reducedMotion || index <= activeIndex}
-                  onSelect={() => {
-                    if (!scrollToStation(index)) {
-                      setActiveIndex(index);
-                    }
-                  }}
-                />
-              );
-            })}
-          </ol>
+      <StationAnnouncer station={activeStation} showEnding={showEnding} />
+      <div ref={contentRef} className="relative" style={JOURNEY_TAIL_STYLE}>
+        <div ref={sceneRef} className="relative mx-auto" style={sceneSize}>
+          <RouteLines route={route} fullyVisited={reducedMotion} />
+          <TunnelHeading lettersRef={titleLettersRef} />
+          <StationList
+            route={route}
+            isDesktop={isDesktop}
+            activeIndex={shownIndex}
+            animate={animate}
+            onSelect={selectStop}
+          />
+          <EndingNode
+            point={route.end}
+            side={labelSide(route.end, route.width, isDesktop)}
+            isReached={exitReached || !animate}
+            decode={animate}
+            onSelect={selectEnding}
+          />
+          <RouteRabbit rabbitRef={rabbitRef} restAt={restAt} />
+          {isBeside ? (
+            <ActiveCard
+              station={activeStation}
+              showEnding={showEnding}
+              play={animate}
+              className="absolute -translate-y-1/2"
+              style={besideStyle}
+            />
+          ) : null}
         </div>
-
-        {activeStation ? (
-          <StationCard
+        {isDocked ? (
+          <ActiveCard
             station={activeStation}
-            className={pinned ? 'absolute right-8 bottom-8' : 'sticky bottom-4 mx-4'}
+            showEnding={showEnding}
+            play={animate}
+            className="sticky bottom-4 mx-4 max-w-sm sm:mx-auto"
           />
         ) : null}
       </div>
-    </section>
+    </SectionShell>
   );
 };
