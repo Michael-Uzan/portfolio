@@ -1,3 +1,4 @@
+import { SECTION_IDS } from '@/consts/sections.consts';
 import { useRef } from 'react';
 import { Terminal } from '@/components/Terminal';
 import { profile } from '@/content/profile';
@@ -26,6 +27,7 @@ export const HomeSection = () => {
 
   return (
     <section
+      id={SECTION_IDS.home}
       ref={sectionRef}
       aria-labelledby="home-title"
       data-rain-home

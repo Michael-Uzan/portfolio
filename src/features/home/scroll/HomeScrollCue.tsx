@@ -2,7 +2,7 @@ import { ChevronDown, Rabbit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { scrollToSection } from './HomeScrollCue.utils';
+import { scrollToSection } from '@/utils/scroll.utils';
 
 export const HomeScrollCue = () => {
   const reducedMotion = usePrefersReducedMotion();

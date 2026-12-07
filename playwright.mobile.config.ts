@@ -16,7 +16,12 @@ const PHONES = [
 
 export default defineConfig({
   ...baseConfig,
-  testMatch: ['mobile-fit.spec.ts', 'mobile-tapHint.spec.ts', 'mobile-terminal.spec.ts'],
+  testMatch: [
+    'mobile-fit.spec.ts',
+    'mobile-footer.spec.ts',
+    'mobile-tapHint.spec.ts',
+    'mobile-terminal.spec.ts',
+  ],
   testIgnore: [],
   reporter: 'list',
   projects: PHONES.map(({ name, use }) => ({

@@ -14,6 +14,12 @@ describe('HomeSection', () => {
     expect(screen.getByText(profile.headline)).toBeInTheDocument();
   });
 
+  it('carries the home id so the footer can scroll back to it', () => {
+    const { container } = render(<HomeSection />);
+
+    expect(container.querySelector('section')).toHaveAttribute('id', SECTION_IDS.home);
+  });
+
   it('links to GitHub, LinkedIn and email in design order', () => {
     render(<HomeSection />);
 
