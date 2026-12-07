@@ -10,12 +10,6 @@ export const PORTRAIT = {
 /** Home fades, blurs and goes black as it scrolls away; fully black before Neo's decode starts. */
 export const HOME_FADE = SCROLL_FADE;
 
-/** Rabbit click → scroll to the next section. Slower than native smooth scroll so the fade can play. */
-export const RABBIT_SCROLL = {
-  durationS: 1.6,
-  ease: 'power2.inOut',
-} as const;
-
 /**
  * Mobile hero sizes grow with screen height: `min` up to `fromHeightPx`, `max` from `toHeightPx`, linear between.
  * `maxVw` caps a size by width so text never outgrows narrow, tall phones. Desktop uses fixed `md:` sizes.

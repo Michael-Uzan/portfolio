@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { RABBIT_SCROLL } from '../home.config';
+import { RABBIT_SCROLL } from '@/config/scroll.config';
 
 gsap.registerPlugin(ScrollToPlugin);
 

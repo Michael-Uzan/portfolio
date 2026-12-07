@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { RABBIT_SCROLL } from '../home.config';
-import { scrollToSection } from './HomeScrollCue.utils';
+import { RABBIT_SCROLL } from '@/config/scroll.config';
+import { scrollToSection } from './scroll.utils';
 
 const ID = 'next';
 

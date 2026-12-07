@@ -63,6 +63,8 @@
 - `cn` drops an earlier `leading-*` when a later class sets font-size. Re-add `leading-*` after it.
 - Web fonts are `font-display: optional`: on a slow phone the fallback renders for the whole visit.
   Text-fit checks must pass with the fallback too (block the woff2, see `e2e/mobile-terminal.spec.ts`).
+- Phone overflow checks compare against `page.viewportSize()`, not `innerWidth`: mobile emulation widens
+  `innerWidth` to fit overflowing content, so the check passes while content is cut off.
 
 ## Content
 
