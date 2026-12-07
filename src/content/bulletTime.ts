@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/consts/links.consts';
 import type { TerminalBlock } from '@/types/bulletTime.types';
 
 /** The ghost hint label under the first cluster. */
@@ -85,7 +86,7 @@ export const terminalBlocks: readonly TerminalBlock[] = [
       '$ sudo hire michael',
       '[sudo] password for visitor:',
       '********',
-      'michael.uzan3@gmail.com',
+      CONTACT_EMAIL,
       '',
       'you stopped them all.',
       'you are waking up.',
