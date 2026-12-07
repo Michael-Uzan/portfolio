@@ -74,3 +74,67 @@
     transform: translate(var(--hop-end), 0);
   }
 }
+
+.eyebrow-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.eyebrow-trail[data-state='hidden'] {
+  opacity: 0;
+}
+.eyebrow-trail[data-state='play'] {
+  animation: eyebrow-trail var(--eyebrow-trail-ms) linear forwards;
+}
+.eyebrow-trail[data-state='rest'] {
+  transform: translateX(var(--hop-end));
+}
+/* x stays proportional to time so the bit delays match; only y bobs. */
+@keyframes eyebrow-trail {
+  0% {
+    opacity: 0;
+    transform: translate(0, var(--eyebrow-trail-lift));
+  }
+  10% {
+    opacity: 1;
+    transform: translate(calc(var(--hop-end) * 0.1), var(--eyebrow-trail-lift));
+  }
+  25% {
+    transform: translate(calc(var(--hop-end) * 0.25), calc(var(--eyebrow-trail-lift) - 4px));
+  }
+  40% {
+    transform: translate(calc(var(--hop-end) * 0.4), var(--eyebrow-trail-lift));
+  }
+  55% {
+    transform: translate(calc(var(--hop-end) * 0.55), calc(var(--eyebrow-trail-lift) - 4px));
+  }
+  70% {
+    transform: translate(calc(var(--hop-end) * 0.7), var(--eyebrow-trail-lift));
+  }
+  85% {
+    transform: translate(calc(var(--hop-end) * 0.85), calc(var(--eyebrow-trail-lift) - 4px));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--hop-end), 0);
+  }
+}
+.eyebrow-trail-bit {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+}
+[data-state='play'] > .eyebrow-trail-bit {
+  animation: eyebrow-trail-bit var(--eyebrow-trail-fade-ms) ease-in both;
+}
+@keyframes eyebrow-trail-bit {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

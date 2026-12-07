@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import { SectionHeading } from '@/components/SectionShell';
-import { SECTION_HEADINGS } from '@/consts/sections.consts';
+import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { TunnelTitle } from './TunnelTitle';
 
 interface TunnelHeadingProps {
@@ -9,7 +9,7 @@ interface TunnelHeadingProps {
 
 /** Section heading on a soft black backing that hides the first segment and the rabbit under it. */
 export const TunnelHeading = ({ lettersRef }: TunnelHeadingProps) => {
-  const heading = SECTION_HEADINGS.journey;
+  const { heading, eyebrowRabbit } = SECTION_SHELLS.journey;
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-6 z-10 flex justify-center">
@@ -18,6 +18,7 @@ export const TunnelHeading = ({ lettersRef }: TunnelHeadingProps) => {
           id={heading.id}
           eyebrow={heading.eyebrow}
           title={heading.title}
+          rabbit={eyebrowRabbit}
           titleContent={<TunnelTitle text={heading.title} lettersRef={lettersRef} />}
         />
       </div>

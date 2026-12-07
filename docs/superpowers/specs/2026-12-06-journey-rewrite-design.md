@@ -11,7 +11,8 @@ Sketch: a zigzag of nodes joined by straight lines, each with its own length and
 1. **Hand-off.** The rabbit lands at the bottom-centre of the land seam. That spot is the top of the route, so
    when you keep scrolling the same rabbit (same 48px lucide `Rabbit`, same pixel) walks on. One rabbit, no jump.
 2. **Heading.** Same `SectionShell` heading, fade and rain rabbits as the other sections:
-   `// my journey` + **DECODE MY CAREER PATH**. No eyebrow rabbit (the real one is right there).
+   `// my journey` + **DECODE MY CAREER PATH**. Eyebrow rabbit: `trail`
+   (see `2026-12-07-journey-eyebrow-trail-design.md`).
 3. **Title tunnel.** The first segment runs from the landing spot straight down behind the title. The title has a
    soft black radial backing, so the rabbit goes under it (hidden while its feet are inside the title box) and comes out below. Letters it passes under flick to
    katakana and settle back.

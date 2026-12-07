@@ -29,6 +29,7 @@ export const SECTION_SHELLS = {
     heading: SECTION_HEADINGS.journey,
     // Journey draws its heading over the route so the rabbit can tunnel under it.
     headingPlacement: HEADING_PLACEMENT.section,
+    eyebrowRabbit: EYEBROW_RABBIT.trail,
     rainRabbit: RAIN_RABBIT.both,
     fade: JOURNEY_FADE,
   },

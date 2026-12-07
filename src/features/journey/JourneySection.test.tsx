@@ -19,6 +19,11 @@ describe('JourneySection (reduced motion)', () => {
     expect(screen.getByText('// my journey')).toBeInTheDocument();
   });
 
+  it('has the trail rabbit in its eyebrow', () => {
+    const { container } = render(<JourneySection />);
+    expect(container.querySelector('.eyebrow-trail')).not.toBeNull();
+  });
+
   it('is a labelled section tagged for the rain rabbit', () => {
     const { container } = render(<JourneySection />);
     const section = container.querySelector('section');

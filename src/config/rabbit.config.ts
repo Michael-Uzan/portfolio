@@ -57,11 +57,35 @@ export const EYEBROW_RABBIT_TUNING = {
   sizePx: 16,
   peekMs: 2400,
   hopMs: 1800,
+  trailMs: 2000,
+  /** How long one trail bit takes to fade out. */
+  trailFadeMs: 900,
+  /** Px the trail rabbit and its bits run above the eyebrow text. */
+  trailLiftPx: 12,
   /** Px between the eyebrow text's end and the hop rabbit's resting spot. */
   hopGapPx: 6,
   /** Peek waits until the eyebrow is in the top 15% of the screen, because Bullet Time fades its heading in late. */
-  playRootMargin: { peek: '0px 0px -85% 0px', hop: '0px' },
+  playRootMargin: { peek: '0px 0px -85% 0px', hop: '0px', trail: '0px' },
 } as const;
+
+/** Bits the trail rabbit leaves behind; each shows up just after the rabbit has passed its spot. */
+const TRAIL = {
+  digits: '0101101',
+  /** Share of the run covered by bits; the rest is where the rabbit drops to its seat. */
+  span: 0.85,
+  /** Share of the run the rabbit needs to clear a bit. */
+  lag: 0.1,
+} as const;
+
+export const EYEBROW_TRAIL_BITS = Array.from(TRAIL.digits, (digit, index) => {
+  const at = ((index + 0.5) / TRAIL.digits.length) * TRAIL.span;
+
+  return {
+    digit,
+    leftPct: at * 100,
+    delayMs: Math.round((at + TRAIL.lag) * EYEBROW_RABBIT_TUNING.trailMs),
+  };
+});
 
 /** Occasional dark-gray rabbits in the section rain. Ranges are [min, max]. */
 export const RAIN_RABBIT_TUNING = {
