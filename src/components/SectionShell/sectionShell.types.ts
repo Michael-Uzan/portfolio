@@ -12,7 +12,8 @@ export interface SectionShellConfig {
   sectionId: string;
   heading: SectionHeadingContent;
   headingPlacement: HeadingPlacement;
-  eyebrowRabbit: EyebrowRabbit;
+  /** Omit when the section's real rabbit sits next to the heading (Journey). */
+  eyebrowRabbit?: EyebrowRabbit;
   rainRabbit: RainRabbitMode;
   fade: ScrollFadeConfig;
 }

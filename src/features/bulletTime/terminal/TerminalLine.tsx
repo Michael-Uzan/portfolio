@@ -1,3 +1,4 @@
+import { TerminalCursor } from '@/components/TerminalCursor';
 import { BULLET_TERMINAL } from '@/config/bulletTime.config';
 import { cn } from '@/lib/utils';
 import { isMaskedLine } from './terminalLines.utils';
@@ -15,9 +16,7 @@ export const TerminalLine = ({ line, active }: TerminalLineProps) => {
   return (
     <p className={cn('min-h-[1lh] whitespace-pre-wrap', isInput && 'text-white')}>
       {line}
-      {active ? (
-        <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.125em] bg-matrix align-top" />
-      ) : null}
+      {active ? <TerminalCursor /> : null}
     </p>
   );
 };

@@ -2,10 +2,10 @@
 
 Personal portfolio of Michael Uzan: a home hero (portrait, auto-typing terminal), a "bullet time" section (Neo photo,
 clusters of bullets you click to make a terminal print about me), then "Stack Invaders" (shoot bugs labeled
-with my stack to unlock it). A scroll-driven "My Evolution" journey is hidden until it is reworked.
+with my stack to unlock it). Then "Decode my career path": a straight-line route down the page where the landed rabbit walks from station to station and the path it passed turns into binary.
 Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section.
 Down the rabbit hole: content sections share a `SectionShell` (heading with a tiny peek/hop rabbit, scroll-out
-fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the last one;
+fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the seam before Journey, where the route rabbit takes over;
 and small gray rabbits now and then in the section rain.
 Single page, static, deployed on Vercel.
 

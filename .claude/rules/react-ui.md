@@ -49,7 +49,7 @@
   2. Passes `fadeRefs`: one ref per layer to blur. A layer holding a `-z-20` image gets its own ref,
      because a `filter` on a shared wrapper lifts the image above the rain.
   3. Goes between `RabbitSeam`s in `HomePage`: `kind="fall"` between sections, and the one `kind="land"`
-     seam stays last on the page (move it when adding a section at the end). Never a seam on Home's
+     seam sits right before Journey, which picks the rabbit up at `HANDOFF.line` (`src/config/handoff.config.ts`). Sections after Journey get `fall` seams. Never a seam on Home's
      bottom edge: Home has the rabbit button.
 - Stacking: section veils are `z-20`, the falling rabbit and its trail `z-30`. Keep section overlays
   below `z-30` near the seams, and keep seams and sections free of z-index / `isolate` so these
