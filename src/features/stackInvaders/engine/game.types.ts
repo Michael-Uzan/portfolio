@@ -24,6 +24,13 @@ export interface Bug extends Point {
   alive: boolean;
 }
 
+/** Where one bug starts: across the arena (0–1), its wave (sets speed) and its row. */
+export interface SpawnSlot {
+  column: number;
+  wave: number;
+  rowYPct: number;
+}
+
 export interface Laser extends Point {
   id: number;
   /** Velocity in %/s on each axis. */

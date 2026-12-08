@@ -15,6 +15,14 @@ test.describe('stack invaders', () => {
     await expect(after).toHaveAttribute('id', 'bullet-time');
   });
 
+  test('the first click already fires a laser', async ({ page }) => {
+    await page.goto('/');
+    const start = page.getByRole('button', START);
+    await start.scrollIntoViewIfNeeded();
+    await start.click({ position: { x: 100, y: 50 } });
+    await expect(page.locator('#stack-invaders [data-laser]:not([hidden])')).not.toHaveCount(0);
+  });
+
   test('start, click fires a laser', async ({ page }) => {
     await page.goto('/');
     const start = page.getByRole('button', START);

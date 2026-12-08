@@ -82,11 +82,6 @@ export function useStackInvaders(sectionRef: RefObject<HTMLElement | null>) {
     }
   }, [ui.status]);
 
-  const start = () => {
-    stateRef.current = startGame(stateRef.current);
-    setUi((current) => ({ ...current, status: GAME_STATUS.playing }));
-  };
-
   const restart = () => {
     clearAll();
     const fresh = startGame(createGame(stack, Math.random));
@@ -94,17 +89,42 @@ export function useStackInvaders(sectionRef: RefObject<HTMLElement | null>) {
     bugEls.current.clear();
     setGame(fresh);
     setBursts([]);
-    setUi((current) => ({ ...initialUi(current.round + 1), status: GAME_STATUS.playing }));
+    setUi((current) => ({
+      ...initialUi(current.round + 1),
+      status: GAME_STATUS.playing,
+      hasFired: current.hasFired,
+    }));
   };
 
-  const fire = (event: MouseEvent<HTMLButtonElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
+  const shoot = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = arenaRef.current?.getBoundingClientRect();
+    if (!rect) {
+      return;
+    }
     // Keyboard "click" (Enter/Space) has detail 0 and no pointer position: fire straight up.
     const target =
       event.detail === 0
         ? { x: STACK_INVADERS.ship.xPct, y: 0 }
         : toArenaPoint(event.clientX, event.clientY, rect);
     stateRef.current = fireLaser(stateRef.current, target, rect, performance.now());
+  };
+
+  // The tap that starts the game also shoots; a tap that only resumes a pause does not.
+  const start = (event: MouseEvent<HTMLButtonElement>) => {
+    const firstStart = stateRef.current.status === GAME_STATUS.ready;
+    stateRef.current = startGame(stateRef.current);
+    setUi((current) => ({ ...current, status: GAME_STATUS.playing }));
+    if (firstStart) {
+      shoot(event);
+    }
+  };
+
+  // A shot in the running game shows the visitor got it, so the hint can go.
+  const fire = (event: MouseEvent<HTMLButtonElement>) => {
+    shoot(event);
+    if (!ui.hasFired) {
+      setUi((current) => ({ ...current, hasFired: true }));
+    }
   };
 
   return {

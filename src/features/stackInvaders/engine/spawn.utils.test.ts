@@ -5,12 +5,25 @@ import { createSeededRandom } from '@/utils/random.utils';
 import { createBugs } from './spawn.utils';
 
 const SEEDS = [1, 7, 42, 1234, 99999];
+/** Half a bug on the shortest arena: a centre higher than this is cut by the top edge. */
+const HALF_BUG_PCT = 5;
+/** The opening bugs stay in the top part, well clear of the start text. */
+const TOP_AREA_PCT = 20;
 
 describe('createBugs', () => {
-  it('makes one live bug per tech, all above the arena', () => {
+  it('makes one live bug per tech', () => {
     const bugs = createBugs(stack, createSeededRandom(1));
     expect(bugs.map((bug) => bug.name).sort()).toEqual(stack.map((item) => item.name).sort());
-    expect(bugs.every((bug) => bug.alive && bug.y < 0)).toBe(true);
+    expect(bugs.every((bug) => bug.alive)).toBe(true);
+  });
+
+  it.each(SEEDS)('opens with three bugs near the top, spread out (seed %i)', (seed) => {
+    const shown = createBugs(stack, createSeededRandom(seed)).filter((bug) => bug.y >= 0);
+    expect(shown).toHaveLength(STACK_INVADERS.openingBugs);
+    expect(shown.every((bug) => bug.y >= HALF_BUG_PCT && bug.y <= TOP_AREA_PCT)).toBe(true);
+    const xs = shown.map((bug) => bug.x).sort((a, b) => a - b);
+    expect(xs[0]).toBeLessThan(25);
+    expect(xs[2]).toBeGreaterThan(75);
   });
 
   it.each(SEEDS)('gives every bug 1–4 HP, full (seed %i)', (seed) => {

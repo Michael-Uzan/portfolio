@@ -7,13 +7,16 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
 import { GameArena } from './arena/GameArena';
+import { ShootHint } from './arena/ShootHint';
 import { SideStreams } from './arena/SideStreams';
 import { GAME_STATUS } from './engine/game.consts';
 import { HullBar } from './hud/HullBar';
 import { formatScore } from './hud/hud.utils';
 import { UnlockedStack } from './hud/UnlockedStack';
+import { showsShootHint } from './loop/ui.utils';
 import { useStackInvaders } from './loop/useStackInvaders';
 import { GameOverlay } from './overlay/GameOverlay';
+import { SHOOT_HINT_LABEL } from './overlay/overlay.consts';
 import { StackSummary } from './overlay/StackSummary';
 import { PANEL_FRAME } from './stackInvaders.styles';
 import './stackInvaders.css';
@@ -25,6 +28,7 @@ export const StackInvadersSection = () => {
   const coarse = useMediaQuery(COARSE_POINTER_QUERY);
   const game = useStackInvaders(sectionRef);
   const { ui } = game;
+  const pointer = coarse ? 'coarse' : 'fine';
 
   return (
     <SectionShell
@@ -79,6 +83,11 @@ export const StackInvadersSection = () => {
                 onStart={game.start}
                 onRestart={game.restart}
               />
+              {showsShootHint(ui) ? (
+                <ShootHint
+                  label={ui.status === GAME_STATUS.playing ? SHOOT_HINT_LABEL[pointer] : null}
+                />
+              ) : null}
             </div>
             <UnlockedStack unlocked={ui.unlocked} total={stack.length} endRef={game.listEndRef} />
           </div>

@@ -17,7 +17,8 @@ Every UI change must fit on these five phones (real viewports, browser bars incl
 
 ## Steps
 
-1. Run `pnpm test:mobile`. It builds, then on each phone checks that:
+1. Run `pnpm build && pnpm test:mobile` (a preview already on :4173 is reused without a rebuild). On each
+   phone it checks that:
    - the whole Home hero fits on the first screen, rabbit included
    - the hero fills at least 70% of the screen height (not tiny on tall phones)
    - no section scrolls sideways
