@@ -121,6 +121,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Tailwind 4 dropped the pointer cursor on buttons; a utility (cursor-crosshair) still overrides it. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 /*
  * Bebas Neue and VT323 (SIL OFL, from @fontsource) are inlined into this CSS by the build (see
@@ -151,6 +156,9 @@
   --color-matrix: #4ade80;
   --color-matrix-dim: #0f6b2f;
   --color-matrix-deep: #003b00;
+  /* Keep in step with MATRIX_RAIN.band.palette (left = red, right = blue). */
+  --color-pill-red: #ef4444;
+  --color-pill-blue: #3b82f6;
 }
 
 /* Dark shadow keeps text legible over the rain; the green halo ties it to the palette. */

@@ -3,9 +3,11 @@
 Personal portfolio of Michael Uzan, easy reading first and games last: a home hero (portrait, auto-typing terminal);
 a read-only "Who am I?" section (text and three cards, uncovered by decode rain; animations replay on each visit; the only control is the follow-rabbit button);
 "Decode my career path", a straight-line route down the page where the landed rabbit walks from station to station and the path it passed turns into binary;
-"Stack Invaders" (shoot bugs labeled with my stack to unlock it); and "bullet time" (Neo photo, clusters of bullets
-you click to make a terminal print about me).
-Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section.
+"Stack Invaders" (shoot bugs labeled with my stack to unlock it); "bullet time" (Neo photo, clusters of bullets
+you click to make a terminal print about me); and "Choose your channel" (red pill: email me from a draft; blue pill:
+share the site; picking one flashes and bursts the pill into code, then opens a card in its colour).
+Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section, and red on
+the left / blue on the right behind the pills (a rain band).
 Down the rabbit hole: content sections share a `SectionShell` (heading with a tiny peek/hop/trail rabbit, scroll-out
 fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the seam before Journey, where the route rabbit takes over;
 and small gray rabbits now and then in the section rain.
@@ -25,7 +27,7 @@ src/
   app/          root layout, route error boundary
   routes/       route paths (consts), route table (config), router tests
   pages/        lazy-loaded pages
-  features/     feature folders (home/, about/, bulletTime/, stackInvaders/, journey/) — components, hooks, local types/utils
+  features/     feature folders (home/, about/, bulletTime/, stackInvaders/, journey/, choosePill/) — components, hooks, local types/utils
   components/   shared components; ui/ = shadcn primitives
   hooks/        shared hooks
   content/      site content + zod schemas

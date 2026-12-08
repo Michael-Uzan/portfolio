@@ -1,7 +1,7 @@
 # Michael Uzan · Portfolio
 
-A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, and two small
-games at the end. Easy reading first, games last.
+A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, two small
+games, and a red or blue pill at the end. Easy reading first, games last.
 
 **Live:** [michael-uzan-dev.vercel.app](https://michael-uzan-dev.vercel.app/)
 
@@ -14,6 +14,10 @@ games at the end. Easy reading first, games last.
     <td align="center"><img src="docs/readme/mobile-journey.png" alt="Career path on a phone: the rabbit walks a route that turns into binary" width="240"></td>
     <td align="center"><img src="docs/readme/mobile-stack-invaders.png" alt="Stack Invaders on a phone: bugs labeled with tech names and a ship" width="240"></td>
   </tr>
+  <tr>
+    <td><img src="docs/readme/desktop-choose-pill.png" alt="Choose your channel: two hands holding a red and a blue pill over red and blue rain" width="480"></td>
+    <td align="center"><img src="docs/readme/mobile-choose-pill.png" alt="Red pill picked on a phone: an email card with drafts to choose from" width="240"></td>
+  </tr>
 </table>
 
 ## What's inside
@@ -25,6 +29,7 @@ games at the end. Easy reading first, games last.
 | **Decode my career path** | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
 | **Stack Invaders**        | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
 | **Bullet time**           | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
+| **Choose your channel**   | Hands holding a red and a blue pill, red/blue rain                | Red: email me. Blue: share the site          |
 | **Footer**                | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
 
 Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
@@ -82,7 +87,9 @@ flowchart TD
     page --> stack["Stack Invaders"]
     page --> seam3(["RabbitSeam · fall"])
     page --> bullet["Bullet time"]
-    about & journey & stack & bullet -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
+    page --> seam4(["RabbitSeam · fall"])
+    page --> pill["Choose a pill"]
+    about & journey & stack & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
 ```
 
 <details>
@@ -118,7 +125,7 @@ components, so a section only wires things together.
 ```mermaid
 flowchart LR
     subgraph data ["What the site says"]
-        content["src/content/*.ts<br/>journey · stack · about<br/>profile · terminal · bulletTime"]
+        content["src/content/*.ts<br/>journey · stack · about<br/>profile · terminal · bulletTime<br/>choosePill"]
         consts["src/consts/<br/>links + email · section ids"]
     end
     subgraph rules ["How it behaves"]
@@ -159,7 +166,7 @@ src/
   app/          root layout, route error boundary
   routes/       route paths and route table
   pages/        lazy-loaded pages
-  features/     one folder per section: home, about, journey, stackInvaders, bulletTime
+  features/     one folder per section: home, about, journey, stackInvaders, bulletTime, choosePill
   components/   shared pieces: MatrixRain, SectionShell, RabbitSeam, RainDecode, Footer, Terminal …
     ui/         shadcn primitives
   content/      site text + zod schemas
@@ -205,7 +212,7 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 | `link`                      | URL                                   | optional               |
 
 <details>
-<summary><b>More: stack items, about, terminals</b></summary>
+<summary><b>More: stack items, about, terminals, pills, rain</b></summary>
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
 
@@ -222,6 +229,9 @@ highlights with `**…**`, and the schema rejects an unclosed one.
 
 **Terminals:** Home's lines (`terminal.ts`) are a list of strings with at least one non-empty line. Bullet time
 (`bulletTime.ts`) has one block per bullet cluster, each with a unique `id` and at least one non-empty line.
+
+**Choose a pill** (`src/content/choosePill.ts`): every line of the section, including the two email drafts
+(`presets.role`, `presets.referral`: `label`, `subject`, `body`) and the share message.
 
 **Rain state** (`MatrixRain.types.ts`): `RainState = { columns: RainColumn[] }`, sorted far → near. Each
 `RainColumn` holds its `x`, `depth`, `fontSize`, head row `y`, `speed`, `alpha`, `trail`, and either its own
@@ -264,6 +274,8 @@ Columns come in clusters of three depths, which gives the rain parallax:
 - Long columns have **stateless glyphs**: each row's character comes from a seed and the row number, so a
   streak looks the same every time it wraps, and nothing is stored per row however tall the page is.
 - Each long column owns an equal **lane** of the width, so the faint streams spread evenly.
+- **Bands:** a region marked `data-rain-band` (Choose a pill) gets extra short columns, red on the left half
+  and blue on the right. `data-rain-dim="left|right"` fades one side when a pill is picked.
 - **Rain rabbits:** every 2.5–4 s the rain may draw a small gray rabbit in a visible section's side gutter
   (at most 3 at once). Sections opt in with `data-rain-rabbit`; Home never gets one.
 - **Saves work:** frames are skipped while the tab is hidden, and a resize that keeps the width keeps the drops.

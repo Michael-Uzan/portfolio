@@ -3,6 +3,7 @@ import { SEAM_KIND } from '@/consts/rabbit.consts';
 import { profile } from '@/content/profile';
 import { AboutSection } from '@/features/about/AboutSection';
 import { BulletTimeSection } from '@/features/bulletTime/BulletTimeSection';
+import { ChoosePillSection } from '@/features/choosePill/ChoosePillSection';
 import { HomeSection } from '@/features/home/HomeSection';
 import { JourneySection } from '@/features/journey/JourneySection';
 import { StackInvadersSection } from '@/features/stackInvaders/StackInvadersSection';
@@ -22,6 +23,8 @@ export const HomePage = () => {
       <StackInvadersSection />
       <RabbitSeam kind={SEAM_KIND.fall} />
       <BulletTimeSection />
+      <RabbitSeam kind={SEAM_KIND.fall} />
+      <ChoosePillSection />
     </>
   );
 };

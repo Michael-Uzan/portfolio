@@ -4,6 +4,7 @@ import { resizeCanvas } from '@/utils/canvas.utils';
 import type { RainState } from './MatrixRain.types';
 import { createRain, rebound, stepRain } from './rain';
 import { drawFrame, measureBounds } from './rain.utils';
+import { applyBands } from './rainBands';
 import { createRainRabbit } from './rainRabbit';
 
 const { fps, resetChance } = MATRIX_RAIN;
@@ -36,7 +37,18 @@ export function startRain(
     const bounds = measureBounds();
     // A resized home section keeps the drops where they are; only the width rebuilds the rain.
     rain =
-      size.width === width ? rebound(rain, bounds) : createRain({ width: size.width, ...bounds });
+      size.width === width
+        ? rebound(rain, bounds)
+        : createRain({ width: size.width, home: bounds.home });
+    rain = applyBands(rain, bounds.bands ?? [], size.width);
+    if (reducedMotion) {
+      draw();
+    }
+  }
+
+  // A pill choice flips `data-rain-dim`; re-read the bands so the other half fades right away.
+  function rebandOnly() {
+    rain = applyBands(rain, measureBounds().bands ?? [], size.width);
     if (reducedMotion) {
       draw();
     }
@@ -62,6 +74,11 @@ export function startRain(
   resizeObserver.observe(canvas);
   // The canvas is viewport-sized, so the body is what notices the home section resizing.
   resizeObserver.observe(document.body);
+  const dimObserver = new MutationObserver(rebandOnly);
+  dimObserver.observe(document.body, {
+    subtree: true,
+    attributeFilter: [MATRIX_RAIN.band.dimAttribute],
+  });
   resize();
   if (reducedMotion) {
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -74,5 +91,6 @@ export function startRain(
     cancelAnimationFrame(scrollFrameId);
     window.removeEventListener('scroll', onScroll);
     resizeObserver.disconnect();
+    dimObserver.disconnect();
   };
 }

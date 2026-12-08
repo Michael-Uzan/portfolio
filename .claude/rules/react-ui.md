@@ -7,6 +7,8 @@
 - Add new primitives with the shadcn CLI into `src/components/ui/`.
 - Merge classes with `cn` (`@/lib/utils`) — it resolves Tailwind conflicts.
   Generated shadcn files in `components/ui/` import `cn` from `'cn'` directly; app code uses `@/lib/utils`.
+- The ghost `Button` sets `dark:hover:bg-accent/50`, which `cn` does not drop for a plain `hover:bg-…`. A custom
+  hover background also needs its `dark:hover:` twin, or it turns gray on hover.
 
 ## JSX conditionals
 
@@ -35,6 +37,8 @@
 - The page-wide rain is one fixed canvas at `-z-10` (black backdrop `-z-30`). A section must not use
   `isolate` or an opaque background, or it covers the rain; put section images at `-z-20` so the rain
   falls over them. Exception: Home is `isolate` on purpose, so its scroll veil can black out the rain.
+- To recolour the rain over a region, mark it `data-rain-band` (`data-rain-dim="left|right"` fades a side). The same
+  canvas adds short columns there; never draw a second rain.
 - Actions fire on `click`, never on `pointerdown` / `touchstart`. A press may only pause something:
   on a phone a touch that turns into a scroll must not trigger anything (the browser sends
   `pointercancel`, not `click`).

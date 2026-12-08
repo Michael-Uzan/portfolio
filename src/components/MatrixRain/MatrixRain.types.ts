@@ -1,4 +1,5 @@
 import type { MATRIX_RAIN } from '@/config/matrixRain.config';
+import type { RainSide } from '@/types/rain.types';
 import type { Random } from '@/types/random.types';
 
 export type RainDepth = keyof typeof MATRIX_RAIN.depths;
@@ -9,8 +10,12 @@ export interface RainColumn {
   depth: RainDepth;
   fontSize: number;
   y: number;
-  /** Page-space px below which a short column may restart (the home height). Unused when `long`. */
+  /** Page-space px below which a short column may restart (the home or band bottom). Unused when `long`. */
   bound: number;
+  /** Page-space px a short column restarts from: 0 for home, the band top for band columns. */
+  top: number;
+  /** Index of the band this column rains in; -1 for home and long columns. */
+  band: number;
   /** Runs the whole page: a repeating stream with a new head every `period` px, however tall the page. */
   long: boolean;
   /** Px between heads of a long column; 0 for short columns. */
@@ -32,15 +37,25 @@ export interface RainColumn {
   alpha: number;
 }
 
+/** A tinted page region (page px) and the side the visitor did not pick, if any. */
+export interface RainBand {
+  top: number;
+  bottom: number;
+  dim: RainSide | null;
+}
+
 export interface RainState {
   /** Drawn in order: far columns first so nearer ones paint on top. */
   columns: RainColumn[];
+  /** Tinted regions; none on pages without a `data-rain-band` element. */
+  bands?: readonly RainBand[];
 }
 
 /** Page-space height (px) the short columns fall through. */
 export interface RainBounds {
   /** Where the short columns restart. */
   home: number;
+  bands?: readonly RainBand[];
 }
 
 export interface LayoutColumn {
