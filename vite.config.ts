@@ -6,6 +6,11 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    // These two must not need their own request (see index.css). Everything else keeps Vite's default.
+    assetsInlineLimit: (filePath) =>
+      /(bebas-neue|vt323)-.*\.woff2$/.test(filePath) ? true : undefined,
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -5,9 +5,7 @@ import { shotPath } from './mobile.utils.ts';
 const SETTLE_MS = 800;
 
 test.describe('bullet time terminal on phones', () => {
-  test('every block fits without scrolling, fallback font too', async ({ page }, testInfo) => {
-    // VT323 is `font-display: optional`: on a slow phone it never shows and the wider fallback renders.
-    await page.route('**/vt323-*.woff2', (route) => route.abort());
+  test('every block fits without scrolling', async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const section = page.locator(`#${SECTION_IDS.bulletTime}`);

@@ -4,7 +4,7 @@ import { shotPath } from './mobile.utils.ts';
 const SETTLE_MS = 800;
 
 test('the footer fits the screen width', async ({ page }, testInfo) => {
-  // Fonts are `font-display: optional`: a slow phone keeps the fallback, so the fit must hold with it.
+  // Inter is a separate file: a slow phone shows its fallback first, so the fit must hold with it.
   await page.route('**/*.woff2', (route) => route.abort());
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
