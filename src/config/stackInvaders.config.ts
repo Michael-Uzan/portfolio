@@ -7,6 +7,10 @@ export const STACK_INVADERS = {
   /** Random sideways nudge per bug; must stay below half a lane gap so bugs in a row never touch. */
   laneJitterPct: 3,
   rowGapPct: 24,
+  /** Bugs on screen before the game starts, and the lowest point of their row. */
+  openingBugs: 3,
+  openingRowYPct: 18,
+  /** First row of the rest: just above the arena. */
   firstRowYPct: -6,
   rowJitterPct: 8,
   /** Fall speed in %/s; each later wave adds `waveSpeedStepPct`. */
@@ -21,6 +25,8 @@ export const STACK_INVADERS = {
   /** Tag row height incl. border, gap between rows, box padding (rem). */
   unlockedRowRem: { row: 1.531, gap: 0.375, padding: 0.25 },
   ship: { xPct: 50, noseYPct: 88 },
+  /** Where the edges of the green "shoot here" cone meet the side walls. A guide only. */
+  shootZoneWallYPct: 55,
   /** A bug centre at or below this line has hit the ship. */
   shipLineYPct: 84,
   respawnYPct: -8,
@@ -57,6 +63,12 @@ export const STACK_INVADERS = {
   /** Brand colors, toned down so they sit inside the green/black page. */
   bugFilter: 'saturate(.55) brightness(.85) drop-shadow(0 0 3px var(--bug))',
 } as const;
+
+const { ship, shootZoneWallYPct } = STACK_INVADERS;
+
+/** SVG points (arena %) of the cone: its two lower edges, and the area above them. */
+export const SHOOT_ZONE_EDGE = `0,${shootZoneWallYPct} ${ship.xPct},${ship.noseYPct} 100,${shootZoneWallYPct}`;
+export const SHOOT_ZONE_AREA = `0,0 100,0 100,${shootZoneWallYPct} ${ship.xPct},${ship.noseYPct} 0,${shootZoneWallYPct}`;
 
 export const STACK_CATEGORY_COLORS: Record<StackCategory, string> = {
   languages: '#bef264',

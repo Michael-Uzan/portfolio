@@ -4,7 +4,18 @@ import type { GameEvent, GameState } from '../engine/game.types';
 import type { GameUi } from './useStackInvaders.types';
 
 export function initialUi(round = 0): GameUi {
-  return { status: GAME_STATUS.ready, score: 0, hull: STACK_INVADERS.hullMax, unlocked: [], round };
+  return {
+    status: GAME_STATUS.ready,
+    score: 0,
+    hull: STACK_INVADERS.hullMax,
+    unlocked: [],
+    round,
+    hasFired: false,
+  };
+}
+
+export function showsShootHint(ui: GameUi): boolean {
+  return ui.status === GAME_STATUS.ready || (ui.status === GAME_STATUS.playing && !ui.hasFired);
 }
 
 /** Engine 'won' is shown later, after the last name lands in the list. */

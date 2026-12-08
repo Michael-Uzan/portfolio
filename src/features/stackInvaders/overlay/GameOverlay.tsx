@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { GAME_STATUS } from '../engine/game.consts';
 import type { GameStatus } from '../engine/game.types';
 import { GameResult } from './GameResult';
@@ -10,7 +11,7 @@ interface GameOverlayProps {
   total: number;
   /** Touch device: say "tap" instead of "click". */
   coarse: boolean;
-  onStart: () => void;
+  onStart: (event: MouseEvent<HTMLButtonElement>) => void;
   onRestart: () => void;
 }
 

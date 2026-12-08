@@ -107,5 +107,4 @@ export const TAP_HINT = {
   slotIndex: 6,
   idleDelayMs: 1500,
   fadeInMs: 600,
-  iconSizePx: 28,
 } as const;

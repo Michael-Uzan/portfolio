@@ -30,9 +30,9 @@ describe('GameOverlay', () => {
     const { rerender } = render(<GameOverlay {...base} coarse status="paused" />);
     expect(screen.getByText('Tap to resume')).toBeInTheDocument();
     rerender(<GameOverlay {...base} coarse status="ready" />);
-    expect(screen.getByText('The bugs have you. Tap anywhere to fire.')).toBeInTheDocument();
+    expect(screen.getByText('The bugs have you. Tap to shoot.')).toBeInTheDocument();
     rerender(<GameOverlay {...base} status="ready" />);
-    expect(screen.getByText('The bugs have you. Click anywhere to fire.')).toBeInTheDocument();
+    expect(screen.getByText('The bugs have you. Click to shoot.')).toBeInTheDocument();
   });
 
   it('failed: system failure, score, rabbit restarts', () => {

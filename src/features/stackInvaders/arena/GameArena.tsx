@@ -46,12 +46,7 @@ export const GameArena = ({
         const item = itemOf(bug);
 
         return item ? (
-          <StackBug
-            key={`${round}:${bug.id}`}
-            item={item}
-            maxHp={bug.maxHp}
-            bugRef={bugRef(bug.id)}
-          />
+          <StackBug key={`${round}:${bug.id}`} item={item} bug={bug} bugRef={bugRef(bug.id)} />
         ) : null;
       })}
       {Array.from({ length: STACK_INVADERS.maxLasers }, (_, index) => (

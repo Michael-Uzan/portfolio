@@ -10,6 +10,8 @@ export interface GameUi {
   unlocked: readonly string[];
   /** Bumped on restart so bug elements remount. */
   round: number;
+  /** The visitor has shot in the running game (the start tap does not count); the shoot hint stays away, restarts included. */
+  hasFired: boolean;
 }
 
 export type Game = ReturnType<typeof useStackInvaders>;
