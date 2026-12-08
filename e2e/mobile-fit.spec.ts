@@ -53,7 +53,7 @@ test.describe('fits on phones', () => {
   });
 
   test('first screen shows the whole hero, rabbit included', async ({ page }, testInfo) => {
-    const rabbit = page.getByRole('button', RABBIT);
+    const rabbit = page.locator('#home').getByRole('button', RABBIT);
     await expect(rabbit).toBeVisible();
     const box = await rabbit.boundingBox();
     const viewport = page.viewportSize();

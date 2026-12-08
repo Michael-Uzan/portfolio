@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DECODE } from '@/config/journey.config';
+import { DECODE } from '@/config/textEffects.config';
 import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import { randomGlyphs } from '@/utils/random.utils';
 

@@ -41,10 +41,13 @@
 - Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
   subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
   ultrawide sizes.
+- `RainDecode` is the shared scroll curtain: `-z-20` to uncover an image (Neo), `z-10` to uncover text (About).
+- A section that can be taller than the screen anchors its fade to its bottom edge (`ABOUT_FADE`), so it
+  never blurs while being read.
 - Content sections after Home render through `SectionShell`. A new section:
   1. Adds an entry to `SECTION_SHELLS` (`src/config/sectionShell.config.ts`): heading, `eyebrowRabbit`,
-     `rainRabbit`, `fade`. Use `headingPlacement: section` only when the section reveals its heading
-     itself (Bullet Time); then it renders `SectionHeading` with `rabbit` and the eyebrow `playRootMargin`
+     `rainRabbit`, `fade`. Use `headingPlacement: section` only when the section reveals or animates its
+     heading itself (Bullet Time, About); then it renders `SectionHeading` with `rabbit` and the eyebrow `playRootMargin`
      must match when the heading is actually visible.
   2. Passes `fadeRefs`: one ref per layer to blur. A layer holding a `-z-20` image gets its own ref,
      because a `filter` on a shared wrapper lifts the image above the rain.

@@ -69,7 +69,7 @@ export const terminalBlocks: readonly TerminalBlock[] = [
       'corporate',
       'fintech',
       'e-commerce',
-      '7 years many stacks',
+      '6 years many stacks',
     ],
   },
   {

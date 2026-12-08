@@ -3,11 +3,13 @@ import neo1280 from '@/assets/bullet-time/neo-1280.webp';
 import neo2400 from '@/assets/bullet-time/neo-2400.webp';
 import neo3456 from '@/assets/bullet-time/neo-3456.webp';
 import neo640 from '@/assets/bullet-time/neo-640.webp';
+import { RainDecode } from '@/components/RainDecode';
 import { SectionHeading, SectionShell } from '@/components/SectionShell';
 import {
   BULLET_GROUP,
   BULLET_LOCK,
   NEO_FADE_MASK,
+  NEO_DECODE_SCROLL,
   NEO_IMAGE,
   TAP_HINT,
 } from '@/config/bulletTime.config';
@@ -18,7 +20,6 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { BulletGroup } from './bullets/BulletGroup';
 import { BulletTimeTerminal } from './terminal/BulletTimeTerminal';
 import { GROUPS } from './bullets/bulletGroups';
-import { NeoDecode } from './decode/NeoDecode';
 import { useBulletReveal } from './bullets/useBulletReveal';
 import { useBulletDrift } from './bullets/useBulletDrift';
 import { useBulletTime } from './useBulletTime';
@@ -95,7 +96,7 @@ export const BulletTimeSection = () => {
           className="size-full object-cover object-[40%_10%] opacity-70 md:object-[50%_20%]"
         />
       </div>
-      {!reducedMotion ? <NeoDecode /> : null}
+      {!reducedMotion ? <RainDecode {...NEO_DECODE_SCROLL} className="-z-20" /> : null}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgb(0_0_0/0.85)_100%)]"

@@ -26,8 +26,8 @@ export const ROUTE = {
   endGapY: 320,
   /** The rabbit fades out over this much of the route before the exit, so it walks off the bottom edge. */
   exitFadePx: 96,
-  /** Space under the route so the rabbit can reach the end at mid-screen while Journey is the last section. */
-  tailSvh: 50,
+  /** Room under the route for the ending card when it docks (below desktop), so it never covers the ending node. */
+  dockRoomPx: 112,
   /** Lines and binary stop this far from a node's centre. */
   nodeGapPx: 34,
   decimals: 1,
@@ -48,19 +48,6 @@ export const BINARY = {
 /** Unvisited segments: dot, gap, dash, gap. */
 export const ROUTE_DASH = '2 6 8 6';
 
-export const DECODE = {
-  /** Each tick settles one more character. */
-  stepMs: 45,
-  /** Title letters scrambled on each side of the rabbit while it tunnels under the title. */
-  tunnelRadius: 2,
-  /** Katakana glyphs on a station the rabbit hasn't reached. */
-  encryptedLength: 10,
-} as const;
-
-export const TYPING = {
-  charMs: 19,
-} as const;
-
 /** Active station's terminal card. Docks at the bottom when there's no room beside the node. */
 export const STATION_CARD = {
   widthPx: 300,
@@ -68,8 +55,5 @@ export const STATION_CARD = {
   offsetPx: 104,
 } as const;
 
-/**
- * Starts once the section's bottom passes mid-screen. While Journey is the last section that never happens, so
- * the route stays sharp; once a section follows, it fades into it like the others.
- */
-export const JOURNEY_FADE = { ...SCROLL_FADE, start: 'bottom 50%', end: 'bottom top' } as const;
+/** Starts after the ending is reached, and is fully black while the section's bottom is still on screen. */
+export const JOURNEY_FADE = { ...SCROLL_FADE, start: 'bottom 55%', end: 'bottom 10%' } as const;

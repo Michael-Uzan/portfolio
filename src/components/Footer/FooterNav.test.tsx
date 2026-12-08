@@ -18,15 +18,16 @@ describe('FooterNav', () => {
     vi.mocked(scrollToSection).mockClear();
   });
 
-  it('lists the four sections under the rabbit heading', () => {
+  it('lists every section under the rabbit heading', () => {
     render(<FooterNav />, { wrapper: MemoryRouter });
 
     expect(screen.getByRole('heading', { name: /follow the rabbit/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/#home',
-      '/#bullet-time',
-      '/#stack-invaders',
+      '/#about',
       '/#journey',
+      '/#stack-invaders',
+      '/#bullet-time',
     ]);
   });
 

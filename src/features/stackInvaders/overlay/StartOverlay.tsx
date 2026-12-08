@@ -20,7 +20,7 @@ export const StartOverlay = ({ ready, coarse, onStart }: StartOverlayProps) => {
       onClick={onStart}
       className="absolute inset-0 z-10 flex-col gap-3 rounded-none bg-black/70 whitespace-normal hover:bg-black/70"
     >
-      <span className="font-terminal text-3xl text-[#00ff41] [text-shadow:0_0_10px_#00ff41]">
+      <span className="font-terminal text-3xl text-matrix [text-shadow:0_0_10px_#4ade80]">
         {ready ? 'Wake up, visitor…' : 'Paused'}
       </span>
       <span className="text-sm text-neutral-200">

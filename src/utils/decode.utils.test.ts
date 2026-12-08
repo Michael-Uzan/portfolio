@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { RAIN_GLYPHS } from '@/config/matrixRain.config';
-import { DECODE } from '@/config/journey.config';
+import { DECODE } from '@/config/textEffects.config';
 import { createSeededRandom } from '@/utils/random.utils';
-import { decodeFrame, scrambleAround, typedSlice } from './decode.utils';
+import { decodeFrame, scrambleAround, typedSlice } from '@/utils/decode.utils';
 
 describe('decodeFrame', () => {
   it('keeps settled characters and scrambles the rest into rain glyphs', () => {

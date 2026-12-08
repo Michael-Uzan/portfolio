@@ -1,6 +1,7 @@
 /** DOM ids of page sections that other sections link or scroll to. */
 export const SECTION_IDS = {
   home: 'home',
+  about: 'about',
   bulletTime: 'bullet-time',
   stackInvaders: 'stack-invaders',
   journey: 'journey',
@@ -8,6 +9,11 @@ export const SECTION_IDS = {
 
 /** Eyebrow + title shown at the top of the game-style sections. */
 export const SECTION_HEADINGS = {
+  about: {
+    id: 'about-title',
+    eyebrow: '// decrypting profile',
+    title: 'WHO AM I?',
+  },
   bulletTime: {
     id: 'bullet-time-title',
     eyebrow: '// about me bullets',

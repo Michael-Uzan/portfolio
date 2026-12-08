@@ -21,9 +21,17 @@ test.describe('home', () => {
   test('the white rabbit scrolls to the next section', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: /follow the white rabbit/i }).click();
+    await page
+      .locator('#home')
+      .getByRole('button', { name: /follow the white rabbit/i })
+      .click();
 
-    await expect(page.locator(`#${SECTION_IDS.bulletTime}`)).toBeInViewport({ ratio: 0.9 });
+    // About can be taller than a phone screen, so check that its top arrives, not how much of it shows.
+    await expect
+      .poll(() =>
+        page.locator(`#${SECTION_IDS.about}`).evaluate((el) => el.getBoundingClientRect().top),
+      )
+      .toBeLessThan(2);
   });
 
   test('draws one page-wide rain canvas', async ({ page }) => {

@@ -1,4 +1,5 @@
 import type { SectionShellConfig } from '@/components/SectionShell/sectionShell.types';
+import { ABOUT_FADE } from '@/config/about.config';
 import { BULLET_FADE } from '@/config/bulletTime.config';
 import { JOURNEY_FADE } from '@/config/journey.config';
 import { STACK_FADE } from '@/config/stackInvaders.config';
@@ -7,6 +8,15 @@ import { SECTION_HEADINGS, SECTION_IDS } from '@/consts/sections.consts';
 
 /** One entry per content section; a new section adds one here. */
 export const SECTION_SHELLS = {
+  about: {
+    sectionId: SECTION_IDS.about,
+    heading: SECTION_HEADINGS.about,
+    // About decodes its title itself, so it places the heading.
+    headingPlacement: HEADING_PLACEMENT.section,
+    eyebrowRabbit: EYEBROW_RABBIT.hop,
+    rainRabbit: RAIN_RABBIT.both,
+    fade: ABOUT_FADE,
+  },
   bulletTime: {
     sectionId: SECTION_IDS.bulletTime,
     heading: SECTION_HEADINGS.bulletTime,

@@ -41,7 +41,7 @@ export const RouteSegmentLine = ({ segment, visited }: RouteSegmentLineProps) =>
         transform={rotate}
         textLength={textLength}
         lengthAdjust="spacing"
-        className="fill-matrix-bright font-terminal"
+        className="fill-matrix font-terminal"
         style={BINARY_STYLE}
       >
         {binaryDigits(shown)}

@@ -59,7 +59,7 @@ describe('HomeSection', () => {
 
   it('scrolls to the next section when the rabbit is clicked', async () => {
     const target = document.createElement('section');
-    target.id = SECTION_IDS.bulletTime;
+    target.id = SECTION_IDS.about;
     const scrollIntoView = vi.fn();
     target.scrollIntoView = scrollIntoView;
     document.body.append(target);

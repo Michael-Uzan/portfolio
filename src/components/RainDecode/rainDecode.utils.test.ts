@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { NEO_DECODE } from '@/config/bulletTime.config';
+import { RAIN_DECODE } from '@/config/rainDecode.config';
 import { createSeededRandom } from '@/utils/random.utils';
-import { columnPositions, columnReveal, createDecodeColumns } from './neoDecode.utils';
+import { columnPositions, columnReveal, createDecodeColumns } from './rainDecode.utils';
 
 const WIDTHS = [360, 390, 768, 1440, 2560] as const;
 
 function columnsFor(width: number) {
-  return createDecodeColumns(width, createSeededRandom(NEO_DECODE.seed));
+  return createDecodeColumns(width, createSeededRandom(RAIN_DECODE.seed));
 }
 
 describe('createDecodeColumns', () => {
@@ -15,7 +15,7 @@ describe('createDecodeColumns', () => {
     const last = columns.at(-1);
 
     expect(columns[0]?.x).toBe(0);
-    expect((last?.x ?? 0) + NEO_DECODE.columnWidthPx).toBeGreaterThanOrEqual(width);
+    expect((last?.x ?? 0) + RAIN_DECODE.columnWidthPx).toBeGreaterThanOrEqual(width);
   });
 
   it('adds columns as the screen gets wider', () => {
@@ -26,7 +26,7 @@ describe('createDecodeColumns', () => {
     const columns = columnsFor(1440);
 
     expect(columns.every((column) => column.delay + column.span <= 1)).toBe(true);
-    expect(columns.every((column) => column.span >= NEO_DECODE.span[0])).toBe(true);
+    expect(columns.every((column) => column.span >= RAIN_DECODE.span[0])).toBe(true);
   });
 
   it('keeps neighbouring columns close in timing, so the edge is a wave', () => {
@@ -42,8 +42,8 @@ describe('createDecodeColumns', () => {
 
   it('leads every column with rain at its own distance and length', () => {
     const columns = columnsFor(1440);
-    const [minLead, maxLead] = NEO_DECODE.leadPx;
-    const [minRows, maxRows] = NEO_DECODE.trailRows;
+    const [minLead, maxLead] = RAIN_DECODE.leadPx;
+    const [minRows, maxRows] = RAIN_DECODE.trailRows;
 
     expect(columns.every((column) => column.leadPx >= minLead && column.leadPx <= maxLead)).toBe(
       true,
@@ -107,7 +107,7 @@ describe('columnPositions', () => {
       const { headY, fadeTop } = columnPositions(1, column, height);
 
       expect(fadeTop).toBeGreaterThanOrEqual(height);
-      expect(headY - column.trailRows * NEO_DECODE.fontSizePx).toBeGreaterThanOrEqual(height);
+      expect(headY - column.trailRows * RAIN_DECODE.fontSizePx).toBeGreaterThanOrEqual(height);
     }
   });
 });

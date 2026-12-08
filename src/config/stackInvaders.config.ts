@@ -60,7 +60,7 @@ export const STACK_INVADERS = {
 
 export const STACK_CATEGORY_COLORS: Record<StackCategory, string> = {
   languages: '#bef264',
-  frontend: '#00ff41',
+  frontend: '#4ade80',
   backend: '#22d3ee',
   ai: '#a78bfa',
   workflow: '#e5e5e5',

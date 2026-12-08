@@ -1,6 +1,6 @@
-import { NEO_DECODE } from '@/config/bulletTime.config';
+import { RAIN_DECODE } from '@/config/rainDecode.config';
 import { MATRIX_RAIN, RAIN_GLYPHS } from '@/config/matrixRain.config';
-import type { DecodeColumn, DecodePositions } from '@/types/bulletTime.types';
+import type { DecodeColumn, DecodePositions } from './RainDecode.types';
 import type { CanvasSize } from '@/types/canvas.types';
 import type { Random } from '@/types/random.types';
 import { clamp } from '@/utils/math.utils';
@@ -17,7 +17,7 @@ export function smoothNeighbours(values: readonly number[], radius: number): num
 
 /** One column per strip of the screen; timings are smoothed across neighbours so the edge moves as a wave. */
 export function createDecodeColumns(width: number, random: Random): DecodeColumn[] {
-  const { columnWidthPx, trailRows, glyphCount, delay, span, smoothRadius, leadPx } = NEO_DECODE;
+  const { columnWidthPx, trailRows, glyphCount, delay, span, smoothRadius, leadPx } = RAIN_DECODE;
   const count = Math.ceil(width / columnWidthPx);
   const delays = smoothNeighbours(
     Array.from({ length: count }, () => between(delay, random)),
@@ -56,8 +56,8 @@ export function columnPositions(
   column: DecodeColumn,
   height: number,
 ): DecodePositions {
-  const featherPx = Math.round(height * NEO_DECODE.featherRatio);
-  const maxLead = NEO_DECODE.leadPx[1];
+  const featherPx = Math.round(height * RAIN_DECODE.featherRatio);
+  const maxLead = RAIN_DECODE.leadPx[1];
   const edgeY = Math.round(reveal * (height + maxLead + featherPx)) - maxLead;
   const headY = edgeY + column.leadPx;
   const fadeTop = edgeY - featherPx;
@@ -67,7 +67,7 @@ export function columnPositions(
 
 /** A green trail with a glowing white head ending at `headY`; it fades in near the section top. */
 function drawTrail(ctx: CanvasRenderingContext2D, column: DecodeColumn, headY: number): void {
-  const { fontSizePx, glyphCount, topFadePx } = NEO_DECODE;
+  const { fontSizePx, glyphCount, topFadePx } = RAIN_DECODE;
   const { headColor, headGlow, trailColor } = MATRIX_RAIN;
   const headRow = Math.floor(headY / fontSizePx);
   for (let row = column.trailRows - 1; row >= 0; row--) {
@@ -88,7 +88,7 @@ export function drawDecode(
   columns: readonly DecodeColumn[],
   progress: number,
 ): void {
-  const { columnWidthPx, fontSizePx, featherRatio, coverColor } = NEO_DECODE;
+  const { columnWidthPx, fontSizePx, featherRatio, coverColor } = RAIN_DECODE;
   const featherPx = Math.round(height * featherRatio);
   const feather = ctx.createLinearGradient(0, 0, 0, featherPx);
   feather.addColorStop(0, 'transparent');

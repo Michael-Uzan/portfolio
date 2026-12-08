@@ -9,7 +9,7 @@ import { FooterSocial } from './FooterSocial';
 export const Footer = () => {
   return (
     <footer className="px-4 pt-16 pb-6 md:px-8 md:pt-24">
-      <div className="mx-auto grid max-w-6xl gap-8 rounded-2xl border border-matrix/30 bg-matrix-deep/40 p-6 shadow-[0_0_40px_rgb(31_168_79/0.15)] backdrop-blur-md md:p-10 lg:grid-cols-[1fr_1fr_auto] lg:gap-12 xl:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 rounded-2xl border border-matrix/30 bg-matrix-deep/40 p-6 shadow-[0_0_40px_rgb(74_222_128/0.15)] backdrop-blur-md md:p-10 lg:grid-cols-[1fr_1fr_auto] lg:gap-12 xl:grid-cols-3">
         <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-5 lg:flex-col lg:flex-nowrap lg:items-start">
           <div>
             <FooterLogo />

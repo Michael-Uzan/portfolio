@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { STACK_INVADERS } from '@/config/stackInvaders.config';
 import { KillBurst } from './KillBurst';
 
-const burst = { id: 'React:1', name: 'React', color: '#00ff41', x: 50, y: 50, from: null };
+const burst = { id: 'React:1', name: 'React', color: '#4ade80', x: 50, y: 50, from: null };
 
 describe('KillBurst', () => {
   beforeEach(() => {

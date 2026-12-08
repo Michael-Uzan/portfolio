@@ -47,25 +47,3 @@ export interface BulletTimeState {
   /** Bumps on every respawn so the bullets remount and fade back in. */
   round: number;
 }
-
-/** One column of the Neo decode cover. `delay` and `span` are fractions of scroll progress. */
-export interface DecodeColumn {
-  x: number;
-  delay: number;
-  span: number;
-  /** Trail length in glyphs. */
-  trailRows: number;
-  /** How far the rain head runs ahead of the curtain edge, in px. */
-  leadPx: number;
-  glyphs: string[];
-}
-
-/** Where one decode column sits at a moment, in px from the section top. */
-export interface DecodePositions {
-  /** The rain head. */
-  headY: number;
-  /** Where the curtain turns solid black. */
-  edgeY: number;
-  /** Where the curtain's soft edge starts; Neo is fully shown above it. */
-  fadeTop: number;
-}

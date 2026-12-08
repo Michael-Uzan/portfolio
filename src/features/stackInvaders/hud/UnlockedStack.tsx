@@ -22,9 +22,7 @@ export const UnlockedStack = ({ unlocked, total, endRef }: UnlockedStackProps) =
   const newestFirst = [...unlocked].reverse();
 
   return (
-    <div
-      className={cn('font-terminal w-full bg-[#020402] px-2.5 py-2 text-[#00ff41]', PANEL_FRAME)}
-    >
+    <div className={cn('font-terminal w-full bg-[#020402] px-2.5 py-2 text-matrix', PANEL_FRAME)}>
       <p className="flex justify-between text-base">
         <span>
           <span className="text-[#8a9]">$</span> stack --unlocked{' '}

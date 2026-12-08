@@ -1,4 +1,4 @@
-import { DecodeText } from '../decode/DecodeText';
+import { DecodeText } from '@/components/TextEffects/DecodeText';
 import { EncryptedLine } from '../decode/EncryptedLine';
 
 interface StationLabelProps {

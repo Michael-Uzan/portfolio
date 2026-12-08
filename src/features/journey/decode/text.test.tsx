@@ -1,9 +1,9 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DECODE, TYPING } from '@/config/journey.config';
-import { DecodeText } from './DecodeText';
+import { DECODE, TYPING } from '@/config/textEffects.config';
+import { DecodeText } from '@/components/TextEffects/DecodeText';
 import { TunnelTitle } from './TunnelTitle';
-import { TypedText } from './TypedText';
+import { TypedText } from '@/components/TextEffects/TypedText';
 
 describe('journey text effects', () => {
   beforeEach(() => {

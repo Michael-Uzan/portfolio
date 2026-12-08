@@ -7,9 +7,10 @@ import { journey } from '@/content/journey';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useWindowSize } from '@/hooks/useWindowSize';
+import { cn } from '@/lib/utils';
 import { TunnelHeading } from './decode/TunnelHeading';
 import { EndingNode } from './ending/EndingNode';
-import { JOURNEY_TAIL_STYLE } from './journey.styles';
+import { JOURNEY_DOCK_ROOM_STYLE } from './journey.styles';
 import { RouteLines } from './path/RouteLines';
 import { RouteRabbit } from './path/RouteRabbit';
 import { buildRoute } from './route/buildRoute';
@@ -75,7 +76,7 @@ export const JourneySection = () => {
       className="overflow-clip"
     >
       <StationAnnouncer station={activeStation} showEnding={showEnding} />
-      <div ref={contentRef} className="relative" style={JOURNEY_TAIL_STYLE}>
+      <div ref={contentRef} className="relative">
         <div ref={sceneRef} className="relative mx-auto" style={sceneSize}>
           <RouteLines route={route} fullyVisited={reducedMotion} />
           <TunnelHeading lettersRef={titleLettersRef} />
@@ -104,14 +105,25 @@ export const JourneySection = () => {
             />
           ) : null}
         </div>
-        {isDocked ? (
-          <ActiveCard
-            station={activeStation}
-            showEnding={showEnding}
-            play={animate}
-            className="sticky bottom-4 mx-4 max-w-sm sm:mx-auto"
-          />
+        {animate ? (
+          <div aria-hidden="true" className="lg:hidden" style={JOURNEY_DOCK_ROOM_STYLE} />
         ) : null}
+        {/* With motion the slot has zero height, so a card appearing never resizes the page and shifts the
+            scroll triggers below. Without motion the card stays in flow, so it never covers a node. */}
+        <div className={cn('sticky bottom-4 z-20', animate ? 'h-0' : null)}>
+          {isDocked ? (
+            <ActiveCard
+              station={activeStation}
+              showEnding={showEnding}
+              play={animate}
+              className={
+                animate
+                  ? 'absolute inset-x-4 bottom-0 mx-auto max-w-sm'
+                  : 'mx-4 max-w-sm sm:mx-auto'
+              }
+            />
+          ) : null}
+        </div>
       </div>
     </SectionShell>
   );

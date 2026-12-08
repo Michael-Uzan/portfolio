@@ -27,7 +27,7 @@ export const FooterContact = () => {
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className={cn(
-              'min-w-0 text-base text-white transition-colors hover:text-matrix-bright min-[380px]:text-lg md:text-xl',
+              'min-w-0 text-base text-white transition-colors hover:text-matrix min-[380px]:text-lg md:text-xl',
               FOOTER_FOCUS_CLASS,
             )}
           >
@@ -41,7 +41,7 @@ export const FooterContact = () => {
             size="icon"
             aria-label={FOOTER_LABELS.copyEmail}
             onClick={copy}
-            className="-my-1.5 text-matrix hover:bg-matrix/15 hover:text-matrix-bright focus-visible:outline-2 focus-visible:outline-matrix"
+            className="-my-1.5 text-matrix hover:bg-matrix/15 hover:text-matrix focus-visible:outline-2 focus-visible:outline-matrix"
           >
             <CopyIcon aria-hidden="true" />
           </Button>
@@ -62,7 +62,7 @@ export const FooterContact = () => {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'mt-2 flex w-fit text-lg text-white transition-colors hover:text-matrix-bright md:text-xl',
+            'mt-2 flex w-fit text-lg text-white transition-colors hover:text-matrix md:text-xl',
             FOOTER_FOCUS_CLASS,
           )}
         >
@@ -76,7 +76,7 @@ export const FooterContact = () => {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'mt-2 flex w-fit items-center gap-1 font-terminal text-xl whitespace-nowrap text-white transition-colors hover:text-matrix-bright',
+            'mt-2 flex w-fit items-center gap-1 font-terminal text-xl whitespace-nowrap text-white transition-colors hover:text-matrix',
             FOOTER_FOCUS_CLASS,
           )}
         >

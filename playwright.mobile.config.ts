@@ -17,6 +17,7 @@ const PHONES = [
 export default defineConfig({
   ...baseConfig,
   testMatch: [
+    'mobile-about.spec.ts',
     'mobile-fit.spec.ts',
     'mobile-footer.spec.ts',
     'mobile-tapHint.spec.ts',
