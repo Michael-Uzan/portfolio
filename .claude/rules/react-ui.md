@@ -67,6 +67,8 @@
 - Bebas Neue and VT323 are inlined into the CSS (`vite.config.ts`). Don't move them to `public/` or use
   `font-display: optional`: phones then change font between reloads. Inter is a separate file, so
   text-fit checks block the woff2 (see `e2e/mobile-about.spec.ts`).
+- An inlined font goes in `FIRST_PAINT_FONTS` too: `data:` fonts decode async, and a first render without
+  them paints the title one frame late, which fails Lighthouse.
 - Phone overflow checks compare against `page.viewportSize()`, not `innerWidth`: mobile emulation widens
   `innerWidth` to fit overflowing content, so the check passes while content is cut off.
 
