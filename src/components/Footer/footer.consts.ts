@@ -14,6 +14,8 @@ export const FOOTER_NAV: readonly FooterNavItem[] = [
   { label: 'My journey', sectionId: SECTION_IDS.journey },
 ];
 
+export const FOOTER_SOURCE_LINK = '> enter the git source';
+
 export const FOOTER_SIGN_OFF = '> thank u for visiting... hope u escaped the matrix';
 /** Stable array for the typewriter (it re-runs when its `lines` change). */
 export const FOOTER_SIGN_OFF_LINES = [FOOTER_SIGN_OFF] as const;
@@ -21,6 +23,7 @@ export const FOOTER_SIGN_OFF_LINES = [FOOTER_SIGN_OFF] as const;
 export const FOOTER_LABELS = {
   email: 'Email',
   linkedin: 'LinkedIn',
+  source: 'Matrix source',
   copyEmail: 'Copy email',
   backToTop: 'back to top',
   social: 'Social links',

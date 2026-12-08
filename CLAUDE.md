@@ -7,7 +7,7 @@ Digital rain runs behind the whole page: dense in the home hero, a few faint str
 Down the rabbit hole: content sections share a `SectionShell` (heading with a tiny peek/hop/trail rabbit, scroll-out
 fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the seam before Journey, where the route rabbit takes over;
 and small gray rabbits now and then in the section rain.
-A green glass footer closes the page: white-rabbit back-to-top, short section nav (smooth scroll), contact links, copy-email, typed sign-off.
+A green glass footer closes the page: white-rabbit back-to-top, short section nav (smooth scroll), contact links, copy-email, repo link, typed sign-off.
 Single page, static, deployed on Vercel.
 
 ## Stack

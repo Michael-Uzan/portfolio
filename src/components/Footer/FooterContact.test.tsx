@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONTACT_EMAIL } from '@/consts/links.consts';
+import { CONTACT_EMAIL, REPO_URL } from '@/consts/links.consts';
 import { FOOTER } from './footer.config';
 import { LINKEDIN_HREF } from './footer.consts';
 import { FooterContact } from './FooterContact';
@@ -44,6 +44,15 @@ describe('FooterContact', () => {
     expect(linkedin).toHaveAttribute('href', LINKEDIN_HREF);
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('links to the repo of this site', () => {
+    render(<FooterContact />);
+
+    const source = screen.getByRole('link', { name: '> enter the git source' });
+    expect(source).toHaveAttribute('href', REPO_URL);
+    expect(source).toHaveAttribute('target', '_blank');
+    expect(source).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('says copied, then clears after a moment', async () => {

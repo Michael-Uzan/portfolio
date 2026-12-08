@@ -15,6 +15,7 @@ describe('Footer', () => {
     for (const label of ['LinkedIn', 'Email', 'GitHub']) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     }
+    expect(footer).toHaveTextContent(profile.headline);
     expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} ${profile.name}`);
   });
 });
