@@ -8,7 +8,7 @@ test.use({ reducedMotion: 'no-preference' });
 const SETTLE_MS = 3500;
 
 test('About fits the screen width and reads clear', async ({ page }, testInfo) => {
-  // Fonts are `font-display: optional`: a slow phone keeps the fallback, so the fit must hold with it.
+  // Inter is a separate file: a slow phone shows its fallback first, so the fit must hold with it.
   await page.route('**/*.woff2', (route) => route.abort());
   await page.goto('/');
   const section = page.locator(`#${SECTION_IDS.about}`);

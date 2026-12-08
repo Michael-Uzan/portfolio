@@ -123,46 +123,34 @@
   }
 }
 /*
- * Bebas Neue is self-hosted (public/fonts, copied from @fontsource/bebas-neue, SIL OFL) so
- * index.html can preload it. `optional` means a late font is skipped for that page view
- * instead of swapped in: the narrow display font changes how the title wraps, and a swap
- * would shift the whole journey (CLS).
+ * Bebas Neue and VT323 (SIL OFL, from @fontsource) are inlined into this CSS by the build (see
+ * vite.config.ts), so they are there at first paint. As separate files they raced the first render and
+ * phones showed a different font from one reload to the next.
  */
 @font-face {
   font-family: 'Bebas Neue';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
-  src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+  src: url('./assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
 }
 @theme {
   --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
-/* VT323 is self-hosted (public/fonts, from @fontsource/vt323, SIL OFL) and preloaded; same `optional` reasoning as Bebas Neue. */
 @font-face {
   font-family: 'VT323';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
-  src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+  src: url('./assets/fonts/vt323-latin-400-normal.woff2') format('woff2');
 }
 @theme {
   --font-terminal: 'VT323', ui-monospace, 'Courier New', monospace;
   --color-matrix: #4ade80;
   --color-matrix-dim: #0f6b2f;
   --color-matrix-deep: #003b00;
-}
-
-/*
- * VT323 glyphs are 0.4em wide, the fallback monospace 0.6em. When `optional` skips VT323 (slow phone),
- * this scales the fallback to the same width, so terminal lines wrap the same and fit their boxes.
- */
-@layer utilities {
-  .font-terminal {
-    font-size-adjust: ch-width 0.4;
-  }
 }
 
 /* Dark shadow keeps text legible over the rain; the green halo ties it to the palette. */
