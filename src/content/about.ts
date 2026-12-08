@@ -25,7 +25,7 @@ export const about: About = {
     },
   ],
   offScreen: {
-    label: '> off screen:',
+    label: '> off matrix:',
     text: 'music, cooking, swimming, meditation, books.',
   },
 };
