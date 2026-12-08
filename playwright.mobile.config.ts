@@ -18,6 +18,7 @@ export default defineConfig({
   ...baseConfig,
   testMatch: [
     'mobile-about.spec.ts',
+    'mobile-choosePill.spec.ts',
     'mobile-fit.spec.ts',
     'mobile-footer.spec.ts',
     'mobile-tapHint.spec.ts',

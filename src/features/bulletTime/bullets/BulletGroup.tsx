@@ -64,7 +64,7 @@ export const BulletGroup = ({
         onStop(spec.id);
       }}
       className={cn(
-        'absolute cursor-pointer touch-manipulation rounded-full p-0 transition-colors hover:bg-matrix/10 dark:hover:bg-matrix/10',
+        'absolute touch-manipulation rounded-full p-0 transition-colors hover:bg-matrix/10 dark:hover:bg-matrix/10',
         stopped && 'pointer-events-none',
       )}
       style={{

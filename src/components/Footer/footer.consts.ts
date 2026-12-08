@@ -13,6 +13,7 @@ export const FOOTER_NAV: readonly FooterNavItem[] = [
   { label: 'My journey', sectionId: SECTION_IDS.journey },
   { label: 'Stack invaders', sectionId: SECTION_IDS.stackInvaders },
   { label: 'Bullet time', sectionId: SECTION_IDS.bulletTime },
+  { label: 'Choose a pill', sectionId: SECTION_IDS.choosePill },
 ];
 
 export const FOOTER_SOURCE_LINK = '> enter the git source';
@@ -29,8 +30,6 @@ export const FOOTER_LABELS = {
   backToTop: 'back to top',
   social: 'Social links',
 } as const;
-
-export const COPY_STATUS = { idle: 'idle', copied: 'copied', failed: 'failed' } as const;
 
 export const COPY_MESSAGE = {
   idle: '',

@@ -21,6 +21,25 @@ describe('SectionHeading', () => {
     );
   });
 
+  it('splits the title into a left and a right colour, read once', () => {
+    const split = { left: 'rgb(255, 0, 0)', right: 'rgb(0, 0, 255)' };
+    render(<SectionHeading {...HEADING} titleSplit={split} />);
+
+    const heading = screen.getByRole('heading', { level: 2, name: 'DEMO TITLE' });
+    const halves = [...heading.querySelectorAll<HTMLElement>('[data-title-half]')];
+    expect(halves.map((half) => half.style.color)).toEqual([split.left, split.right]);
+    expect(halves[1]).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('splits the eyebrow the same way', () => {
+    const split = { left: 'rgb(255, 0, 0)', right: 'rgb(0, 0, 255)' };
+    render(<SectionHeading {...HEADING} titleSplit={split} />);
+
+    const eyebrow = screen.getAllByText('// demo')[0]?.closest('p');
+    const halves = [...(eyebrow?.querySelectorAll<HTMLElement>('[data-title-half]') ?? [])];
+    expect(halves.map((half) => half.style.color)).toEqual([split.left, split.right]);
+  });
+
   it('has no rabbit unless asked', () => {
     const { container } = render(<SectionHeading {...HEADING} />);
     expect(container.querySelector('[data-eyebrow-rabbit]')).toBeNull();

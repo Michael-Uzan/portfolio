@@ -28,6 +28,7 @@ describe('FooterNav', () => {
       '/#journey',
       '/#stack-invaders',
       '/#bullet-time',
+      '/#choose-pill',
     ]);
   });
 

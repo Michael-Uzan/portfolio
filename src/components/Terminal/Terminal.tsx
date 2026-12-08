@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { TERMINAL } from '@/config/terminal.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
@@ -8,9 +9,11 @@ interface TerminalProps {
   /** Accessible name for the region. */
   label: string;
   className?: string;
+  /** Shown under the typed lines, inside the same box (e.g. actions). */
+  children?: ReactNode;
 }
 
-export const Terminal = ({ lines, label, className }: TerminalProps) => {
+export const Terminal = ({ lines, label, className, children }: TerminalProps) => {
   const reducedMotion = usePrefersReducedMotion();
   const { lines: typed } = useTypewriter(lines, TERMINAL, !reducedMotion);
   const lastIndex = typed.length - 1;
@@ -41,12 +44,13 @@ export const Terminal = ({ lines, label, className }: TerminalProps) => {
             <p key={index} className="min-h-[1lh] whitespace-pre-wrap">
               {line}
               {index === lastIndex ? (
-                <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.125em] bg-matrix align-top" />
+                <span className="terminal-cursor ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.125em] bg-current align-top" />
               ) : null}
             </p>
           ))}
         </div>
       </div>
+      {children}
     </section>
   );
 };

@@ -5,6 +5,7 @@ export const SECTION_IDS = {
   bulletTime: 'bullet-time',
   stackInvaders: 'stack-invaders',
   journey: 'journey',
+  choosePill: 'choose-pill',
 } as const;
 
 /** Eyebrow + title shown at the top of the game-style sections. */
@@ -28,5 +29,10 @@ export const SECTION_HEADINGS = {
     id: 'journey-title',
     eyebrow: '// my journey',
     title: 'DECODE MY CAREER PATH',
+  },
+  choosePill: {
+    id: 'choose-pill-title',
+    eyebrow: '// next action',
+    title: 'CHOOSE YOUR CHANNEL',
   },
 } as const;
