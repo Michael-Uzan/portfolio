@@ -1,6 +1,7 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { BULLET_LOCK, TAP_HINT } from '@/config/bulletTime.config';
+import { tapHintLabels } from '@/content/bulletTime';
 import { GROUPS } from './bullets/bulletGroups';
 import { BulletTimeSection } from './BulletTimeSection';
 
@@ -72,17 +73,9 @@ describe('BulletTimeSection typing lock', () => {
 });
 
 describe('BulletTimeSection tap hint', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   const hint = () => document.querySelector<HTMLElement>('[data-tap-hint]');
 
-  it('is absent while typing, then appears on the center cluster after the idle delay', () => {
+  it('is absent while typing, then appears at once on the center cluster', () => {
     render(<BulletTimeSection />);
 
     expect(hint()).toBeNull();
@@ -93,22 +86,47 @@ describe('BulletTimeSection tap hint', () => {
       'data-group',
       GROUPS[TAP_HINT.slotIndex]?.id,
     );
-    expect(hint()).toHaveStyle({ opacity: '0' });
-
-    act(() => {
-      vi.advanceTimersByTime(TAP_HINT.idleDelayMs);
-    });
-
-    expect(hint()).toHaveStyle({ opacity: '1' });
   });
 
-  it('is gone after the first stop, even when the next block finishes typing', () => {
+  const hintedGroup = () => hint()?.closest('[data-group]')?.getAttribute('data-group');
+  const groupAt = (slot: number) => {
+    const button = document.querySelector<HTMLElement>(`[data-group="${GROUPS[slot]?.id}"]`);
+    if (!button) {
+      throw new Error('no such group');
+    }
+
+    return button;
+  };
+  const [secondSlot, fallbackSlot] = TAP_HINT.secondSlotIndexes;
+
+  it('moves to a second cluster after the first stop, with its own label', () => {
     render(<BulletTimeSection />);
     finishTyping();
-    fireEvent.click(firstBullet());
+    fireEvent.click(groupAt(TAP_HINT.slotIndex));
 
     expect(hint()).toBeNull();
 
+    finishTyping();
+
+    expect(hintedGroup()).toBe(GROUPS[secondSlot]?.id);
+    expect(hint()).toHaveTextContent(tapHintLabels.again);
+  });
+
+  it('uses the fallback cluster when the visitor already stopped the second one', () => {
+    render(<BulletTimeSection />);
+    finishTyping();
+    fireEvent.click(groupAt(secondSlot));
+    finishTyping();
+
+    expect(hintedGroup()).toBe(GROUPS[fallbackSlot]?.id);
+  });
+
+  it('is gone for good after the second stop', () => {
+    render(<BulletTimeSection />);
+    finishTyping();
+    fireEvent.click(firstBullet());
+    finishTyping();
+    fireEvent.click(firstBullet());
     finishTyping();
 
     expect(hint()).toBeNull();

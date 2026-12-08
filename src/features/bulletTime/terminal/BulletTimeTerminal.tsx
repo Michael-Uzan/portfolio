@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useTypewriter } from '@/components/Terminal/useTypewriter';
 import { BULLET_TERMINAL, BULLET_TIME } from '@/config/bulletTime.config';
+import { introBlock } from '@/content/bulletTime';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { TerminalBlock } from '@/types/bulletTime.types';
 import { isMaskedLine, outputLineIndexes, typedInputLineIndexes } from './terminalLines.utils';
@@ -23,7 +24,7 @@ export const BulletTimeTerminal = ({ block, onTypingDone }: BulletTimeTerminalPr
   );
   const { lines, isDone } = useTypewriter(
     block.lines,
-    BULLET_TIME.typing,
+    block.id === introBlock.id ? BULLET_TIME.introTyping : BULLET_TIME.typing,
     !reducedMotion,
     lineModes,
   );

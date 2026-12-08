@@ -8,5 +8,5 @@ export const DECODE = {
 } as const;
 
 export const TYPING = {
-  charMs: 19,
+  charMs: 13,
 } as const;

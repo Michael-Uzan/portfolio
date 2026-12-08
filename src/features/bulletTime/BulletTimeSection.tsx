@@ -11,7 +11,6 @@ import {
   NEO_FADE_MASK,
   NEO_DECODE_SCROLL,
   NEO_IMAGE,
-  TAP_HINT,
 } from '@/config/bulletTime.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { cn } from '@/lib/utils';
@@ -23,6 +22,7 @@ import { GROUPS } from './bullets/bulletGroups';
 import { useBulletReveal } from './bullets/useBulletReveal';
 import { useBulletDrift } from './bullets/useBulletDrift';
 import { useBulletTime } from './useBulletTime';
+import { tapHintTarget } from './bullets/tapHint.utils';
 
 export const BulletTimeSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -34,7 +34,7 @@ export const BulletTimeSection = () => {
   const inView = useInView(sectionRef);
   const [started, setStarted] = useState(false);
   const [doneKey, setDoneKey] = useState('');
-  const [everStopped, setEverStopped] = useState(false);
+  const [stopsEver, setStopsEver] = useState(0);
   const { state, stop } = useBulletTime();
   const { holdGroup, releaseGroup, freezeGroup } = useBulletDrift({
     scopeRef: sectionRef,
@@ -50,7 +50,7 @@ export const BulletTimeSection = () => {
   const typing = doneKey !== blockKey;
   // The intro locks without dimming, so the bullets are bright when the section first rests at top.
   const dimmed = typing && state.stoppedIds.length > 0;
-  const hintGroupId = GROUPS[TAP_HINT.slotIndex]?.id;
+  const hint = typing ? null : tapHintTarget(stopsEver, state.stoppedIds, GROUPS);
 
   const shell = SECTION_SHELLS.bulletTime;
 
@@ -62,13 +62,7 @@ export const BulletTimeSection = () => {
   const handleStop = (id: string) => {
     freezeGroup(id);
     stop(id);
-    setEverStopped(true);
-  };
-
-  const shouldShowHint = (id: string) => {
-    const hintVisible = !typing && !everStopped;
-
-    return hintVisible && id === hintGroupId;
+    setStopsEver((count) => count + 1);
   };
 
   const handleTypingDone = () => {
@@ -135,7 +129,7 @@ export const BulletTimeSection = () => {
                 total={GROUPS.length}
                 stopped={state.stoppedIds.includes(spec.id)}
                 locked={typing}
-                showHint={shouldShowHint(spec.id)}
+                hintLabel={hint?.groupId === spec.id ? hint.label : null}
                 onHold={holdGroup}
                 onRelease={releaseGroup}
                 onStop={handleStop}

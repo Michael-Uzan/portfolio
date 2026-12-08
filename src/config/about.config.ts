@@ -15,7 +15,7 @@ export const ABOUT_MOTION = {
   leaveRootMargin: '-1px 0px',
   /** Slower than Journey's, so the decode can be watched. */
   decodeStepMs: 130,
-  typeCharMs: 45,
+  typeCharMs: 30,
   /** Delay between one card entering and the next. */
   cardStaggerMs: 450,
   countStepMs: 45,
