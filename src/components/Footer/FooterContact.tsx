@@ -1,20 +1,20 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { COPY_STATUS } from '@/consts/copy.consts';
 import { CONTACT_EMAIL, REPO_URL } from '@/consts/links.consts';
+import { useCopyStatus } from '@/hooks/useCopyStatus';
 import { cn } from '@/lib/utils';
 import {
   COPY_MESSAGE,
-  COPY_STATUS,
   FOOTER_LABELS,
   FOOTER_SOURCE_LINK,
   LINKEDIN_HANDLE,
   LINKEDIN_HREF,
 } from './footer.consts';
 import { FOOTER_FOCUS_CLASS, FOOTER_LABEL_CLASS } from './footer.styles';
-import { useCopyEmail } from './useCopyEmail';
 
 export const FooterContact = () => {
-  const { status, copy } = useCopyEmail();
+  const { status, copy } = useCopyStatus();
   // A line break, if one is needed, goes after the @ rather than mid-word.
   const [emailUser, emailDomain] = CONTACT_EMAIL.split('@');
   const CopyIcon = status === COPY_STATUS.copied ? Check : Copy;
@@ -40,7 +40,9 @@ export const FooterContact = () => {
             variant="ghost"
             size="icon"
             aria-label={FOOTER_LABELS.copyEmail}
-            onClick={copy}
+            onClick={() => {
+              copy(CONTACT_EMAIL);
+            }}
             className="-my-1.5 text-matrix hover:bg-matrix/15 hover:text-matrix focus-visible:outline-2 focus-visible:outline-matrix"
           >
             <CopyIcon aria-hidden="true" />

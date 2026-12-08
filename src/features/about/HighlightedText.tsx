@@ -1,6 +1,7 @@
 import { CountUp } from './CountUp';
 import { StableDecode } from './StableDecode';
-import { percentValue, splitHighlights } from './about.utils';
+import { splitHighlights } from '@/utils/highlight.utils';
+import { percentValue } from './about.utils';
 
 interface HighlightedTextProps {
   text: string;

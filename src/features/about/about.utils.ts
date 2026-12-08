@@ -1,13 +1,5 @@
 import { MOTION_STATE } from './about.consts';
-import type { MotionState, TextSegment } from './about.types';
-
-/** Splits `a **b** c` into plain and highlighted pieces. */
-export function splitHighlights(text: string): TextSegment[] {
-  return text
-    .split('**')
-    .map((piece, index) => ({ text: piece, highlight: index % 2 === 1 }))
-    .filter((segment) => segment.text !== '');
-}
+import type { MotionState } from './about.types';
 
 /** `60%` → 60; null for text that is not just a percentage. */
 export function percentValue(text: string): number | null {

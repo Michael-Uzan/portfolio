@@ -1,9 +1,5 @@
 import { z } from 'zod';
-
-const markedText = z
-  .string()
-  .min(1)
-  .refine((text) => text.split('**').length % 2 === 1, 'Unclosed ** highlight');
+import { markedText } from './markedText.schemas';
 
 const cardSchema = z.object({
   id: z.string().min(1),

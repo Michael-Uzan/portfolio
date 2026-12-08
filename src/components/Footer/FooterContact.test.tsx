@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONTACT_EMAIL, REPO_URL } from '@/consts/links.consts';
-import { FOOTER } from './footer.config';
+import { COPY } from '@/config/copy.config';
 import { LINKEDIN_HREF } from './footer.consts';
 import { FooterContact } from './FooterContact';
 
@@ -62,7 +62,7 @@ describe('FooterContact', () => {
     expect(liveText()).toBe('> copied');
 
     act(() => {
-      vi.advanceTimersByTime(FOOTER.copiedMs);
+      vi.advanceTimersByTime(COPY.copiedMs);
     });
     expect(liveText()).toBe('');
   });
@@ -72,7 +72,7 @@ describe('FooterContact', () => {
 
     await clickCopy();
     act(() => {
-      vi.advanceTimersByTime(FOOTER.copiedMs - MARGIN_MS);
+      vi.advanceTimersByTime(COPY.copiedMs - MARGIN_MS);
     });
     await clickCopy();
     act(() => {
