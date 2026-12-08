@@ -128,6 +128,8 @@ export function createRain({ width, home, random = Math.random }: CreateRainOpti
       fontSize: preset.fontSize,
       y: (random() * (long ? period : home)) / preset.fontSize,
       bound: home,
+      top: 0,
+      band: -1,
       long,
       period,
       seed: Math.floor(random() * 2 ** 31),
@@ -140,14 +142,21 @@ export function createRain({ width, home, random = Math.random }: CreateRainOpti
       alpha: between(preset.alpha, random) * (long ? longDim : 1),
     };
   });
-  columns.sort((a, b) => DEPTH_ORDER[a.depth] - DEPTH_ORDER[b.depth]);
 
-  return { columns };
+  return { columns: sortByDepth(columns) };
+}
+
+/** Far columns first so nearer ones paint on top. */
+export function sortByDepth(columns: RainColumn[]): RainColumn[] {
+  return columns.sort((a, b) => DEPTH_ORDER[a.depth] - DEPTH_ORDER[b.depth]);
 }
 
 /** Re-targets the short columns' restart line after the home section resized, keeping positions. */
-export function rebound({ columns }: RainState, { home }: RainBounds): RainState {
-  return { columns: columns.map((column) => ({ ...column, bound: home })) };
+export function rebound(rain: RainState, { home }: RainBounds): RainState {
+  return {
+    ...rain,
+    columns: rain.columns.map((column) => (column.band < 0 ? { ...column, bound: home } : column)),
+  };
 }
 
 /**
@@ -155,11 +164,12 @@ export function rebound({ columns }: RainState, { home }: RainBounds): RainState
  * stay staggered; long columns wrap within their period and never stop.
  */
 export function stepRain(
-  { columns }: RainState,
+  rain: RainState,
   { resetChance, random = Math.random }: StepRainOptions,
 ): RainState {
   return {
-    columns: columns.map((column) => {
+    ...rain,
+    columns: rain.columns.map((column) => {
       if (column.long) {
         const y = column.y + column.speed;
         const periodRows = column.period / column.fontSize;
@@ -171,7 +181,7 @@ export function stepRain(
         return { ...column, y: y - periodRows, wraps: column.wraps + 1 };
       }
       if (column.y * column.fontSize > column.bound && random() < resetChance) {
-        return { ...column, y: 0 };
+        return { ...column, y: column.top / column.fontSize };
       }
       const y = column.y + column.speed;
       const rows = Math.floor(y) - Math.floor(column.y);

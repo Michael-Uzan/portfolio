@@ -19,6 +19,8 @@ function column(overrides: Partial<RainColumn> = {}): RainColumn {
     y: 1,
     speed: 0.5,
     bound: 100,
+    top: 0,
+    band: -1,
     long: false,
     period: 0,
     seed: 1,

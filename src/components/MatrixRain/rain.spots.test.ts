@@ -15,6 +15,8 @@ function longColumn(overrides: Partial<RainColumn> = {}): RainColumn {
     y: 5,
     speed: 1,
     bound: 100,
+    top: 0,
+    band: -1,
     long: true,
     period: 100,
     seed: 3,

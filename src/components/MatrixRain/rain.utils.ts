@@ -1,7 +1,9 @@
 import { MATRIX_RAIN } from '@/config/matrixRain.config';
 import type { CanvasSize } from '@/types/canvas.types';
-import type { RainColumn, RainState } from './MatrixRain.types';
+import type { RainBounds, RainColumn, RainState } from './MatrixRain.types';
 import { glyphAt, streakX } from './rain';
+import { trailStyle } from './rainBands';
+import { measureBands } from './rainBands.dom.utils';
 
 /** A streak head reaching the viewport: its page row and a streak id that stays put as it falls. */
 interface VisibleHead {
@@ -40,6 +42,7 @@ export function drawFrame(
   scrollY: number,
 ): void {
   ctx.clearRect(0, 0, width, height);
+  const bands = rain.bands ?? [];
   ctx.shadowColor = MATRIX_RAIN.headColor;
   let font = 0;
   for (const column of rain.columns) {
@@ -55,6 +58,8 @@ export function drawFrame(
     }
     // Short columns overshoot the home bottom before they restart; cut them there so they never spill.
     const floor = column.long ? Infinity : column.bound - scrollY;
+    // Band columns start at their band's top; trails behind a fresh head must not poke above it.
+    const ceiling = column.top - scrollY;
     for (const { row: headRow, streak } of heads) {
       const x = streakX(column, streak);
       const headY = headRow * fontSize - scrollY;
@@ -62,13 +67,14 @@ export function drawFrame(
         continue;
       }
       ctx.shadowBlur = 0;
-      ctx.fillStyle = MATRIX_RAIN.trailColor;
       for (let i = trail - 1; i >= 1; i--) {
         const y = headY - i * fontSize;
-        if (y + fontSize < 0 || y > height || y + fontSize > floor) {
+        if (y + fontSize < 0 || y > height || y + fontSize > floor || y < ceiling) {
           continue;
         }
-        ctx.globalAlpha = column.alpha * (1 - i / trail);
+        const style = trailStyle(x, y + scrollY, width, bands);
+        ctx.fillStyle = style.color;
+        ctx.globalAlpha = column.alpha * style.alpha * (1 - i / trail);
         ctx.fillText(
           column.long ? glyphAt(column.seed, headRow - i) : (column.glyphs[i] ?? ''),
           x,
@@ -93,10 +99,10 @@ export function drawFrame(
 }
 
 /** Page-space height the short columns fall through: the home section, or the viewport without one. */
-export function measureBounds(): { home: number } {
+export function measureBounds(): RainBounds {
   const home =
     document.querySelector<HTMLElement>(MATRIX_RAIN.homeSelector)?.offsetHeight ??
     window.innerHeight;
 
-  return { home };
+  return { home, bands: measureBands() };
 }
