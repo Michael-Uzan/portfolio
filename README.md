@@ -1,23 +1,280 @@
-# Portfolio
+# Michael Uzan · Portfolio
 
-Michael Uzan's portfolio: React 19, TypeScript, Vite, GSAP, Tailwind. Deployed on Vercel.
+A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, and two small
+games at the end. Easy reading first, games last.
 
-## Requirements
+**Live:** [michael-uzan-dev.vercel.app](https://michael-uzan-dev.vercel.app/)
 
-Node >= 22.22 and pnpm 10.
+<table>
+  <tr>
+    <td><img src="docs/readme/desktop-home.png" alt="Home: portrait, name and a typing terminal over digital rain" width="480"></td>
+    <td><img src="docs/readme/desktop-neo.png" alt="Bullet time: bullets frozen around a photo, terminal below" width="480"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/readme/mobile-journey.png" alt="Career path on a phone: the rabbit walks a route that turns into binary" width="240"></td>
+    <td align="center"><img src="docs/readme/mobile-stack-invaders.png" alt="Stack Invaders on a phone: bugs labeled with tech names and a ship" width="240"></td>
+  </tr>
+</table>
 
-## Scripts
+## What's inside
 
-| Command                        | What it does                       |
-| ------------------------------ | ---------------------------------- |
-| `pnpm install`                 | Install dependencies               |
-| `pnpm dev`                     | Dev server                         |
-| `pnpm lint` / `pnpm typecheck` | ESLint / TypeScript                |
-| `pnpm test`                    | Vitest unit + component tests      |
-| `pnpm test:e2e`                | Playwright e2e + axe accessibility |
-| `pnpm build`                   | Production build to `dist/`        |
+| Section                   | What you see                                                      | What you do                                  |
+| ------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| **Home**                  | Portrait, name, an auto-typing terminal, dense rain               | Click _follow_ and the white rabbit jumps in |
+| **Who am I?**             | Short story and three cards, uncovered by falling code            | Read (animations replay on every visit)      |
+| **Decode my career path** | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
+| **Stack Invaders**        | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
+| **Bullet time**           | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
+| **Footer**                | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
 
-## Content
+Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
 
-Milestones live in `src/content/journey.ts`. Add one object, push, and Vercel redeploys.
-`pnpm test` validates the content against the Zod schema.
+## Stack
+
+| Area    | Tools                                                  |
+| ------- | ------------------------------------------------------ |
+| App     | Vite · React 19 · TypeScript (strict) · react-router   |
+| Style   | Tailwind CSS 4 · shadcn/ui (`cva`, `cn`, radix-ui)     |
+| Motion  | GSAP + ScrollTrigger (`@gsap/react`) · Canvas 2D       |
+| Data    | zod 4 schemas for all site content                     |
+| Quality | Vitest + Testing Library · Playwright + axe · ESLint 9 |
+| Ship    | pnpm · Husky + lint-staged · Vercel                    |
+
+## Quick start
+
+Needs **Node ≥ 22.22** and **pnpm 10**.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Command                        | What it does                                                |
+| ------------------------------ | ----------------------------------------------------------- |
+| `pnpm dev`                     | Dev server                                                  |
+| `pnpm lint` / `pnpm typecheck` | ESLint (zero warnings) / TypeScript                         |
+| `pnpm test`                    | Vitest unit + component tests                               |
+| `pnpm test:e2e`                | Playwright e2e + axe accessibility scan                     |
+| `pnpm test:mobile`             | Five-phone fit check, screenshots in `test-results/mobile/` |
+| `pnpm build`                   | Production build to `dist/`                                 |
+
+**Edit the content:** all text lives in `src/content/`. Change it, run `pnpm test` (the zod schemas check it),
+push, and Vercel redeploys.
+
+---
+
+## Architecture
+
+One route, one page. The rain canvas sits behind everything; sections stack on top, joined by rabbit seams.
+
+```mermaid
+flowchart TD
+    main["main.tsx<br/>load fonts → render"] --> router["react-router<br/>routes.config.ts"]
+    router --> layout["RootLayout"]
+    layout --> rain["MatrixRain<br/>fixed canvas, -z-10"]
+    layout --> page["HomePage (lazy)"]
+    layout --> footer["Footer"]
+    page --> home["Home"]
+    page --> about["Who am I?"]
+    page --> seam1(["RabbitSeam · land"])
+    page --> journey["Journey"]
+    page --> seam2(["RabbitSeam · fall"])
+    page --> stack["Stack Invaders"]
+    page --> seam3(["RabbitSeam · fall"])
+    page --> bullet["Bullet time"]
+    about & journey & stack & bullet -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
+```
+
+<details>
+<summary><b>Layers and the rabbit handoff</b></summary>
+
+Everything competes in the page's root stacking context, so the layers are fixed:
+
+| Layer                       | z-index | Notes                                       |
+| --------------------------- | ------- | ------------------------------------------- |
+| Black backdrop              | `-z-30` | Under everything                            |
+| Section images (Neo, …)     | `-z-20` | Below the rain, so the rain falls over them |
+| Rain canvas                 | `-z-10` | One fixed canvas for the whole page         |
+| Section content             | auto    | No `isolate`, no opaque background          |
+| Text curtain (`RainDecode`) | `z-10`  | Falling code that uncovers About's text     |
+| Section veils (scroll fade) | `z-20`  | Fade to black as a section leaves           |
+| Falling rabbit + trail      | `z-30`  | Always on top near the seams                |
+
+- **`SectionShell`** gives every section after Home the same frame: a heading with a tiny peek / hop / trail
+  rabbit, and a blur-and-fade to black as you scroll past. Each section's settings are one entry in
+  `SECTION_SHELLS` (`src/config/sectionShell.config.ts`).
+- **`RabbitSeam`** is the black gap between sections. In a `fall` seam the rabbit drops through; in the one
+  `land` seam (before Journey) it lands, and Journey's route rabbit takes over at the middle line of the
+  screen (`HANDOFF.line`).
+- **Home** is the only `isolate` section, on purpose: its veil blacks out the dense rain as you leave it.
+
+</details>
+
+## Data flow
+
+Content is plain TypeScript, checked by zod in tests. Tuning numbers and shown values live apart from
+components, so a section only wires things together.
+
+```mermaid
+flowchart LR
+    subgraph data ["What the site says"]
+        content["src/content/*.ts<br/>journey · stack · about<br/>profile · terminal · bulletTime"]
+        consts["src/consts/<br/>links + email · section ids"]
+    end
+    subgraph rules ["How it behaves"]
+        config["src/config/<br/>fps · spacing · fades · breakpoints"]
+    end
+    schemas["*.schemas.ts<br/>zod"] -. "pnpm test validates" .-> content
+    content --> features["src/features/*<br/>sections"]
+    consts --> features
+    config --> features
+    features --> gsap["GSAP ScrollTrigger<br/>scroll → animation"]
+    features --> canvas["Canvas rAF loops<br/>rain · game"]
+    gsap & canvas --> screen(["what you see"])
+```
+
+<details>
+<summary><b>Inside a section</b></summary>
+
+Every feature has the same shape, so a component stays short and reads as a list of steps.
+
+```mermaid
+flowchart LR
+    section["Section.tsx<br/>layout only"] --> hook["useSomething.ts<br/>orchestration"]
+    hook --> utils["*.utils.ts<br/>pure steps, unit-tested"]
+    hook --> gsap["useGSAP<br/>scope + revertOnUpdate"]
+    config["*.config.ts"] --> hook
+```
+
+- Motion always goes through `useGSAP` and respects reduced motion: no pinning, a static result instead.
+- Canvas and rAF loops pause when the tab is hidden or the element is off screen.
+- Actions fire on `click`, never on touch start, so a scroll on a phone never triggers anything.
+
+</details>
+
+## Folders
+
+```text
+src/
+  app/          root layout, route error boundary
+  routes/       route paths and route table
+  pages/        lazy-loaded pages
+  features/     one folder per section: home, about, journey, stackInvaders, bulletTime
+  components/   shared pieces: MatrixRain, SectionShell, RabbitSeam, RainDecode, Footer, Terminal …
+    ui/         shadcn primitives
+  content/      site text + zod schemas
+  config/       behavior and tuning (fps, spacing, breakpoints)
+  consts/       values shown on the site (links, email, section ids)
+  hooks/ utils/ types/   shared across the project
+  lib/          third-party wrappers only (cn)
+e2e/            Playwright specs (desktop, five phones, axe)
+docs/superpowers/   design specs and plans
+```
+
+<details>
+<summary><b>File suffixes</b></summary>
+
+| Suffix                        | Holds                                      | Example               |
+| ----------------------------- | ------------------------------------------ | --------------------- |
+| `.types.ts`                   | types and interfaces                       | `MatrixRain.types.ts` |
+| `.consts.ts`                  | values shown on the site, fixed value sets | `links.consts.ts`     |
+| `.config.ts`                  | behavior and tuning                        | `journey.config.ts`   |
+| `.utils.ts`                   | functions only                             | `rain.utils.ts`       |
+| `.schemas.ts`                 | zod schemas                                | `journey.schemas.ts`  |
+| `.styles.ts` / `.variants.ts` | styles pulled out of a component           | `station.styles.ts`   |
+| `.test.ts(x)`                 | tests, next to the file under test         | `rain.test.ts`        |
+
+Big features split into subject folders, e.g. `stackInvaders/` → `engine/` (pure game rules), `loop/` (rAF + DOM),
+`arena/`, `hud/`, `overlay/`. The full rules live in [`.claude/rules/`](.claude/rules/).
+
+</details>
+
+## Data structures
+
+Content types come straight from the schemas (`z.infer`), so the data and its types never disagree.
+
+**Journey station** (`src/content/journey.ts`): one per stop on the career path, oldest first.
+
+| Field                       | Type                                  | Rule                   |
+| --------------------------- | ------------------------------------- | ---------------------- |
+| `id`                        | string                                | kebab-case, unique     |
+| `year`                      | number                                | 1990–2100, in order    |
+| `endYear`                   | number \| `'present'`                 | optional               |
+| `kind`                      | `'degree'` \| `'role'` \| `'project'` | picks the station icon |
+| `title` · `org` · `summary` | string                                | not empty              |
+| `link`                      | URL                                   | optional               |
+
+<details>
+<summary><b>More: stack items, about, terminals</b></summary>
+
+**Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
+
+| Field      | Type                                                         | Rule                               |
+| ---------- | ------------------------------------------------------------ | ---------------------------------- |
+| `name`     | string                                                       | unique; shown in the unlocked list |
+| `label`    | string                                                       | ≤ 8 chars, printed on the bug      |
+| `category` | `ai` \| `frontend` \| `backend` \| `workflow` \| `languages` | groups on the win screen           |
+| `color`    | `#rrggbb`                                                    | brand color, shown muted           |
+| `sprite`   | `'a'` \| `'b'`                                               | bug shape                          |
+
+**About** (`src/content/about.ts`): `paragraphs[]`, `cards[]` (`id`, `title`, `body`) and an `offScreen` note (`label`, `text`). Text marks
+highlights with `**…**`, and the schema rejects an unclosed one.
+
+**Terminals:** Home's lines (`terminal.ts`) are a list of strings with at least one non-empty line. Bullet time
+(`bulletTime.ts`) has one block per bullet cluster, each with a unique `id` and at least one non-empty line.
+
+**Rain state** (`MatrixRain.types.ts`): `RainState = { columns: RainColumn[] }`, sorted far → near. Each
+`RainColumn` holds its `x`, `depth`, `fontSize`, head row `y`, `speed`, `alpha`, `trail`, and either its own
+`glyphs` (short) or a `seed` + `period` + lane (long).
+
+</details>
+
+## Matrix rain
+
+One fixed `<canvas>` paints the rain for the whole page at **30 fps**. Columns live in page space, so scrolling
+only shifts which part of them is drawn.
+
+```mermaid
+flowchart LR
+    resize["resize<br/>(canvas or body)"] --> bounds["measure Home height"]
+    bounds --> create["createRain<br/>clusters of columns"]
+    tick["rAF tick<br/>capped at 30 fps"] --> draw["drawFrame<br/>white glowing head<br/>green fading trail"]
+    draw --> rabbit["rain rabbit<br/>(sometimes)"]
+    rabbit --> step["stepRain<br/>move columns"]
+    step --> tick
+    create -. state .-> draw
+```
+
+Columns come in clusters of three depths, which gives the rain parallax:
+
+| Depth | Font  | Speed (rows / frame) | Opacity    |
+| ----- | ----- | -------------------- | ---------- |
+| far   | 10 px | 0.3 – 0.5            | 0.35 – 0.6 |
+| mid   | 16 px | 0.5 – 0.8            | 0.6 – 0.9  |
+| near  | 28 px | 0.8 – 1.1            | 0.8 – 1    |
+
+<details>
+<summary><b>Short columns, long columns and rabbits</b></summary>
+
+| Kind  | Where it falls      | How it works                                                                                                         |
+| ----- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Short | Home only (dense)   | 18-glyph trail; past Home's bottom it restarts at random, so the drops stay staggered                                |
+| Long  | Down the whole page | ~7% of columns (at least 3), faint (×0.32, ×0.28 on phones), 2× speed, 800 px trail, a new streak every 1000–1800 px |
+
+- Long columns have **stateless glyphs**: each row's character comes from a seed and the row number, so a
+  streak looks the same every time it wraps, and nothing is stored per row however tall the page is.
+- Each long column owns an equal **lane** of the width, so the faint streams spread evenly.
+- **Rain rabbits:** every 2.5–4 s the rain may draw a small gray rabbit in a visible section's side gutter
+  (at most 3 at once). Sections opt in with `data-rain-rabbit`; Home never gets one.
+- **Saves work:** frames are skipped while the tab is hidden, and a resize that keeps the width keeps the drops.
+- **Reduced motion:** no animation and no rabbits; a still frame is painted and redrawn on scroll.
+- **Tuning:** the rain numbers live in `src/config/matrixRain.config.ts`, the rabbit ones in `src/config/rabbit.config.ts`.
+
+</details>
+
+## Quality
+
+- **Tests:** Vitest for utils, hooks, schemas and components; Playwright for real scrolling, on desktop and five phones.
+- **Accessibility:** axe scan in e2e, keyboard focus on everything, `aria-live` for changing text, a skip link.
+- **Phones:** sizes follow screen height as well as width, so short and tall phones both fit.
+- **Rules:** ESLint enforces the code style (zero warnings); Husky lints staged files before each commit.
