@@ -6,8 +6,11 @@ import { BulletTimeSection } from '@/features/bulletTime/BulletTimeSection';
 import { HomeSection } from '@/features/home/HomeSection';
 import { JourneySection } from '@/features/journey/JourneySection';
 import { StackInvadersSection } from '@/features/stackInvaders/StackInvadersSection';
+import { useRefreshOnFontLoad } from '@/hooks/useRefreshOnFontLoad';
 
 export const HomePage = () => {
+  useRefreshOnFontLoad();
+
   return (
     <>
       <title>{`${profile.name} · ${profile.headline}`}</title>
