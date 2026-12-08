@@ -1,8 +1,8 @@
 import { CONTACT_EMAIL } from '@/consts/links.consts';
 import type { TerminalBlock } from '@/types/bulletTime.types';
 
-/** The ghost hint label under the first cluster. */
-export const tapHintLabel = 'click to stop';
+/** The ghost hint labels: before the first stop, then before the second. */
+export const tapHintLabels = { first: 'click to stop', again: 'click again' } as const;
 
 export const introBlock: TerminalBlock = {
   id: 'intro',

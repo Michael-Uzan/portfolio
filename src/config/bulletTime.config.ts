@@ -2,15 +2,23 @@ import { SCROLL_FADE } from './scrollFade.config';
 import type { BulletSprite, GroupSlot, GroupZone } from '@/types/bulletTime.types';
 
 export const BULLET_TIME = {
-  /** After the last cluster: time for the last block to type (about 4s) and to be read before the clusters come back. */
+  /** After the last cluster: time for the last block to type (about 3s) and to be read before the clusters come back. */
   respawnDelayMs: 15000,
   /** Faster than the home terminal: the visitor is clicking through. */
   typing: {
     startDelayMs: 0,
-    charDelayMs: 75,
-    lineDelayMs: 250,
-    outputDelayMs: 30,
+    charDelayMs: 50,
+    lineDelayMs: 167,
+    outputDelayMs: 20,
     /** A password is typed slowly. */
+    slowCharDelayMs: 107,
+  },
+  /** The intro is the first thing read: about twice as fast as `typing`. */
+  introTyping: {
+    startDelayMs: 0,
+    charDelayMs: 26,
+    lineDelayMs: 85,
+    outputDelayMs: 30,
     slowCharDelayMs: 160,
   },
   /** Fraction of the drift cycle a bullet starts at, so none move in sync. */
@@ -101,10 +109,10 @@ export const BULLET_FADE = SCROLL_FADE;
 /** While a block types, clicks are ignored (so the text isn't cut off) and the field dims, except during the intro. */
 export const BULLET_LOCK = { dimmedOpacity: 0.45, transitionMs: 300 } as const;
 
-/** A ghost "click here" on one center cluster, until the first bullet is stopped. */
+/** A ghost "click here" on one cluster at a time, for the first two stops: one hint alone reads as "click once". */
 export const TAP_HINT = {
   /** Index into GROUP_SLOTS: the center cluster at the top. */
   slotIndex: 6,
-  idleDelayMs: 1500,
-  fadeInMs: 600,
+  /** Second hint: upper-middle right, or upper-middle left if that one is already stopped. */
+  secondSlotIndexes: [4, 1],
 } as const;

@@ -12,7 +12,8 @@ interface BulletGroupProps {
   stopped: boolean;
   /** The terminal is typing: a press or click does nothing. */
   locked: boolean;
-  showHint: boolean;
+  /** Label of the tap hint on this group, or null for no hint. */
+  hintLabel: string | null;
   /** Pressed: pause the drift so the click can land. */
   onHold: (id: string) => void;
   /** The press ended without a click (a scroll or a drag): drift again. */
@@ -29,7 +30,7 @@ export const BulletGroup = ({
   total,
   stopped,
   locked,
-  showHint,
+  hintLabel,
   onHold,
   onRelease,
   onStop,
@@ -102,7 +103,7 @@ export const BulletGroup = ({
           />
         ))}
       </span>
-      {showHint ? <TapHint /> : null}
+      {hintLabel ? <TapHint label={hintLabel} /> : null}
     </Button>
   );
 };
