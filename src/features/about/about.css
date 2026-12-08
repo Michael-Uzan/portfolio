@@ -1,0 +1,63 @@
+.about-highlight {
+  font-weight: 600;
+  color: var(--color-matrix);
+  text-shadow:
+    0 0 10px rgb(74 222 128 / 0.7),
+    0 0 4px #000;
+}
+
+/* Border that draws itself, and one scanline pass. */
+.about-card::before,
+.about-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.about-card::after {
+  inset: 0;
+  border: 1px solid var(--color-matrix);
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px rgb(74 222 128 / 0.35);
+}
+.about-card::before {
+  inset-inline: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgb(74 222 128 / 0.25));
+}
+
+.about-card[data-state='hidden'] {
+  opacity: 0;
+}
+.about-card[data-state='play'] {
+  animation: about-enter 1.1s ease-out var(--about-delay) both;
+}
+.about-card[data-state='play']::after {
+  animation: about-draw 1.8s ease-in-out var(--about-delay) both;
+}
+.about-card[data-state='play']::before {
+  animation: about-scan 2.2s linear calc(var(--about-delay) + 0.8s) both;
+}
+
+@keyframes about-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes about-draw {
+  from {
+    clip-path: inset(0 100% 100% 0);
+  }
+  50% {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes about-scan {
+  to {
+    top: 100%;
+  }
+}

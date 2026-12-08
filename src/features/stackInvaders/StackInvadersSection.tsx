@@ -44,7 +44,7 @@ export const StackInvadersSection = () => {
         ) : (
           <div className="flex w-full max-w-2xl flex-1 flex-col gap-2 px-6 md:max-w-3xl md:justify-center md:px-16">
             <div className="flex justify-between pt-1 text-xs">
-              <span className="text-[#00ff41]" aria-live="polite">
+              <span className="text-matrix" aria-live="polite">
                 SCORE {formatScore(ui.score)}
               </span>
               <HullBar hull={ui.hull} />

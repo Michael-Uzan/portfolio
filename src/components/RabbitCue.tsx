@@ -1,14 +1,20 @@
 import { ChevronDown, Rabbit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SECTION_IDS } from '@/consts/sections.consts';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { cn } from '@/lib/utils';
 import { scrollToSection } from '@/utils/scroll.utils';
 
-export const HomeScrollCue = () => {
+interface RabbitCueProps {
+  targetId: string;
+  className?: string;
+}
+
+/** The white "follow" rabbit: scrolls to the next section. */
+export const RabbitCue = ({ targetId, className }: RabbitCueProps) => {
   const reducedMotion = usePrefersReducedMotion();
 
   const handleClick = () => {
-    scrollToSection(SECTION_IDS.bulletTime, reducedMotion);
+    scrollToSection(targetId, reducedMotion);
   };
 
   return (
@@ -18,7 +24,10 @@ export const HomeScrollCue = () => {
       size="none"
       aria-label="Follow the white rabbit to the next section"
       onClick={handleClick}
-      className="z-10 mt-2 flex-col gap-0 rounded-lg px-3 py-1 text-white drop-shadow-[0_0_8px_rgb(255_255_255/0.8)] hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-6"
+      className={cn(
+        'flex-col gap-0 rounded-lg px-3 py-1 text-white drop-shadow-[0_0_8px_rgb(255_255_255/0.8)] hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white',
+        className,
+      )}
     >
       <Rabbit aria-hidden="true" className="size-7" />
       <span aria-hidden="true" className="font-terminal text-lg tracking-widest uppercase">

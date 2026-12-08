@@ -150,8 +150,7 @@
 }
 @theme {
   --font-terminal: 'VT323', ui-monospace, 'Courier New', monospace;
-  --color-matrix: #1fa84f;
-  --color-matrix-bright: #4ade80;
+  --color-matrix: #4ade80;
   --color-matrix-dim: #0f6b2f;
   --color-matrix-deep: #003b00;
 }
@@ -171,9 +170,9 @@
   text-shadow:
     3px 8px 5px rgb(0 0 0 / 0.9),
     0 0 8px rgb(0 0 0 / 0.8),
-    0 0 16px rgb(31 168 79 / 0.8),
-    0 0 32px rgb(31 168 79 / 0.6),
-    0 0 64px rgb(31 168 79 / 0.4);
+    0 0 16px rgb(74 222 128 / 0.8),
+    0 0 32px rgb(74 222 128 / 0.6),
+    0 0 64px rgb(74 222 128 / 0.4);
 }
 
 @keyframes terminal-blink {

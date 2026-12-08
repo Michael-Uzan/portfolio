@@ -33,7 +33,7 @@ export const GameResult = ({ failed, score, unlockedCount, total, onRestart }: G
           className={
             failed
               ? 'font-mono text-3xl font-bold tracking-widest text-[#ff2a2a] [text-shadow:0_0_12px_#ff2a2a,3px_0_#0ff8] md:text-4xl'
-              : 'font-mono text-3xl font-bold tracking-widest text-[#00ff41] [text-shadow:0_0_12px_#00ff41] md:text-4xl'
+              : 'font-mono text-3xl font-bold tracking-widest text-matrix [text-shadow:0_0_12px_#4ade80] md:text-4xl'
           }
         >
           {failed ? 'SYSTEM FAILURE' : 'THERE IS NO BUG'}

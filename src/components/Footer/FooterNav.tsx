@@ -33,7 +33,7 @@ export const FooterNav = () => {
                 handleClick(event, item.sectionId);
               }}
               className={cn(
-                'block py-3 font-display text-2xl tracking-wide text-white uppercase transition-colors hover:text-matrix-bright md:py-0 md:text-3xl',
+                'block py-3 font-display text-2xl tracking-wide text-white uppercase transition-colors hover:text-matrix md:py-0 md:text-3xl',
                 FOOTER_FOCUS_CLASS,
               )}
             >

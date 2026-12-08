@@ -1,4 +1,4 @@
-import { DECODE } from '@/config/journey.config';
+import { DECODE } from '@/config/textEffects.config';
 import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import type { Random } from '@/types/random.types';
 import { randomGlyph } from '@/utils/random.utils';

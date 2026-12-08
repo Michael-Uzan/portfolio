@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { NEO_DECODE } from '@/config/bulletTime.config';
+import { BULLET_REVEAL } from '@/config/bulletTime.config';
 import type { BulletRevealOptions } from './useBulletReveal.types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -30,9 +30,9 @@ export function useBulletReveal({
           ease: 'none',
           scrollTrigger: {
             trigger: section,
-            start: NEO_DECODE.bulletsStart,
-            end: NEO_DECODE.bulletsEnd,
-            scrub: NEO_DECODE.scrub,
+            start: BULLET_REVEAL.start,
+            end: BULLET_REVEAL.end,
+            scrub: BULLET_REVEAL.scrub,
           },
         },
       );

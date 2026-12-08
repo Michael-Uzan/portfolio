@@ -6,11 +6,12 @@ interface TypedTextProps {
   play: boolean;
   /** Called once when typing finishes; keep it stable (a state setter). */
   onDone?: () => void;
+  charMs?: number;
 }
 
 /** Screen readers get the full text at once; the typing is visual only. */
-export const TypedText = ({ text, play, onDone }: TypedTextProps) => {
-  const typed = useTypedText(text, play, onDone);
+export const TypedText = ({ text, play, onDone, charMs }: TypedTextProps) => {
+  const typed = useTypedText(text, play, onDone, charMs);
   const done = typed === text;
 
   return done ? (

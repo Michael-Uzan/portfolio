@@ -1,7 +1,8 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { STATION_LAYOUT, TYPING } from '@/config/journey.config';
+import { STATION_LAYOUT } from '@/config/journey.config';
+import { TYPING } from '@/config/textEffects.config';
 import { journey } from '@/content/journey';
 import { buildRoute } from '../route/buildRoute';
 import { StationAnnouncer } from './StationAnnouncer';

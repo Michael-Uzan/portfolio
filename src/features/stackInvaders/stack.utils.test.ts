@@ -37,7 +37,7 @@ describe('categoryColor', () => {
   });
 
   it('falls back to frontend green for an unknown name', () => {
-    expect(categoryColor('Cobol')).toBe('#00ff41');
+    expect(categoryColor('Cobol')).toBe('#4ade80');
   });
 });
 

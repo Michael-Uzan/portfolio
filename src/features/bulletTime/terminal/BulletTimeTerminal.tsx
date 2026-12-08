@@ -39,7 +39,7 @@ export const BulletTimeTerminal = ({ block, onTypingDone }: BulletTimeTerminalPr
   return (
     <section
       aria-label="Terminal about Michael"
-      className="h-60 w-full max-w-xl overflow-hidden rounded-md border border-matrix/60 bg-black/80 px-5 py-3 text-left font-terminal text-xl leading-tight text-matrix shadow-[0_0_0_1px_rgb(31_168_79/0.5),0_0_24px_rgb(31_168_79/0.6),0_0_64px_rgb(31_168_79/0.4)] backdrop-blur-sm md:h-72 md:text-2xl"
+      className="h-60 w-full max-w-xl overflow-hidden rounded-md border border-matrix/60 bg-black/80 px-5 py-3 text-left font-terminal text-xl leading-tight text-matrix shadow-[0_0_0_1px_rgb(74_222_128/0.5),0_0_24px_rgb(74_222_128/0.6),0_0_64px_rgb(74_222_128/0.4)] backdrop-blur-sm md:h-72 md:text-2xl"
     >
       <div className="sr-only" aria-live="polite">
         {block.lines.map((line, index) =>

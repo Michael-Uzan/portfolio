@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { DECODE } from '@/config/journey.config';
-import { decodeFrame } from './decode.utils';
+import { DECODE } from '@/config/textEffects.config';
+import { decodeFrame } from '@/utils/decode.utils';
 
 /** While `play` is on, scrambles `text` and settles one character per tick. Returns the frame to show. */
-export function useDecodeText(text: string, play: boolean): string {
+export function useDecodeText(text: string, play: boolean, stepMs: number = DECODE.stepMs): string {
   const [frame, setFrame] = useState<string | null>(null);
 
   useEffect(() => {
@@ -19,13 +19,13 @@ export function useDecodeText(text: string, play: boolean): string {
       if (done) {
         window.clearInterval(intervalId);
       }
-    }, DECODE.stepMs);
+    }, stepMs);
 
     return () => {
       window.clearInterval(intervalId);
       setFrame(null);
     };
-  }, [text, play]);
+  }, [text, play, stepMs]);
 
   return frame ?? text;
 }

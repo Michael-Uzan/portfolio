@@ -7,8 +7,8 @@ export const LABEL_SIDE_CLASSES: Record<LabelSide, string> = {
   left: 'w-48 -translate-x-[calc(100%-1.75rem)] -translate-y-1/2 flex-row-reverse items-center text-right',
 };
 
-export const NODE_REACHED = 'border-matrix shadow-[0_0_18px_rgb(31_168_79/0.55)]';
+export const NODE_REACHED = 'border-matrix shadow-[0_0_18px_rgb(74_222_128/0.55)]';
 export const NODE_AHEAD = 'border-matrix/40';
 
 export const TERMINAL_CARD_CLASS =
-  'z-20 rounded-md border border-matrix/40 bg-black/85 p-4 font-terminal text-matrix shadow-[0_0_24px_rgb(31_168_79/0.25)]';
+  'z-20 rounded-md border border-matrix/40 bg-black/85 p-4 font-terminal text-matrix shadow-[0_0_24px_rgb(74_222_128/0.25)]';

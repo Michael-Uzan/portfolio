@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
-import { TYPING } from '@/config/journey.config';
-import { typedSlice } from './decode.utils';
+import { TYPING } from '@/config/textEffects.config';
+import { typedSlice } from '@/utils/decode.utils';
 
 /** Types `text` one character per tick. `play` is read at mount: mount the typing element when it should start. `onDone` should be stable (a state setter). */
-export function useTypedText(text: string, play: boolean, onDone?: () => void): string {
+export function useTypedText(
+  text: string,
+  play: boolean,
+  onDone?: () => void,
+  charMs: number = TYPING.charMs,
+): string {
   const [count, setCount] = useState<number | null>(play ? 0 : null);
 
   useEffect(() => {
@@ -20,12 +25,12 @@ export function useTypedText(text: string, play: boolean, onDone?: () => void): 
         window.clearInterval(intervalId);
         onDone?.();
       }
-    }, TYPING.charMs);
+    }, charMs);
 
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [text, play, onDone]);
+  }, [text, play, onDone, charMs]);
 
   return count === null ? text : typedSlice(text, count);
 }

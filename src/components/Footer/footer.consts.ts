@@ -9,9 +9,10 @@ export const FOOTER_NAV_HEADING_ID = 'footer-nav-title';
 /** Short names for the footer; the sections' own titles are too long for a nav list. */
 export const FOOTER_NAV: readonly FooterNavItem[] = [
   { label: 'Home', sectionId: SECTION_IDS.home },
-  { label: 'About me', sectionId: SECTION_IDS.bulletTime },
-  { label: 'Stack invaders', sectionId: SECTION_IDS.stackInvaders },
+  { label: 'About me', sectionId: SECTION_IDS.about },
   { label: 'My journey', sectionId: SECTION_IDS.journey },
+  { label: 'Stack invaders', sectionId: SECTION_IDS.stackInvaders },
+  { label: 'Bullet time', sectionId: SECTION_IDS.bulletTime },
 ];
 
 export const FOOTER_SOURCE_LINK = '> enter the git source';

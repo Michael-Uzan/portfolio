@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { TerminalCursor } from '@/components/TerminalCursor';
 import { JOURNEY_TEXT } from '@/consts/journey.consts';
 import { cn } from '@/lib/utils';
-import { TypedText } from '../decode/TypedText';
+import { TypedText } from '@/components/TextEffects/TypedText';
 import { TERMINAL_CARD_CLASS } from '../station/station.styles';
 
 interface EndingCardProps {

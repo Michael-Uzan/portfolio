@@ -25,7 +25,7 @@ export const HovercraftShip = ({ className }: HovercraftShipProps) => {
       <rect x="42" y="46" width="16" height="2" fill="#2b3a33" />
       <rect x="42" y="64" width="16" height="2" fill="#2b3a33" />
       <rect x="42" y="82" width="16" height="2" fill="#2b3a33" />
-      <rect x="46" y="18" width="8" height="14" rx="3" fill="#20c850" />
+      <rect x="46" y="18" width="8" height="14" rx="3" fill="#4ade80" />
       <rect x="47" y="19" width="2" height="8" fill="#b8ffc8" />
       {[
         [24, 29, 8],

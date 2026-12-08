@@ -56,9 +56,10 @@ describe('footer nav', () => {
   it('lists every section in page order with short labels', () => {
     expect(FOOTER_NAV.map((item) => item.sectionId)).toEqual([
       SECTION_IDS.home,
-      SECTION_IDS.bulletTime,
-      SECTION_IDS.stackInvaders,
+      SECTION_IDS.about,
       SECTION_IDS.journey,
+      SECTION_IDS.stackInvaders,
+      SECTION_IDS.bulletTime,
     ]);
     for (const item of FOOTER_NAV) {
       expect(item.label.split(' ').length).toBeLessThanOrEqual(MAX_LABEL_WORDS);

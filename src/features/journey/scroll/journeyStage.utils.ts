@@ -1,7 +1,7 @@
 import { HANDOFF } from '@/config/handoff.config';
 import { BINARY } from '@/config/journey.config';
 import { FALL } from '@/config/rabbit.config';
-import { scrambleAround } from '../decode/decode.utils';
+import { scrambleAround } from '@/utils/decode.utils';
 import type { JourneyRoute, RouteSegment } from '../route/route.types';
 import { binaryDigits, dashStart } from '../route/route.utils';
 import { DOM_STYLE, JOURNEY_SELECTORS, NO_STATION } from './journeyScroll.consts';

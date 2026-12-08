@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { TerminalCursor } from '@/components/TerminalCursor';
 import { cn } from '@/lib/utils';
 import type { JourneyStation } from '@/types/journey.types';
-import { TypedText } from '../decode/TypedText';
+import { TypedText } from '@/components/TextEffects/TypedText';
 import { formatPeriod } from './formatPeriod';
 import { TERMINAL_CARD_CLASS } from './station.styles';
 import { cardCommand } from './station.utils';

@@ -1,20 +1,20 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { NEO_DECODE } from '@/config/bulletTime.config';
+import { RAIN_DECODE } from '@/config/rainDecode.config';
 import { useWindowSize } from '@/hooks/useWindowSize';
 import { resizeCanvas } from '@/utils/canvas.utils';
 import { createSeededRandom } from '@/utils/random.utils';
-import { createDecodeColumns, drawDecode } from './neoDecode.utils';
-import type { NeoDecodeOptions } from './useNeoDecode.types';
+import { createDecodeColumns, drawDecode } from './rainDecode.utils';
+import type { RainDecodeOptions } from './RainDecode.types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Scrubs the decode cover with scroll: Neo is hidden as the section enters and clear once it is in view.
+ * Scrubs the decode cover with scroll: hidden as the section enters, clear by `end`.
  * The canvas fills the section, so it is its own trigger (the section ref isn't attached yet when this runs).
  */
-export function useNeoDecode({ canvasRef }: NeoDecodeOptions): void {
+export function useRainDecode({ canvasRef, start, end }: RainDecodeOptions): void {
   const { width, height } = useWindowSize();
 
   useGSAP(
@@ -26,7 +26,7 @@ export function useNeoDecode({ canvasRef }: NeoDecodeOptions): void {
       }
 
       const size = resizeCanvas(canvas, ctx);
-      const columns = createDecodeColumns(size.width, createSeededRandom(NEO_DECODE.seed));
+      const columns = createDecodeColumns(size.width, createSeededRandom(RAIN_DECODE.seed));
       const state = { progress: 0 };
       const draw = () => {
         drawDecode(ctx, size, columns, state.progress);
@@ -38,12 +38,12 @@ export function useNeoDecode({ canvasRef }: NeoDecodeOptions): void {
         onUpdate: draw,
         scrollTrigger: {
           trigger: canvas,
-          start: NEO_DECODE.start,
-          end: NEO_DECODE.end,
-          scrub: NEO_DECODE.scrub,
+          start: start,
+          end: end,
+          scrub: RAIN_DECODE.scrub,
         },
       });
     },
-    { scope: canvasRef, dependencies: [width, height], revertOnUpdate: true },
+    { scope: canvasRef, dependencies: [width, height, start, end], revertOnUpdate: true },
   );
 }

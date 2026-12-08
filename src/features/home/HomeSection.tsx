@@ -1,3 +1,4 @@
+import { RabbitCue } from '@/components/RabbitCue';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import { useRef } from 'react';
 import { Terminal } from '@/components/Terminal';
@@ -6,7 +7,6 @@ import { terminalLines } from '@/content/terminal';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useScrollFade } from '@/hooks/useScrollFade';
 import { HomeLinks } from './links/HomeLinks';
-import { HomeScrollCue } from './scroll/HomeScrollCue';
 import { ProfilePhoto } from './ProfilePhoto';
 import { HOME_FADE } from './home.config';
 import { HOME_FLUID_VARS } from './home.styles';
@@ -65,7 +65,7 @@ export const HomeSection = () => {
           label="Message from the Matrix"
           className="w-full max-w-xl text-(length:--home-terminal) leading-tight md:text-2xl"
         />
-        <HomeScrollCue />
+        <RabbitCue targetId={SECTION_IDS.about} className="z-10 mt-2 md:mt-6" />
       </div>
       <div
         ref={veilRef}
