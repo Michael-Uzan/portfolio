@@ -14,6 +14,10 @@ games, and a red or blue pill at the end. Easy reading first, games last.
     <td align="center"><img src="docs/readme/mobile-journey.png" alt="Career path on a phone: the rabbit walks a route that turns into binary" width="240"></td>
     <td align="center"><img src="docs/readme/mobile-stack-invaders.png" alt="Stack Invaders on a phone: bugs labeled with tech names and a ship" width="240"></td>
   </tr>
+  <tr>
+    <td><img src="docs/readme/desktop-choose-pill.png" alt="Choose your channel: two hands holding a red and a blue pill over red and blue rain" width="480"></td>
+    <td align="center"><img src="docs/readme/mobile-choose-pill.png" alt="Red pill picked on a phone: an email card with drafts to choose from" width="240"></td>
+  </tr>
 </table>
 
 ## What's inside
@@ -208,7 +212,7 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 | `link`                      | URL                                   | optional               |
 
 <details>
-<summary><b>More: stack items, about, terminals</b></summary>
+<summary><b>More: stack items, about, terminals, pills, rain</b></summary>
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
 
