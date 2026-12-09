@@ -28,7 +28,7 @@ export const hlid: Project = {
   ],
   stack: ['TypeScript', 'Claude', 'Zod', 'Node.js'],
   tile: { image: PLACEHOLDER_IMAGE, size: PROJECT_TILE_SIZE.big },
-  card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'terminal · npm run demo' },
+  card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'terminal · ~/hlid' },
   hero: { image: PLACEHOLDER_IMAGE, gallery: [] },
   highlights: [
     { kind: HIGHLIGHT_KIND.stat, value: 28, suffix: ' s', label: 'to review a whole codebase' },
@@ -76,4 +76,19 @@ export const hlid: Project = {
     ],
   },
   eraPanel: { kind: ERA_PANEL_KIND.ai, text: draft('How AI helped build HLID.') },
+  /**
+   * The real command (`npm run demo` runs the same entry on NodeGoat) and real progress lines from
+   * `samples/nodegoat/trajectory.jsonl`, trimmed to the beats that tell the story.
+   */
+  replay: [
+    '$ npm start -- --workspace targets/NodeGoat --out report.md',
+    '[step 1] read_file {"path":"server.js"}',
+    '[step 2] read_file {"path":"app/routes/research.js"}',
+    '[step 3] read_file {"path":"app/data/user-dao.js"}',
+    '  ✔ Recorded OBS-1, evidence verified against tool-8.',
+    '  ✔ Recorded OBS-2, evidence verified against tool-10, tool-12.',
+    '  ✔ Recorded OBS-3, evidence verified against tool-9, tool-5.',
+    'stop: completed (Agent submitted a fully grounded report)',
+    '5 observation(s), 5 steps, cost $0.1142',
+  ],
 };

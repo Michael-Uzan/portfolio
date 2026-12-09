@@ -20,5 +20,4 @@ export const ABOUT_MOTION = {
   cardStaggerMs: 450,
   /** Stacked on a phone, the last card is already on screen, so it must not wait long. */
   cardStaggerStackedMs: 100,
-  countStepMs: 45,
 } as const;

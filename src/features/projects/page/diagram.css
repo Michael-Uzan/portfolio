@@ -1,0 +1,35 @@
+@keyframes project-diagram-flow-x {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes project-diagram-flow-y {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.project-diagram-flow {
+  animation: project-diagram-flow-y var(--diagram-flow-s) linear infinite;
+}
+
+@media (width >= 48rem) {
+  .project-diagram-flow {
+    animation-name: project-diagram-flow-x;
+  }
+}
+
+[data-motion='off'] .project-diagram-flow {
+  animation: none;
+}
+
+[data-motion='paused'] .project-diagram-flow {
+  animation-play-state: paused;
+}

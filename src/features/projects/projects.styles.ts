@@ -2,6 +2,15 @@ import type { CSSProperties } from 'react';
 import { FOCUS, HUB, TILE_TEXT } from '@/config/projects.config';
 import type { Box } from '@/types/projects.types';
 
+export const CHIP = 'rounded-full border px-2 py-0.5 font-terminal text-sm leading-none';
+
+export const CHIP_TONE = {
+  plain: 'border-neutral-500/60 text-neutral-300',
+  ai: 'border-matrix bg-matrix text-black',
+  hand: 'border-neutral-500/60 bg-neutral-700/40 text-neutral-300',
+  stack: 'border-matrix/30 text-matrix/90',
+} as const;
+
 export function boxStyle(box: Box): CSSProperties {
   return { left: box.left, top: box.top, width: box.width, height: box.height };
 }

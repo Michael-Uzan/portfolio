@@ -1,19 +1,28 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { PROJECT_STATUS } from '@/consts/projects.consts';
 import { projects } from '@/content/projects';
 import { ProjectsSection } from './ProjectsSection';
 
+const renderSection = () => {
+  render(
+    <MemoryRouter>
+      <ProjectsSection />
+    </MemoryRouter>,
+  );
+};
+
 describe('ProjectsSection', () => {
   it('shows the section title as a level 2 heading', () => {
-    render(<ProjectsSection />);
+    renderSection();
     expect(
       screen.getByRole('heading', { level: 2, name: 'PICK A PROGRAM TO LOAD' }),
     ).toBeInTheDocument();
   });
 
   it('has one button per project, named by the project', () => {
-    render(<ProjectsSection />);
+    renderSection();
     projects.forEach((project) => {
       expect(
         screen.getByRole('button', { name: new RegExp(`^${project.name}`) }),
@@ -23,7 +32,7 @@ describe('ProjectsSection', () => {
   });
 
   it('shows the count and the year span in the hub, derived from content', () => {
-    render(<ProjectsSection />);
+    renderSection();
     const years = projects.map((project) => project.year);
     const hub = screen.getByTestId('projects-hub');
 
@@ -35,12 +44,12 @@ describe('ProjectsSection', () => {
   });
 
   it('shows the intro for a touch screen by default', () => {
-    render(<ProjectsSection />);
+    renderSection();
     expect(screen.getByText(/Tap one to load it\./)).toBeInTheDocument();
   });
 
   it('marks a retired project as signal lost', () => {
-    render(<ProjectsSection />);
+    renderSection();
     const retired = projects.filter((project) => project.status === PROJECT_STATUS.retired);
 
     expect(screen.getAllByText('SIGNAL LOST')).toHaveLength(retired.length);

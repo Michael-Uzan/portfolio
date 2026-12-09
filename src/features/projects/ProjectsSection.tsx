@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useProjectFocus } from './card/useProjectFocus';
 import { Constellation } from './constellation/Constellation';
 import { Intro } from './constellation/Intro';
-import { motionState } from './constellation/useConstellationMotion.utils';
+import { motionState } from './projects.utils';
 import { useStripSize } from './constellation/useStripSize';
 
 export const ProjectsSection = () => {

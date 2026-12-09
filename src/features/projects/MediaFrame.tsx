@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 interface MediaFrameProps {
-  /** Short address-bar text, e.g. `terminal · npm run demo`. */
+  /** Short address-bar text, e.g. `terminal · ~/hlid`. */
   label: string;
   children: ReactNode;
 }

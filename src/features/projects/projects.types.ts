@@ -1,4 +1,12 @@
-import type { FOCUS_ACTION, FOCUS_VIA, MOTION_STATE } from './projects.consts';
+import type {
+  FOCUS_ACTION,
+  FOCUS_VIA,
+  LINE_TONE,
+  LOAD_PHASE,
+  MOTION_STATE,
+} from './projects.consts';
+import type { HIGHLIGHT_KIND } from '@/consts/projects.consts';
+import type { Project, ProjectHighlight } from '@/types/projects.types';
 
 export type FocusVia = (typeof FOCUS_VIA)[keyof typeof FOCUS_VIA];
 
@@ -27,3 +35,24 @@ export interface ProjectFocus {
 }
 
 export type MotionState = (typeof MOTION_STATE)[keyof typeof MOTION_STATE];
+
+/** A project's place in the chronological list: wrapping prev/next and its 1-based number. */
+export interface ProjectNeighbours {
+  prev: Project;
+  next: Project;
+  index: number;
+  total: number;
+}
+
+export type LineTone = (typeof LINE_TONE)[keyof typeof LINE_TONE];
+
+export type LoadPhase = (typeof LOAD_PHASE)[keyof typeof LOAD_PHASE];
+
+export interface LoadIn {
+  phase: LoadPhase;
+  /** Filled blocks of the load bar. */
+  filled: number;
+}
+
+/** A highlight tile that holds a screenshot; clicking it shows the picture in the hero. */
+export type ProjectShot = Extract<ProjectHighlight, { kind: typeof HIGHLIGHT_KIND.shot }>;

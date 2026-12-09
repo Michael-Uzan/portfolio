@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HOVER_QUERY } from '@/config/projects.config';
 import { mockMatchMedia } from '@/test/matchMedia';
@@ -15,7 +15,10 @@ vi.mock('@/hooks/useScrollFade', () => ({ useScrollFade: vi.fn() }));
 const renderSection = () => {
   render(
     <MemoryRouter>
-      <ProjectsSection />
+      <Routes>
+        <Route path="/" element={<ProjectsSection />} />
+        <Route path="/projects/:slug" element={<p>project page</p>} />
+      </Routes>
     </MemoryRouter>,
   );
 };
@@ -147,5 +150,23 @@ describe('project card', () => {
       'href',
       '/projects/hlid',
     );
+  });
+
+  it('mouse: a click on the hovered tile opens the project page', () => {
+    renderSection();
+    fireEvent.pointerEnter(tile('HLID'));
+    fireEvent.click(tile('HLID'));
+
+    expect(screen.getByText('project page')).toBeInTheDocument();
+  });
+
+  it('touch at desktop width: the first tap opens the card, the second the project page', () => {
+    mockMatchMedia([]);
+    renderSection();
+    fireEvent.click(tile('HLID'));
+    expect(screen.getByRole('dialog', { name: 'HLID' })).toBeVisible();
+
+    fireEvent.click(tile('HLID'));
+    expect(screen.getByText('project page')).toBeInTheDocument();
   });
 });

@@ -1,18 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FOCUS_VIA } from '../projects.consts';
-import { cardTop, nextFocus, statusLine } from './useProjectFocus.utils';
+import { cardTop, nextFocus } from './useProjectFocus.utils';
 import { CLOSED_FOCUS } from '../projects.consts';
-import { projects } from '@/content/projects';
-import type { Project } from '@/types/projects.types';
-
-function projectNamed(slug: string): Project {
-  const project = projects.find((candidate) => candidate.slug === slug);
-  if (!project) {
-    throw new Error(slug);
-  }
-
-  return project;
-}
 
 describe('nextFocus', () => {
   it('opens a project and remembers how', () => {
@@ -64,17 +53,5 @@ describe('cardTop', () => {
 
   it('starts at the top when the card is taller than the strip', () => {
     expect(cardTop(100, 800, 700)).toBe(0);
-  });
-});
-
-describe('statusLine', () => {
-  it('says the server is retired for a retired project', () => {
-    expect(statusLine(projectNamed('trello-clone'))).toBe(
-      'Server retired · screenshots & code remain',
-    );
-  });
-
-  it("says you're on it for this site", () => {
-    expect(statusLine(projectNamed('portfolio'))).toBe("You're on it");
   });
 });

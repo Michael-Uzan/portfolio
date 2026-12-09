@@ -21,6 +21,7 @@ export default defineConfig({
     'mobile-choosePill.spec.ts',
     'mobile-fit.spec.ts',
     'mobile-projects.spec.ts',
+    'mobile-projectPage.spec.ts',
     'mobile-footer.spec.ts',
     'mobile-tapHint.spec.ts',
     'mobile-terminal.spec.ts',

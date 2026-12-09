@@ -45,7 +45,8 @@
 - Floating items placed in percent (bullets, badges) live in a max-width strip so they stay near the
   subject on wide screens, and a test checks they cannot touch at phone, tablet, desktop and
   ultrawide sizes.
-- `RainDecode` is the shared scroll curtain: `-z-20` to uncover an image (Neo), `z-10` to uncover text (About).
+- `RainDecode` is the shared curtain: `-z-20` to uncover an image (Neo), `z-10` to uncover text (About).
+  It runs on scroll (`DecodeScroll`) or on a timer (`DecodeTime`, the project page load-in).
 - A section that can be taller than the screen anchors its fade to its bottom edge (`ABOUT_FADE`), so it
   never blurs while being read.
 - Content sections after Home render through `SectionShell`. A new section:

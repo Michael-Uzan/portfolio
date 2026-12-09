@@ -98,11 +98,12 @@ export function drawFrame(
   ctx.globalAlpha = 1;
 }
 
-/** Page-space height the short columns fall through: the home section, or the viewport without one. */
+/**
+ * Page-space height the short columns fall through: the home section. A page without one (a project
+ * page, 404) gets none, only the faint long streams, so no dense block ends mid-page.
+ */
 export function measureBounds(): RainBounds {
-  const home =
-    document.querySelector<HTMLElement>(MATRIX_RAIN.homeSelector)?.offsetHeight ??
-    window.innerHeight;
+  const home = document.querySelector<HTMLElement>(MATRIX_RAIN.homeSelector)?.offsetHeight ?? 0;
 
   return { home, bands: measureBands() };
 }

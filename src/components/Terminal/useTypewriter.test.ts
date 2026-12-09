@@ -60,4 +60,23 @@ describe('useTypewriter', () => {
 
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it('holds its place while paused', () => {
+    const { result, rerender } = renderHook(
+      ({ paused }: { paused: boolean }) =>
+        useTypewriter(LINES, { ...TIMING, startDelayMs: START_DELAY_MS }, true, undefined, paused),
+      { initialProps: { paused: false } },
+    );
+    act(() => {
+      vi.advanceTimersByTime(START_DELAY_MS + TIMING.charDelayMs);
+    });
+    rerender({ paused: true });
+    for (let tick = 0; tick < 30; tick += 1) {
+      act(() => {
+        vi.advanceTimersByTime(TIMING.lineDelayMs);
+      });
+    }
+
+    expect(result.current.lines).toEqual(['a']);
+  });
 });

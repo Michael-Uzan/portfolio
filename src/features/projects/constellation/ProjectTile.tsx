@@ -15,6 +15,8 @@ interface ProjectTileProps {
   /** Retired tiles flicker while motion is on. */
   flicker: boolean;
   onOpen: (slug: string, via: FocusVia) => void;
+  /** A click on a tile whose card is already open goes to the project page. */
+  onEnter: (slug: string) => void;
   onRelease: () => void;
 }
 
@@ -27,6 +29,7 @@ export const ProjectTile = ({
   dimmed,
   flicker,
   onOpen,
+  onEnter,
   onRelease,
 }: ProjectTileProps) => {
   const text = tileTextStyle(box.width);
@@ -43,7 +46,11 @@ export const ProjectTile = ({
       style={{ ...tileStyle(box, tiltDeg, focused, dimmed), rowGap: text.pad }}
       {...{ [DATA_ATTR.tile]: project.slug }}
       onClick={() => {
-        onOpen(project.slug, FOCUS_VIA.click);
+        if (focused) {
+          onEnter(project.slug);
+        } else {
+          onOpen(project.slug, FOCUS_VIA.click);
+        }
       }}
       onPointerEnter={() => {
         onOpen(project.slug, FOCUS_VIA.hover);

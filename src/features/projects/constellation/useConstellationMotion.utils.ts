@@ -1,17 +1,6 @@
 import gsap from 'gsap';
 import { BINARY } from '@/config/binary.config';
 import { SPOKE } from '@/config/projects.config';
-import { MOTION_STATE } from '../projects.consts';
-import type { MotionState } from '../projects.types';
-
-/** Reduced motion: a still frame. Off screen: everything holds. */
-export function motionState(reducedMotion: boolean, inView: boolean): MotionState {
-  if (reducedMotion) {
-    return MOTION_STATE.off;
-  }
-
-  return inView ? MOTION_STATE.running : MOTION_STATE.paused;
-}
 
 /** The focused spoke flows faster. */
 export function flowTimeScale(focused: boolean): number {

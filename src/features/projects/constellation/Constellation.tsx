@@ -1,10 +1,12 @@
 import { Fragment, useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { CONSTELLATION_LAYOUT } from '@/consts/projects.consts';
 import { projects } from '@/content/projects';
 import type { ConstellationLayout, Size } from '@/types/projects.types';
 import { CardPopover } from '../card/CardPopover';
 import { CardSheet } from '../card/CardSheet';
-import { MOTION_STATE } from '../projects.consts';
+import { projectPath } from '@/routes/routes.utils';
+import { FROM_HOME_STATE, MOTION_STATE } from '../projects.consts';
 import type { MotionState, ProjectFocus } from '../projects.types';
 import { Hub } from './Hub';
 import { hubBox, spotFor, tileBox } from './layout.utils';
@@ -34,6 +36,10 @@ export const Constellation = ({ layout, strip, focus, motion }: ConstellationPro
   useConstellationMotion({ scopeRef: rootRef, motion, focusedSlug: focus.focusedSlug });
   const focused = projects.find((project) => project.slug === focus.focusedSlug);
   const desktop = layout === CONSTELLATION_LAYOUT.desktop;
+  const navigate = useNavigate();
+  const enterProject = (slug: string) => {
+    void navigate(projectPath(slug), { state: FROM_HOME_STATE });
+  };
 
   return (
     <div
@@ -58,6 +64,7 @@ export const Constellation = ({ layout, strip, focus, motion }: ConstellationPro
               dimmed={isDimmed(focus.focusedSlug, project.slug)}
               flicker={motion !== MOTION_STATE.off}
               onOpen={focus.open}
+              onEnter={enterProject}
               onRelease={focus.release}
             />
             {desktop && focus.focusedSlug === project.slug ? (

@@ -2,10 +2,10 @@ import type { MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
+import { sectionLocation } from '@/routes/routes.utils';
 import { scrollToSection } from '@/utils/scroll.utils';
 import { FOOTER_NAV, FOOTER_NAV_HEADING, FOOTER_NAV_HEADING_ID } from './footer.consts';
 import { FOOTER_FOCUS_CLASS, FOOTER_LABEL_CLASS } from './footer.styles';
-import { sectionLocation } from './footer.utils';
 
 export const FooterNav = () => {
   const reducedMotion = usePrefersReducedMotion();

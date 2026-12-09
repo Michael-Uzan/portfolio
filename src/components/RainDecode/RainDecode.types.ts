@@ -6,9 +6,17 @@ export interface DecodeScroll {
   end: string;
 }
 
-export interface RainDecodeOptions extends DecodeScroll {
-  canvasRef: RefObject<HTMLCanvasElement | null>;
+/** Time-driven instead: clears over `durationS` after `delayS`, from mount (a page load-in). */
+export interface DecodeTime {
+  durationS: number;
+  delayS?: number;
 }
+
+export type DecodeTiming = DecodeScroll | DecodeTime;
+
+export type RainDecodeOptions = DecodeTiming & {
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+};
 
 /** One column of the decode cover. `delay` and `span` are fractions of scroll progress. */
 export interface DecodeColumn {

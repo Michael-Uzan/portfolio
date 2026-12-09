@@ -1,6 +1,4 @@
-import { PROJECT_STATUS } from '@/consts/projects.consts';
-import type { Project } from '@/types/projects.types';
-import { CLOSED_FOCUS, DATA_ATTR, FOCUS_ACTION, FOCUS_VIA, STATUS_LINE } from '../projects.consts';
+import { CLOSED_FOCUS, DATA_ATTR, FOCUS_ACTION, FOCUS_VIA } from '../projects.consts';
 import type { FocusAction, FocusState } from '../projects.types';
 
 export function nextFocus(state: FocusState, action: FocusAction): FocusState {
@@ -19,14 +17,6 @@ export function cardTop(tileCenterY: number, cardHeight: number, stripHeight: nu
   const centred = tileCenterY - cardHeight / 2;
 
   return Math.max(0, Math.min(centred, stripHeight - cardHeight));
-}
-
-export function statusLine(project: Project): string {
-  if (project.status === PROJECT_STATUS.local) {
-    return `${project.kind} · ${STATUS_LINE.local}`;
-  }
-
-  return STATUS_LINE[project.status];
 }
 
 /** Moves keyboard focus back to a project's tile. */

@@ -105,3 +105,27 @@ export const PROJECT_SPOTS = {
     portfolio: { xPct: 86, yPct: 84, tiltDeg: 2 },
   },
 } as const satisfies Record<ConstellationLayout, Record<string, ProjectSpot>>;
+
+/** "How it works": binary links between the nodes. */
+export const DIAGRAM = {
+  /** Digits in one link; doubled so the flow loops without a seam. Even, so `10` pairs line up. */
+  linkDigits: 12,
+  flowS: 3,
+} as const;
+
+/** hlid's terminal replay: the command is typed, its output lines appear whole. */
+export const REPLAY = {
+  startDelayMs: 400,
+  charDelayMs: 45,
+  lineDelayMs: 500,
+  outputDelayMs: 650,
+  /** The card shows only the start of the run. */
+  compactLines: 5,
+} as const;
+
+/** Project page load-in: `LOADING <slug>.exe ▮▮▮▯` fills, then rain decodes the page. */
+export const PAGE_LOAD = {
+  barS: 0.8,
+  blocks: 8,
+  decodeS: 1.2,
+} as const;

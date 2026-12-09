@@ -58,3 +58,48 @@ export const MOTION_CLASS = {
 export const SPOKE_ATTR = 'data-spoke';
 
 export const FOCUS_ACTION = { open: 'open', close: 'close', release: 'release' } as const;
+
+/** History state the card's "Open project" link sets, so the page's back link can return to the same scroll spot. */
+export const FROM_HOME_STATE = { fromHome: true } as const;
+
+/** The hero's media frame; a screenshot tile scrolls back to it. */
+export const HERO_MEDIA_ID = 'hero-media';
+
+export const PAGE_TEXT = {
+  back: '← Back to projects',
+  program: 'program',
+  prev: '‹',
+  next: '›',
+  prevLabel: 'Previous program:',
+  nextLabel: 'Next program:',
+  eyebrow: '// program loaded',
+  viewCode: 'View code',
+  live: 'Live',
+  solo: 'Solo',
+  team: 'Team',
+  highlights: 'Highlights',
+  stack: 'Stack',
+  more: 'More programs',
+  prevCard: '‹ PREVIOUS PROGRAM',
+  nextCard: 'NEXT PROGRAM ›',
+  screenshots: 'Screenshots',
+  openShot: 'Open screenshot',
+  replay: 'demo run',
+} as const;
+
+export const ERA_PANEL_TEXT = {
+  ai: { mark: '✦', eyebrow: '✦ // BUILT WITH AI', title: 'HOW AI HELPED' },
+  hand: { mark: '⌨', eyebrow: '⌨ // BUILT BEFORE AI', title: 'WHAT IT TAUGHT ME' },
+} as const;
+
+/** How a replay line reads: the typed command, a check that passed, or plain output. */
+export const LINE_TONE = { command: 'command', ok: 'ok', output: 'output' } as const;
+
+export const REPLAY_MARK = { command: '$', ok: '✔' } as const;
+
+export const LOAD_PHASE = { loading: 'loading', decoding: 'decoding', done: 'done' } as const;
+
+/** Reduced motion: the load-in is over before it starts. */
+export const LOAD_DONE = { phase: LOAD_PHASE.done, filled: 0 } as const;
+
+export const LOAD_TEXT = { prefix: 'LOADING', suffix: '.exe', full: '▮', empty: '▯' } as const;
