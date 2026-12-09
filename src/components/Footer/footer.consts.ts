@@ -1,4 +1,6 @@
 import { SOCIAL_LINKS } from '@/consts/links.consts';
+import { aiProjects } from '@/content/projects.ai';
+import { handProjects } from '@/content/projects.hand';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import type { FooterNavItem } from './footer.types';
 import { linkedinHandle } from './footer.utils';
@@ -16,6 +18,15 @@ export const FOOTER_NAV: readonly FooterNavItem[] = [
   { label: 'Bullet time', sectionId: SECTION_IDS.bulletTime },
   { label: 'Choose a pill', sectionId: SECTION_IDS.choosePill },
 ];
+
+/** The Projects row's list of project pages: a disclosure on phones, always open on desktop. */
+export const FOOTER_PROJECTS = {
+  listId: 'footer-projects',
+  toggle: 'Show projects',
+} as const;
+
+/** Footer order: built with AI first, then typed by hand. */
+export const FOOTER_PROJECT_LIST = [...aiProjects, ...handProjects];
 
 export const FOOTER_SOURCE_LINK = '> enter the git source';
 
