@@ -16,7 +16,9 @@ export const ABOUT_MOTION = {
   /** Slower than Journey's, so the decode can be watched. */
   decodeStepMs: 130,
   typeCharMs: 30,
-  /** Delay between one card entering and the next. */
+  /** Delay between one card entering and the next, side by side (desktop). */
   cardStaggerMs: 450,
+  /** Stacked on a phone, the last card is already on screen, so it must not wait long. */
+  cardStaggerStackedMs: 100,
   countStepMs: 45,
 } as const;

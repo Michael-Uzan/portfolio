@@ -26,6 +26,15 @@
   background: linear-gradient(to bottom, transparent, rgb(74 222 128 / 0.25));
 }
 
+.about-card {
+  --about-delay: var(--about-delay-stacked);
+}
+@media (min-width: 768px) {
+  .about-card {
+    --about-delay: var(--about-delay-wide);
+  }
+}
+
 .about-card[data-state='hidden'] {
   opacity: 0;
 }
