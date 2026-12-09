@@ -1,0 +1,155 @@
+import {
+  ERA_PANEL_KIND,
+  PLACEHOLDER_IMAGE,
+  PROJECT_ERA,
+  PROJECT_STATUS,
+  PROJECT_TEAM,
+  PROJECT_TILE_SIZE,
+} from '@/consts/projects.consts';
+import type { Project } from '@/types/projects.types';
+import { draft, draftShots } from './projects.drafts';
+
+const media: Pick<Project, 'tile' | 'hero'> = {
+  tile: { image: PLACEHOLDER_IMAGE, size: PROJECT_TILE_SIZE.normal },
+  hero: { image: PLACEHOLDER_IMAGE, gallery: [] },
+};
+const shots = draftShots('Home screen', 'A key flow', 'On a phone', 'Behind the scenes');
+
+/** The five projects typed by hand, oldest first. */
+export const handProjects: Project[] = [
+  {
+    ...media,
+    slug: 'duck-shop',
+    name: 'Duck Shop',
+    year: 2021,
+    era: PROJECT_ERA.hand,
+    status: PROJECT_STATUS.live,
+    kind: 'Web shop',
+    team: PROJECT_TEAM.solo,
+    repoUrl: 'https://github.com/Michael-Uzan/rubber-ducky-angular',
+    liveUrl: 'https://michael-uzan.github.io/rubber-ducky-angular/#/',
+    pitch: draft('A rubber-duck shop, my one Angular project.'),
+    proofPoints: [
+      draft('Browse, filter and buy ducks.'),
+      draft('Built in Angular and TypeScript.'),
+    ],
+    stack: ['Angular', 'TypeScript'],
+    card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'duck-shop · live' },
+    highlights: shots,
+    built: { title: 'What I built', bullets: [draft('A shop front, a cart and a checkout flow.')] },
+    eraPanel: {
+      kind: ERA_PANEL_KIND.hand,
+      bullets: [draft('How Angular differs from React.'), draft('Components, services, routing.')],
+    },
+  },
+  {
+    ...media,
+    slug: 'memory-game',
+    name: 'Memory Game',
+    year: 2022,
+    era: PROJECT_ERA.hand,
+    status: PROJECT_STATUS.live,
+    kind: 'Web game (PWA)',
+    team: PROJECT_TEAM.solo,
+    repoUrl: 'https://github.com/Michael-Uzan/memory-game',
+    liveUrl: 'https://michael-uzan.github.io/memory-game/',
+    pitch: draft('A vanilla JavaScript memory game that works offline.'),
+    proofPoints: [
+      draft('Installable and playable offline.'),
+      draft('Cards from three photo APIs.'),
+    ],
+    stack: ['JavaScript', 'PWA', 'CSS'],
+    card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'memory-game · offline' },
+    highlights: shots,
+    built: {
+      title: 'What I built',
+      bullets: [draft('A tutorial, board sizes, a timer and card themes.')],
+    },
+    eraPanel: {
+      kind: ERA_PANEL_KIND.hand,
+      bullets: [
+        draft('Service workers and offline caching.'),
+        draft('Async calls without a framework.'),
+      ],
+    },
+  },
+  {
+    ...media,
+    slug: 'aws-todo',
+    name: 'AWS Todo',
+    year: 2022,
+    era: PROJECT_ERA.hand,
+    status: PROJECT_STATUS.live,
+    kind: 'Serverless web app',
+    team: PROJECT_TEAM.solo,
+    repoUrl: 'https://github.com/Michael-Uzan/todo-app-aws',
+    liveUrl: 'https://main.d2fg4xume8d7pj.amplifyapp.com/#/',
+    demoLogin: { user: 'junior', password: '12345678' },
+    pitch: draft('A to-do app on a serverless AWS stack, with real sign-up and login.'),
+    proofPoints: [draft('Users confirm by email code.'), draft('Todos live in DynamoDB.')],
+    stack: ['React', 'TypeScript', 'AWS Amplify', 'Cognito', 'GraphQL', 'DynamoDB'],
+    card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'aws-todo · amplify' },
+    highlights: shots,
+    built: {
+      title: 'What I built',
+      bullets: [draft('Auth, GraphQL CRUD and filters, deployed on Amplify.')],
+    },
+    eraPanel: {
+      kind: ERA_PANEL_KIND.hand,
+      bullets: [draft('Managed auth with Cognito.'), draft('Designing data for DynamoDB.')],
+    },
+  },
+  {
+    ...media,
+    slug: 'trello-clone',
+    name: 'Trello Clone',
+    year: 2023,
+    era: PROJECT_ERA.hand,
+    status: PROJECT_STATUS.retired,
+    kind: 'Full-stack web app',
+    team: PROJECT_TEAM.team,
+    credit: 'Team project, Coding Academy',
+    repoUrl: 'https://github.com/Michael-Uzan/finalProj',
+    pitch: draft('A Trello-style board app we built as a team in the bootcamp.'),
+    proofPoints: [draft('Boards update live over WebSockets.'), draft('Installable PWA.')],
+    stack: ['React', 'Redux', 'Node.js', 'MongoDB', 'WebSocket', 'PWA'],
+    card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'trello-clone · offline' },
+    highlights: shots,
+    built: {
+      title: 'What I built',
+      bullets: [draft('Drag and drop boards, live sync, and the server API.')],
+    },
+    eraPanel: {
+      kind: ERA_PANEL_KIND.hand,
+      bullets: [
+        draft('Working in a team on one codebase.'),
+        draft('Real-time sync with WebSockets.'),
+      ],
+    },
+  },
+  {
+    ...media,
+    slug: 'pokedex',
+    name: 'Pokedex',
+    year: 2025,
+    era: PROJECT_ERA.hand,
+    status: PROJECT_STATUS.live,
+    kind: 'Full-stack web app',
+    team: PROJECT_TEAM.solo,
+    repoUrl: 'https://github.com/Michael-Uzan/Pokedex',
+    liveUrl: 'https://pokedex-three-lemon-70.vercel.app',
+    pitch: draft('Browse, sort and catch Pokemon, in light or dark.'),
+    proofPoints: [draft('Filter by type, sort by number.'), draft('Mark the ones you caught.')],
+    stack: ['React', 'TypeScript', 'Python', 'Flask'],
+    card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'pokedex · vercel' },
+    highlights: shots,
+    built: { title: 'What I built', bullets: [draft('A React front end and a Flask API.')] },
+    eraPanel: {
+      kind: ERA_PANEL_KIND.hand,
+      bullets: [
+        draft('A typed front end over a Python API.'),
+        draft('Pagination and filters done right.'),
+      ],
+    },
+  },
+];

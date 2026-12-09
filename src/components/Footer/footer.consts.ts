@@ -12,6 +12,7 @@ export const FOOTER_NAV: readonly FooterNavItem[] = [
   { label: 'About me', sectionId: SECTION_IDS.about },
   { label: 'My journey', sectionId: SECTION_IDS.journey },
   { label: 'Stack invaders', sectionId: SECTION_IDS.stackInvaders },
+  { label: 'Projects', sectionId: SECTION_IDS.projects },
   { label: 'Bullet time', sectionId: SECTION_IDS.bulletTime },
   { label: 'Choose a pill', sectionId: SECTION_IDS.choosePill },
 ];

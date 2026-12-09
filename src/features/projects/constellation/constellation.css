@@ -1,0 +1,35 @@
+@keyframes projects-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes projects-signal-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.55;
+  }
+}
+
+.projects-ring-spin {
+  transform-origin: center;
+  animation: projects-ring-spin var(--ring-spin-s) linear infinite;
+}
+
+.projects-signal-lost {
+  animation: projects-signal-flicker 2.6s steps(1) infinite;
+}
+
+[data-motion='paused'] .projects-ring-spin,
+[data-motion='paused'] .projects-signal-lost {
+  animation-play-state: paused;
+}

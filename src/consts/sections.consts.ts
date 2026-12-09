@@ -4,6 +4,7 @@ export const SECTION_IDS = {
   about: 'about',
   bulletTime: 'bullet-time',
   stackInvaders: 'stack-invaders',
+  projects: 'projects',
   journey: 'journey',
   choosePill: 'choose-pill',
 } as const;
@@ -24,6 +25,11 @@ export const SECTION_HEADINGS = {
     id: 'stack-invaders-title',
     eyebrow: '// stack invaders',
     title: 'EXTERMINATE THE STACK BUGS',
+  },
+  projects: {
+    id: 'projects-title',
+    eyebrow: '// my projects',
+    title: 'PICK A PROGRAM TO LOAD',
   },
   journey: {
     id: 'journey-title',

@@ -29,6 +29,7 @@ describe('footer nav', () => {
       SECTION_IDS.about,
       SECTION_IDS.journey,
       SECTION_IDS.stackInvaders,
+      SECTION_IDS.projects,
       SECTION_IDS.bulletTime,
       SECTION_IDS.choosePill,
     ]);

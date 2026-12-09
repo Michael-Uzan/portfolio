@@ -27,6 +27,7 @@ describe('FooterNav', () => {
       '/#about',
       '/#journey',
       '/#stack-invaders',
+      '/#projects',
       '/#bullet-time',
       '/#choose-pill',
     ]);

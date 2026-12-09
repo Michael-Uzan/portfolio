@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { STATION_LAYOUT } from '@/config/journey.config';
 import { buildRoute } from '../route/buildRoute';
-import { binaryDigits } from '../route/route.utils';
+import { binaryDigits } from '@/utils/binary.utils';
 import { RouteLines } from './RouteLines';
 import { RouteRabbit } from './RouteRabbit';
 

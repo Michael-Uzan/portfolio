@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BINARY, ROUTE } from '@/config/journey.config';
+import { BINARY } from '@/config/binary.config';
+import { ROUTE } from '@/config/journey.config';
 import { TEXT_ANCHOR } from './route.consts';
 import {
-  binaryDigits,
   dashStart,
   dropFor,
   pointAlong,
@@ -42,16 +42,6 @@ describe('segmentDigits', () => {
 
   it('never goes negative on a tiny segment', () => {
     expect(segmentDigits(5)).toBe(0);
-  });
-});
-
-describe('binaryDigits', () => {
-  it('alternates starting with 1', () => {
-    expect(binaryDigits(5)).toBe('10101');
-  });
-
-  it('is empty for 0', () => {
-    expect(binaryDigits(0)).toBe('');
   });
 });
 
