@@ -1,7 +1,8 @@
 # Michael Uzan · Portfolio
 
 A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, two small
-games, and a red or blue pill at the end. Easy reading first, games last.
+games, a constellation of projects (each with its own page), and a red or blue pill at the end. Easy reading
+first, games last.
 
 **Live:** [michael-uzan-dev.vercel.app](https://michael-uzan-dev.vercel.app/)
 
@@ -22,15 +23,16 @@ games, and a red or blue pill at the end. Easy reading first, games last.
 
 ## What's inside
 
-| Section                   | What you see                                                      | What you do                                  |
-| ------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
-| **Home**                  | Portrait, name, an auto-typing terminal, dense rain               | Click _follow_ and the white rabbit jumps in |
-| **Who am I?**             | Short story and three cards, uncovered by falling code            | Read (animations replay on every visit)      |
-| **Decode my career path** | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
-| **Stack Invaders**        | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
-| **Bullet time**           | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
-| **Choose your channel**   | Hands holding a red and a blue pill, red/blue rain                | Red: email me. Blue: share the site          |
-| **Footer**                | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
+| Section                    | What you see                                                      | What you do                                  |
+| -------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| **Home**                   | Portrait, name, an auto-typing terminal, dense rain               | Click _follow_ and the white rabbit jumps in |
+| **Who am I?**              | Short story and three cards, uncovered by falling code            | Read (animations replay on every visit)      |
+| **Decode my career path**  | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
+| **Stack Invaders**         | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
+| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI  | Hover or tap one for its card, open its page |
+| **Bullet time**            | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
+| **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                | Red: email me. Blue: share the site          |
+| **Footer**                 | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
 
 Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
 
@@ -70,7 +72,8 @@ push, and Vercel redeploys.
 
 ## Architecture
 
-One route, one page. The rain canvas sits behind everything; sections stack on top, joined by rabbit seams.
+One long home page plus a page per project (`/projects/:slug`). The rain canvas sits behind everything; sections
+stack on top, joined by rabbit seams.
 
 ```mermaid
 flowchart TD
@@ -78,6 +81,7 @@ flowchart TD
     router --> layout["RootLayout"]
     layout --> rain["MatrixRain<br/>fixed canvas, -z-10"]
     layout --> page["HomePage (lazy)"]
+    layout --> projectPage["ProjectPage (lazy)<br/>/projects/:slug"]
     layout --> footer["Footer"]
     page --> home["Home"]
     page --> about["Who am I?"]
@@ -86,10 +90,13 @@ flowchart TD
     page --> seam2(["RabbitSeam · fall"])
     page --> stack["Stack Invaders"]
     page --> seam3(["RabbitSeam · fall"])
-    page --> bullet["Bullet time"]
+    page --> projects["Projects"]
     page --> seam4(["RabbitSeam · fall"])
+    page --> bullet["Bullet time"]
+    page --> seam5(["RabbitSeam · fall"])
     page --> pill["Choose a pill"]
-    about & journey & stack & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
+    projects -. "Open project" .-> projectPage
+    about & journey & stack & projects & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
 ```
 
 <details>
@@ -125,7 +132,7 @@ components, so a section only wires things together.
 ```mermaid
 flowchart LR
     subgraph data ["What the site says"]
-        content["src/content/*.ts<br/>journey · stack · about<br/>profile · terminal · bulletTime<br/>choosePill"]
+        content["src/content/*.ts<br/>journey · stack · about · projects<br/>profile · terminal · bulletTime<br/>choosePill"]
         consts["src/consts/<br/>links + email · section ids"]
     end
     subgraph rules ["How it behaves"]
@@ -164,9 +171,9 @@ flowchart LR
 ```text
 src/
   app/          root layout, route error boundary
-  routes/       route paths and route table
+  routes/       route paths, route table (home, /projects/:slug, 404)
   pages/        lazy-loaded pages
-  features/     one folder per section: home, about, journey, stackInvaders, bulletTime, choosePill
+  features/     one folder per section: home, about, journey, stackInvaders, projects, bulletTime, choosePill
   components/   shared pieces: MatrixRain, SectionShell, RabbitSeam, RainDecode, Footer, Terminal …
     ui/         shadcn primitives
   content/      site text + zod schemas
@@ -192,7 +199,7 @@ docs/superpowers/   design specs and plans
 | `.test.ts(x)`                 | tests, next to the file under test         | `rain.test.ts`        |
 
 Big features split into subject folders, e.g. `stackInvaders/` → `engine/` (pure game rules), `loop/` (rAF + DOM),
-`arena/`, `hud/`, `overlay/`. The full rules live in [`.claude/rules/`](.claude/rules/).
+`arena/`, `hud/`, `overlay/`; `projects/` → `constellation/`, `card/`, `page/`, `replay/`. The full rules live in [`.claude/rules/`](.claude/rules/).
 
 </details>
 
@@ -212,7 +219,20 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 | `link`                      | URL                                   | optional               |
 
 <details>
-<summary><b>More: stack items, about, terminals, pills, rain</b></summary>
+<summary><b>More: projects, stack items, about, terminals, pills, rain</b></summary>
+
+**Project** (`src/content/projects*.ts`): one per program in the constellation and one page each, oldest first.
+
+| Field                             | Type                                     | Rule                                      |
+| --------------------------------- | ---------------------------------------- | ----------------------------------------- |
+| `slug`                            | string                                   | kebab-case, unique; the page URL          |
+| `year`                            | number                                   | in order                                  |
+| `era`                             | `'hand'` \| `'ai'`                       | tile colour, era panel kind               |
+| `status`                          | `live` \| `retired` \| `here` \| `local` | retired projects have no live link        |
+| `pitch` · `proofPoints` · `stack` | string · 2 strings · ≤ 6 chips           | the card                                  |
+| `tile` · `card` · `hero`          | images                                   | constellation, card, page hero + gallery  |
+| `highlights`                      | 4 × stat \| screenshot                   | stats count up; screenshots swap the hero |
+| `built` · `diagram` · `eraPanel`  | bullets · 2–4 nodes · AI text or bullets | the page story                            |
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
 
