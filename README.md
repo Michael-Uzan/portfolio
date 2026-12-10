@@ -16,6 +16,10 @@ first, games last.
     <td align="center"><img src="docs/readme/mobile-stack-invaders.png" alt="Stack Invaders on a phone: bugs labeled with tech names and a ship" width="240"></td>
   </tr>
   <tr>
+    <td><img src="docs/readme/desktop-projects.png" alt="Pick a program to load: eight project tiles orbit a spinning 8, with the Trello Clone card open" width="480"></td>
+    <td><img src="docs/readme/desktop-project-page.png" alt="Trello Clone project page: a demo video with previous and next arrows, and four screenshot tiles below" width="480"></td>
+  </tr>
+  <tr>
     <td><img src="docs/readme/desktop-choose-pill.png" alt="Choose your channel: two hands holding a red and a blue pill over red and blue rain" width="480"></td>
     <td align="center"><img src="docs/readme/mobile-choose-pill.png" alt="Red pill picked on a phone: an email card with drafts to choose from" width="240"></td>
   </tr>
@@ -222,6 +226,9 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 <summary><b>More: projects, stack items, about, terminals, pills, rain</b></summary>
 
 **Project** (`src/content/projects*.ts`): one per program in the constellation and one page each, oldest first.
+Media lives in `src/assets/projects/<slug>/` (16:10 webp; demo clips are silent mp4) and is imported in
+`projects.images.ts`. The hero shows the video, else the replay, else the photo; the ‹ › arrows step through it
+and the screenshot tiles.
 
 | Field                             | Type                                     | Rule                                      |
 | --------------------------------- | ---------------------------------------- | ----------------------------------------- |
@@ -230,8 +237,9 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 | `era`                             | `'hand'` \| `'ai'`                       | tile colour, era panel kind               |
 | `status`                          | `live` \| `retired` \| `here` \| `local` | retired projects have no live link        |
 | `pitch` · `proofPoints` · `stack` | string · 2 strings · ≤ 6 chips           | the card                                  |
-| `tile` · `card` · `hero`          | images                                   | constellation, card, page hero + gallery  |
+| `tile` · `card` · `hero`          | images; `hero.video` optional            | constellation, card, page hero + gallery  |
 | `highlights`                      | 4 × stat \| screenshot                   | stats count up; screenshots swap the hero |
+| `replay`                          | terminal lines                           | typed in the hero instead of a photo      |
 | `built` · `diagram` · `eraPanel`  | bullets · 2–4 nodes · AI text or bullets | the page story                            |
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.

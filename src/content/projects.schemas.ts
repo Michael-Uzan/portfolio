@@ -67,7 +67,8 @@ export const projectSchema = z.object({
   stack: z.array(text).min(1).max(STACK_MAX),
   tile: z.object({ image, size: z.enum([PROJECT_TILE_SIZE.big, PROJECT_TILE_SIZE.normal]) }),
   card: z.object({ image, mediaLabel: text }),
-  hero: z.object({ image, gallery: z.array(image) }),
+  /** `video`: a muted demo clip that plays in the hero, with `image` as its poster. */
+  hero: z.object({ image, video: image.optional(), gallery: z.array(image) }),
   highlights: z.tuple([
     projectHighlightSchema,
     projectHighlightSchema,

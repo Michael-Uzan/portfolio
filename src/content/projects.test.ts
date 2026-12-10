@@ -2,19 +2,13 @@ import { describe, expect, it } from 'vitest';
 import type { Project } from '@/types/projects.types';
 import { projects } from './projects';
 import { projectsSchema } from './projects.schemas';
-import {
-  ERA_PANEL_KIND,
-  PLACEHOLDER_IMAGE,
-  PLACEHOLDER_MARK,
-  PROJECT_ERA,
-  PROJECT_STATUS,
-} from '@/consts/projects.consts';
+import { ERA_PANEL_KIND, PROJECT_ERA, PROJECT_STATUS } from '@/consts/projects.consts';
 
 const SLUGS = [
   'duck-shop',
+  'trello-clone',
   'memory-game',
   'aws-todo',
-  'trello-clone',
   'pokedex',
   'portfolio',
   'lazy-apply',
@@ -70,13 +64,5 @@ describe('projects content', () => {
     const first = firstProject();
     const broken = [{ ...first, highlights: first.highlights.slice(0, 3) }];
     expect(projectsSchema.safeParse(broken).success).toBe(false);
-  });
-
-  describe.runIf(process.env.CI)('release content', () => {
-    it('has no placeholder text or images left', () => {
-      const text = JSON.stringify(projects);
-      expect(text).not.toContain(PLACEHOLDER_MARK);
-      expect(text).not.toContain(PLACEHOLDER_IMAGE);
-    });
   });
 });

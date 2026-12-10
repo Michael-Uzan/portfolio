@@ -8,20 +8,29 @@ import { ProjectChips } from '../ProjectChips';
 import { ProjectMedia } from '../ProjectMedia';
 import { ProjectStatus } from '../ProjectStatus';
 import { CARD_TEXT, HERO_MEDIA_ID, PAGE_TEXT } from '../projects.consts';
-import type { ProjectShot } from '../projects.types';
+import type { ProjectShot, ShotStep } from '../projects.types';
+import { BackToMain } from './BackToMain';
 import { Gallery } from './Gallery';
+import { HeroArrows } from './HeroArrows';
+import { HeroVideo } from './HeroVideo';
 import { HERO_IMAGE_CLASS, PRIMARY_BUTTON } from './page.styles';
+import { backToMainText, heroSequence } from './page.utils';
 
 interface HeroProps {
   project: Project;
   /** A screenshot picked from the highlight tiles; null shows the project's main media. */
   shot: ProjectShot | null;
+  /** Leaves the screenshot for the main media (video, replay or photo). */
+  onShowMain: () => void;
+  /** Moves the hero to the previous or next media. */
+  onStep: (step: ShotStep) => void;
 }
 
 /** Name, chips, pitch and links on the left; the main media and its thumbnails on the right. */
-export const Hero = ({ project, shot }: HeroProps) => {
+export const Hero = ({ project, shot, onShowMain, onStep }: HeroProps) => {
   const team = project.team === PROJECT_TEAM.team ? PAGE_TEXT.team : PAGE_TEXT.solo;
   const retired = project.status === PROJECT_STATUS.retired;
+  const backText = backToMainText(project, shot);
 
   return (
     <header className="grid items-center gap-8 pt-10 pb-12 md:grid-cols-[1fr_1.25fr] md:gap-10 md:pt-16">
@@ -68,11 +77,17 @@ export const Hero = ({ project, shot }: HeroProps) => {
         <div
           id={HERO_MEDIA_ID}
           data-testid={HERO_MEDIA_ID}
-          className="scroll-mt-4 shadow-[0_0_50px_rgb(74_222_128/0.18)]"
+          className="relative scroll-mt-4 shadow-[0_0_50px_rgb(74_222_128/0.18)]"
         >
           <MediaFrame label={shot ? `${project.name} · ${shot.caption}` : project.card.mediaLabel}>
             {shot ? (
               <img src={shot.image} alt="" className={HERO_IMAGE_CLASS} />
+            ) : project.hero.video ? (
+              <HeroVideo
+                video={project.hero.video}
+                poster={project.hero.image}
+                label={`${project.name} · ${PAGE_TEXT.video}`}
+              />
             ) : (
               <ProjectMedia
                 project={project}
@@ -81,6 +96,8 @@ export const Hero = ({ project, shot }: HeroProps) => {
               />
             )}
           </MediaFrame>
+          {heroSequence(project).length > 1 ? <HeroArrows onStep={onStep} /> : null}
+          {backText ? <BackToMain text={backText} onClick={onShowMain} /> : null}
         </div>
         <Gallery project={project} />
       </div>

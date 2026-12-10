@@ -1,8 +1,8 @@
 import { HIGHLIGHT_KIND } from '@/consts/projects.consts';
 import { projects } from '@/content/projects';
 import type { Project } from '@/types/projects.types';
-import { FROM_HOME_STATE, HERO_MEDIA_ID } from '../projects.consts';
-import type { ProjectNeighbours, ProjectShot } from '../projects.types';
+import { BACK_TO_MAIN_TEXT, FROM_HOME_STATE, HERO_MEDIA_ID, MAIN_MEDIA } from '../projects.consts';
+import type { MainMedia, ProjectNeighbours, ProjectShot, ShotStep } from '../projects.types';
 
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
@@ -74,4 +74,59 @@ export function scrollToHeroMedia(smooth: boolean): void {
     behavior: smooth ? 'smooth' : 'auto',
     block: 'nearest',
   });
+}
+
+/** What the hero shows when no screenshot is picked: the demo clip, the terminal replay or the photo. */
+export function mainMedia(project: Project): MainMedia {
+  if (project.hero.video) {
+    return MAIN_MEDIA.video;
+  }
+
+  return project.replay ? MAIN_MEDIA.replay : MAIN_MEDIA.image;
+}
+
+/**
+ * The way-back button's text while a screenshot covers a video or replay, else null.
+ * A main photo is one of the tiles, so it needs no way back.
+ */
+export function backToMainText(project: Project, shot: ProjectShot | null): string | null {
+  const media = mainMedia(project);
+  if (!shot || media === MAIN_MEDIA.image) {
+    return null;
+  }
+
+  return BACK_TO_MAIN_TEXT[media];
+}
+
+/** A click on a tile shows its screenshot; a click on the one already shown goes back to the main media. */
+export function nextShot(
+  project: Project,
+  shown: ProjectShot | null,
+  picked: ProjectShot,
+): ProjectShot | null {
+  return picked === shown ? heroShot(project) : picked;
+}
+
+/** Everything the hero can show, in arrow order: the main video or replay (null) first, then the screenshots. */
+export function heroSequence(project: Project): (ProjectShot | null)[] {
+  const shots = project.highlights.filter(
+    (highlight): highlight is ProjectShot => highlight.kind === HIGHLIGHT_KIND.shot,
+  );
+  if (shots.length === 0) {
+    return [];
+  }
+
+  return mainMedia(project) === MAIN_MEDIA.image ? shots : [null, ...shots];
+}
+
+/** The hero media one arrow-press away from `shown`, wrapping round both ends. */
+export function stepShot(
+  project: Project,
+  shown: ProjectShot | null,
+  step: ShotStep,
+): ProjectShot | null {
+  const sequence = heroSequence(project);
+  const position = Math.max(sequence.indexOf(shown), 0);
+
+  return sequence[(position + step + sequence.length) % sequence.length] ?? null;
 }

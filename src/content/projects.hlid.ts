@@ -1,14 +1,15 @@
 import {
   ERA_PANEL_KIND,
   HIGHLIGHT_KIND,
-  PLACEHOLDER_IMAGE,
   PROJECT_ERA,
   PROJECT_STATUS,
   PROJECT_TEAM,
   PROJECT_TILE_SIZE,
 } from '@/consts/projects.consts';
 import type { Project } from '@/types/projects.types';
-import { draft } from './projects.drafts';
+import { PROJECT_IMAGES } from './projects.images';
+
+const IMAGES = PROJECT_IMAGES.hlid;
 
 export const hlid: Project = {
   slug: 'hlid',
@@ -19,17 +20,19 @@ export const hlid: Project = {
   kind: 'CLI tool',
   team: PROJECT_TEAM.solo,
   repoUrl: 'https://github.com/Michael-Uzan/hlid',
-  pitch: draft(
-    'A read-only LLM agent that writes a security review of a codebase, citing the lines it read.',
-  ),
+  pitch:
+    'Points an AI at a codebase and gets back a security review where every claim cites real lines.',
   proofPoints: [
     'Found 10 of 12 known bugs in OWASP NodeGoat, a test app built full of them.',
     'Every claim is checked in code against lines the model actually read.',
   ],
   stack: ['TypeScript', 'Claude', 'Zod', 'Node.js'],
-  tile: { image: PLACEHOLDER_IMAGE, size: PROJECT_TILE_SIZE.big },
-  card: { image: PLACEHOLDER_IMAGE, mediaLabel: 'terminal · ~/hlid' },
-  hero: { image: PLACEHOLDER_IMAGE, gallery: [] },
+  tile: { image: IMAGES.tile, size: PROJECT_TILE_SIZE.big },
+  card: { image: IMAGES.observation, mediaLabel: 'terminal · ~/hlid' },
+  hero: {
+    image: IMAGES.observation,
+    gallery: [IMAGES.summary, IMAGES.nodegoat, IMAGES.observation, IMAGES.flow],
+  },
   highlights: [
     { kind: HIGHLIGHT_KIND.stat, value: 28, suffix: ' s', label: 'to review a whole codebase' },
     { kind: HIGHLIGHT_KIND.stat, value: 0.11, prefix: '$', label: 'for the full review' },
@@ -43,13 +46,14 @@ export const hlid: Project = {
   ],
   problem: {
     title: 'The problem',
-    text: draft('Asking an LLM to review code gets confident claims with no proof.'),
+    text: 'Ask an LLM to review code and you get confident claims with no proof, from an agent that could write or run anything.',
   },
   built: {
     title: 'What I built',
     bullets: [
-      draft('An agent loop with four tools and hard limits on time, steps and budget.'),
-      draft('A check that every claim cites lines the model really read.'),
+      'An agent loop with four read-only tools and hard stops on time, steps and budget.',
+      'A grounding check: a finding is rejected unless every line it cites was shown to the model.',
+      'Works with Claude or any OpenAI-compatible model, even a local one.',
     ],
   },
   diagram: {
@@ -75,7 +79,10 @@ export const hlid: Project = {
       },
     ],
   },
-  eraPanel: { kind: ERA_PANEL_KIND.ai, text: draft('How AI helped build HLID.') },
+  eraPanel: {
+    kind: ERA_PANEL_KIND.ai,
+    text: 'I designed it before writing any code: the flow, the data shapes and all 13 functions, on one board. Then I built it with Claude Code. About 80% shipped as drawn, and every change from my design is written down with its reason.',
+  },
   /**
    * The real command (`npm run demo` runs the same entry on NodeGoat) and real progress lines from
    * `samples/nodegoat/trajectory.jsonl`, trimmed to the beats that tell the story.

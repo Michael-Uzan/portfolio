@@ -3,10 +3,16 @@ import type {
   FOCUS_VIA,
   LINE_TONE,
   LOAD_PHASE,
+  MAIN_MEDIA,
+  SHOT_STEP,
   MOTION_STATE,
 } from './projects.consts';
 import type { HIGHLIGHT_KIND } from '@/consts/projects.consts';
 import type { Project, ProjectHighlight } from '@/types/projects.types';
+
+export type ShotStep = (typeof SHOT_STEP)[keyof typeof SHOT_STEP];
+
+export type MainMedia = (typeof MAIN_MEDIA)[keyof typeof MAIN_MEDIA];
 
 export type FocusVia = (typeof FOCUS_VIA)[keyof typeof FOCUS_VIA];
 

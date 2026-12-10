@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { cameFromHome, galleryImages, heroShot, neighbours, projectBySlug } from './page.utils';
+import {
+  cameFromHome,
+  backToMainText,
+  galleryImages,
+  heroShot,
+  mainMedia,
+  neighbours,
+  projectBySlug,
+} from './page.utils';
 
 describe('projectBySlug', () => {
   it('finds a project by its slug', () => {
@@ -25,7 +33,7 @@ describe('neighbours', () => {
     const { prev, next, index } = neighbours('duck-shop');
 
     expect(prev.slug).toBe('hlid');
-    expect(next.slug).toBe('memory-game');
+    expect(next.slug).toBe('trello-clone');
     expect(index).toBe(1);
   });
 });
@@ -56,9 +64,9 @@ describe('galleryImages', () => {
 
 describe('heroShot', () => {
   it('is the screenshot tile holding the hero image', () => {
-    const project = projectBySlug('lazy-apply');
+    const project = projectBySlug('pokedex');
     if (!project) {
-      throw new Error('lazy-apply missing');
+      throw new Error('pokedex missing');
     }
 
     expect(heroShot(project)?.image).toBe(project.hero.image);
@@ -71,5 +79,37 @@ describe('heroShot', () => {
     }
 
     expect(heroShot(project)).toBeNull();
+  });
+});
+
+describe('mainMedia', () => {
+  it('is the video, then the replay, then the photo', () => {
+    expect(
+      ['trello-clone', 'hlid', 'memory-game'].map((slug) => {
+        const project = projectBySlug(slug);
+        if (!project) {
+          throw new Error(`${slug} missing`);
+        }
+
+        return mainMedia(project);
+      }),
+    ).toEqual(['video', 'replay', 'image']);
+  });
+});
+
+describe('backToMainText', () => {
+  it('is null for a project whose main media is a photo', () => {
+    const project = projectBySlug('pokedex');
+    if (!project) {
+      throw new Error('pokedex missing');
+    }
+
+    const [, second] = project.highlights;
+    if (second.kind !== 'shot') {
+      throw new Error('pokedex second tile is not a shot');
+    }
+
+    expect(backToMainText(project, second)).toBeNull();
+    expect(backToMainText(project, null)).toBeNull();
   });
 });

@@ -85,6 +85,21 @@ export const PAGE_TEXT = {
   screenshots: 'Screenshots',
   openShot: 'Open screenshot',
   replay: 'demo run',
+  video: 'demo video',
+  prevShot: 'Previous photo',
+  nextShot: 'Next photo',
+} as const;
+
+/** Which way the hero arrows move through its media. */
+export const SHOT_STEP = { prev: -1, next: 1 } as const;
+
+/** What the hero shows before any screenshot is picked. */
+export const MAIN_MEDIA = { video: 'video', replay: 'replay', image: 'image' } as const;
+
+/** The button that brings the hero back to its main media after a screenshot. */
+export const BACK_TO_MAIN_TEXT = {
+  video: '▶ Back to the video',
+  replay: '▶ Back to the demo run',
 } as const;
 
 export const ERA_PANEL_TEXT = {

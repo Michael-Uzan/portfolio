@@ -41,7 +41,7 @@ describe('project page', () => {
     await renderProject('trello-clone');
 
     expect(screen.getByRole('heading', { name: 'WHAT IT TAUGHT ME' })).toBeInTheDocument();
-    expect(screen.getByText('Every line typed by hand, 2023.')).toBeInTheDocument();
+    expect(screen.getByText('Every line typed by hand, 2021.')).toBeInTheDocument();
     expect(screen.getByText('Server retired · screenshots & code remain')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Live' })).not.toBeInTheDocument();
   });
@@ -95,10 +95,63 @@ describe('project page', () => {
   });
 
   it('the shot already in the hero starts pressed', async () => {
-    await renderProject('lazy-apply');
+    await renderProject('pokedex');
+    expect(within(highlights()).getByRole('button', { name: 'The Pokédex, dark' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('starts on the video and can always go back to it', async () => {
+    await renderProject('trello-clone');
+    expect(screen.getByLabelText('Trello Clone · demo video')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Back to the video/ })).not.toBeInTheDocument();
+
+    fireEvent.click(within(highlights()).getByRole('button', { name: 'A board' }));
+    expect(screen.queryByLabelText('Trello Clone · demo video')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Back to the video/ }));
+    expect(screen.getByLabelText('Trello Clone · demo video')).toBeInTheDocument();
+  });
+
+  it('a second click on the shown screenshot goes back to the main media', async () => {
+    await renderProject('memory-game');
+    const tile = within(highlights()).getByRole('button', { name: 'You win' });
+
+    fireEvent.click(tile);
+    expect(tile).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(tile);
+    expect(tile).toHaveAttribute('aria-pressed', 'false');
     expect(
-      within(highlights()).getByRole('button', { name: 'Check: does this posting fit?' }),
-    ).toHaveAttribute('aria-pressed', 'true');
+      screen.queryByRole('button', { name: /Back to the main photo/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('has no back button when the main media is the screenshot shown', async () => {
+    await renderProject('pokedex');
+
+    expect(screen.queryByRole('button', { name: /Back to/ })).not.toBeInTheDocument();
+  });
+
+  it('the arrows step through the video and the four screenshots, round and round', async () => {
+    await renderProject('trello-clone');
+    const pressed = () =>
+      within(highlights())
+        .queryAllByRole('button')
+        .find((tile) => tile.getAttribute('aria-pressed') === 'true')?.textContent ?? null;
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next photo' }));
+    expect(pressed()).toBe('A board');
+    fireEvent.click(screen.getByRole('button', { name: 'Previous photo' }));
+    expect(screen.getByLabelText('Trello Clone · demo video')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous photo' }));
+    expect(pressed()).toBe('The stats dashboard');
+  });
+
+  it('has no arrows when the tiles are all stats', async () => {
+    await renderProject('hlid');
+
+    expect(screen.queryByRole('button', { name: 'Next photo' })).not.toBeInTheDocument();
   });
 
   it('stat tiles are not buttons', async () => {
