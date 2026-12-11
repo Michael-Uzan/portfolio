@@ -18,8 +18,8 @@ export const StoryBlocks = ({ project }: StoryBlocksProps) => {
       <section>
         <h2 className={PAGE_HEADING}>{project.built.title}</h2>
         <ul className="mt-3 grid gap-x-7 gap-y-3 md:grid-cols-2">
-          {project.built.features.map((feature) => (
-            <li key={feature.name} className="flex gap-2 leading-relaxed">
+          {project.built.features.map((feature, index) => (
+            <li key={`${String(index)}-${feature.name}`} className="flex gap-2 leading-relaxed">
               <span aria-hidden="true" className="text-matrix">
                 ▸
               </span>

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PAGE_LOAD } from '@/config/projects.config';
-import { loadBarText, loadInAt } from './loadIn.utils';
+import { decodeTickCount, loadBarText, loadInAt, loadTickMs } from './loadIn.utils';
 
-const DECODE_TICKS = Math.round((PAGE_LOAD.decodeS / PAGE_LOAD.barS) * PAGE_LOAD.blocks);
+const DECODE_TICKS = decodeTickCount();
 
 describe('loadInAt', () => {
   it('fills the bar, then decodes, then is done', () => {
@@ -19,6 +19,14 @@ describe('loadInAt', () => {
 
   it('takes about 1.12 s in total', () => {
     expect((PAGE_LOAD.barS + PAGE_LOAD.decodeS) * 1000).toBeCloseTo(1120, 0);
+  });
+});
+
+describe('decodeTickCount', () => {
+  it('lasts at least the decode, and less than one tick longer', () => {
+    const decodeMs = PAGE_LOAD.decodeS * 1000;
+    expect(DECODE_TICKS * loadTickMs()).toBeGreaterThanOrEqual(decodeMs - 1);
+    expect((DECODE_TICKS - 1) * loadTickMs()).toBeLessThan(decodeMs);
   });
 });
 

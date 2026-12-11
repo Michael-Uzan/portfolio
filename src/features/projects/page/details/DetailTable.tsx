@@ -24,9 +24,9 @@ export const DetailTable = ({ block }: DetailTableProps) => {
         <table className="w-full border-collapse font-mono text-xs md:text-sm">
           <thead>
             <tr>
-              {block.columns.map((column) => (
+              {block.columns.map((column, index) => (
                 <th
-                  key={column}
+                  key={`${String(index)}-${column}`}
                   scope="col"
                   className="border-b border-matrix/25 px-3 py-2 text-left font-normal tracking-wider whitespace-nowrap text-matrix/80 uppercase"
                 >

@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DETAIL_KIND } from '@/consts/projects.consts';
 import type { ProjectDetail } from '@/types/projects.types';
 import { DetailBlocks } from './DetailBlocks';
@@ -67,7 +67,21 @@ describe('DetailBlocks', () => {
 
   it('names the code block by its label', () => {
     render(<DetailBlocks details={DETAILS} />);
-    expect(screen.getByLabelText('duck.ts')).toHaveTextContent('interface Duck {}');
+    expect(screen.getByRole('region', { name: 'duck.ts' })).toHaveTextContent('interface Duck {}');
+  });
+
+  it('renders a table with two same-named columns without a key warning', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const table: ProjectDetail = {
+      kind: DETAIL_KIND.table,
+      title: 'Twins',
+      columns: ['Name', 'Note', 'Note'],
+      rows: [['a', 'b', 'c']],
+    };
+    render(<DetailBlocks details={[table]} />);
+    expect(within(screen.getByRole('table')).getAllByRole('columnheader')).toHaveLength(3);
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
   });
 
   it('lists facts as terms and values', () => {

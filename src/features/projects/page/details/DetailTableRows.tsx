@@ -18,14 +18,14 @@ export const DetailTableRows = ({ block }: DetailTableRowsProps) => {
 
         return (
           <li key={`${String(rowIndex)}-${row.join('|')}`} className={cn(DETAIL_PANEL, 'mt-0 p-3')}>
-            <p className="font-mono text-sm text-green-100">{name}</p>
+            <p className="font-mono text-sm wrap-anywhere text-green-100">{name}</p>
             <dl className="mt-1 space-y-1 text-sm">
               {values.map((value, valueIndex) => (
                 <div key={`${String(valueIndex)}-${value}`} className="flex gap-2">
                   <dt className="shrink-0 font-mono text-xs leading-5 tracking-wider text-white/60 uppercase">
                     {labels[valueIndex]}
                   </dt>
-                  <dd className="leading-5 text-white/80">{value}</dd>
+                  <dd className="min-w-0 leading-5 wrap-anywhere text-white/80">{value}</dd>
                 </div>
               ))}
             </dl>

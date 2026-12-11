@@ -7,10 +7,18 @@ export function loadTickMs(): number {
   return (PAGE_LOAD.barS * 1000) / PAGE_LOAD.blocks;
 }
 
+/** Decode length in whole ticks, rounded up so the decode never ends early. Whole ms keep float error out of the ceil. */
+export function decodeTickCount(): number {
+  const decodeMs = Math.round(PAGE_LOAD.decodeS * 1000);
+  const barMs = Math.round(PAGE_LOAD.barS * 1000);
+
+  return Math.ceil((decodeMs * PAGE_LOAD.blocks) / barMs);
+}
+
 /** Where the load-in is after `ticks` ticks: filling the bar, decoding the page, or done. Counted in whole ticks, so float sums never add a tick. */
 export function loadInAt(ticks: number): LoadIn {
   const filled = Math.min(ticks, PAGE_LOAD.blocks);
-  const decodeTicks = Math.round((PAGE_LOAD.decodeS / PAGE_LOAD.barS) * PAGE_LOAD.blocks);
+  const decodeTicks = decodeTickCount();
   if (ticks < PAGE_LOAD.blocks) {
     return { phase: LOAD_PHASE.loading, filled };
   }

@@ -40,7 +40,7 @@ export const STATUS_LINE = {
 export const CARD_TEXT = {
   code: 'Code',
   live: 'Live',
-  open: 'Open project →',
+  open: 'More details →',
   close: 'Close',
   demoLogin: 'Demo login:',
   chipAi: '✦ Built with AI',
@@ -59,7 +59,7 @@ export const SPOKE_ATTR = 'data-spoke';
 
 export const FOCUS_ACTION = { open: 'open', close: 'close', release: 'release' } as const;
 
-/** History state the card's "Open project" link sets, so the page's back link can return to the same scroll spot. */
+/** History state the card's "More details" link sets, so the page's back link can return to the same scroll spot. */
 export const FROM_HOME_STATE = { fromHome: true } as const;
 
 /** The hero's media frame; a screenshot tile scrolls back to it. */

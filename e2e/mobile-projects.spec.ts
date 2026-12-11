@@ -72,5 +72,5 @@ test('projects: a tap opens a bottom sheet that fits the screen', async ({ page 
   await page.screenshot({ path: shotPath(testInfo.project.name, 'projects-sheet') });
 
   await expectOnScreen(page, sheet);
-  await expect(sheet.getByRole('link', { name: /open project/i })).toBeVisible();
+  await expect(sheet.getByRole('link', { name: /more details/i })).toBeVisible();
 });
