@@ -11,7 +11,7 @@
 1. When asked to build something: say what you will do, get a yes, then create the branch.
 2. Non-trivial work: spec in `docs/superpowers/specs/`, plan in `docs/superpowers/plans/`.
 3. Write the failing test first for logic (utils, hooks, schemas).
-4. Before asking to commit: `pnpm lint && pnpm typecheck && pnpm test`.
+4. Before asking to commit (the `pr-ready` skill runs steps 4-6): `pnpm lint && pnpm typecheck && pnpm test && pnpm knip`.
    UI or animation changes: also `pnpm build && pnpm test:e2e`. Playwright reuses a preview already
    running on :4173 without rebuilding, so always `pnpm build` first or the run tests a stale `dist`.
    Any design change or new section/screen: run the `mobile-check` skill (5 phones) and look at every screenshot.

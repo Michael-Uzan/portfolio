@@ -40,6 +40,21 @@ Projects come first.
 
 Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
 
+<details>
+<summary><b>Project pages and the footer, up close</b></summary>
+
+- **Opening a project:** hover or focus a tile for a side card, or tap it for a bottom sheet. _More details_ goes
+  to the project page, and Back returns to the same scroll spot.
+- **A project page** loads in under falling code: a demo video, terminal replay or screenshot hero (‹ › steps
+  through it and the screenshot tiles), count-up highlights, the stack, a feature list with the tech behind each,
+  the era panel, a flowing diagram and detail blocks (lists, tables, code, facts, pictures).
+- **Picking a pill** flashes it, bursts it into code and opens a card in its colour.
+- **The footer** quote decodes out of the rain and bends like a spoon on hover or tap. Its nav scrolls smoothly
+  and lists the project pages, AI first (behind a chevron on phones). It ends with contact links, copy-email, the
+  repo link and a typed sign-off.
+
+</details>
+
 ## Stack
 
 | Area    | Tools                                                  |
@@ -186,7 +201,7 @@ src/
   config/       behavior and tuning (fps, spacing, breakpoints)
   consts/       values shown on the site (links, email, section ids)
   hooks/ utils/ types/   shared across the project
-  lib/          third-party wrappers only (cn)
+  lib/          third-party wrappers only (cn, GSAP setup)
 e2e/            Playwright specs (desktop, five phones, axe)
 docs/superpowers/   design specs and plans
 ```
