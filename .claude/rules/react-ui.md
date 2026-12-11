@@ -42,6 +42,8 @@
   falls over them. Exception: Home is `isolate` on purpose, so its scroll veil can black out the rain.
 - To recolour the rain over a region, mark it `data-rain-band` (`data-rain-dim="left|right"` fades a side). The same
   canvas adds short columns there; never draw a second rain.
+- A lazy component's `Suspense` fallback holds the same space as the real one. A late layout shift moves the
+  scroll position, which cancels a running GSAP `scrollTo` (`autoKill`).
 - Actions fire on `click`, never on `pointerdown` / `touchstart`. A press may only pause something:
   on a phone a touch that turns into a scroll must not trigger anything (the browser sends
   `pointercancel`, not `click`).
