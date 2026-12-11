@@ -1,4 +1,5 @@
-import { BINARY, ROUTE } from '@/config/journey.config';
+import { BINARY } from '@/config/binary.config';
+import { ROUTE } from '@/config/journey.config';
 import type { StationSlot } from '@/types/journey.types';
 import { round } from '@/utils/math.utils';
 import { HALF_TURN_DEG, STRAIGHT_DOWN_DEG, TEXT_ANCHOR } from './route.consts';
@@ -56,11 +57,6 @@ export function toSegment(from: RoutePoint, to: RoutePoint): RouteSegment {
     angleDeg: round(toDegrees(Math.atan2(dy, dx)), ROUTE.decimals),
     digits: segmentDigits(length),
   };
-}
-
-/** `1010…` with `count` digits. */
-export function binaryDigits(count: number): string {
-  return '10'.repeat(Math.ceil(count / 2)).slice(0, count);
 }
 
 /** Left-heading segments turn 180° and anchor at the end, so digits read left to right and still grow from `from`. */

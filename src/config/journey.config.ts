@@ -37,14 +37,6 @@ export const ROUTE = {
   endPadPx: 120,
 } as const;
 
-/** Visited segments: `1010…` in VT323. */
-export const BINARY = {
-  fontPx: 14,
-  /** Fixed advance per digit; `textLength` enforces it even with the fallback font. */
-  charPx: 7,
-  glow: 'drop-shadow(0 0 4px rgb(74 222 128 / 0.6))',
-} as const;
-
 /** Unvisited segments: dot, gap, dash, gap. */
 export const ROUTE_DASH = '2 6 8 6';
 

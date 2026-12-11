@@ -1,12 +1,6 @@
 import type { CSSProperties } from 'react';
-import { BINARY } from '@/config/journey.config';
 import { FALL, RABBIT_COLORS } from '@/config/rabbit.config';
 import type { RoutePoint } from '../route/route.types';
-
-export const BINARY_STYLE: CSSProperties = {
-  fontSize: BINARY.fontPx,
-  filter: BINARY.glow,
-};
 
 /** Same rabbit as the seam's. Margins put its feet (bottom centre) on the translated point. */
 export const ROUTE_RABBIT_STYLE: CSSProperties = {

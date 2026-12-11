@@ -22,11 +22,16 @@ describe('FooterNav', () => {
     render(<FooterNav />, { wrapper: MemoryRouter });
 
     expect(screen.getByRole('heading', { name: /follow the rabbit/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+    const sectionHrefs = screen
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'))
+      .filter((href) => href?.startsWith('/#'));
+    expect(sectionHrefs).toEqual([
       '/#home',
       '/#about',
       '/#journey',
       '/#stack-invaders',
+      '/#projects',
       '/#bullet-time',
       '/#choose-pill',
     ]);

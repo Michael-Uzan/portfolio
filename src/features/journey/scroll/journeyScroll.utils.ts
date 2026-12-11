@@ -1,5 +1,6 @@
 import { HANDOFF } from '@/config/handoff.config';
-import { BINARY, ROUTE } from '@/config/journey.config';
+import { BINARY } from '@/config/binary.config';
+import { ROUTE } from '@/config/journey.config';
 import { clamp } from '@/utils/math.utils';
 import type { JourneyRoute, RoutePoint, RouteSegment } from '../route/route.types';
 import { FACING } from './journeyScroll.consts';

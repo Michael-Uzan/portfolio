@@ -7,6 +7,12 @@ import { mockMatchMedia } from './matchMedia';
 // GSAP's ScrollTrigger calls matchMedia when it registers at import time, before any beforeEach runs.
 mockMatchMedia([REDUCED_MOTION_QUERY]);
 
+// jsdom has no pointer capture; vaul's Drawer calls it on pointerdown and throws an uncaught error.
+Element.prototype.setPointerCapture = () => undefined;
+Element.prototype.releasePointerCapture = () => undefined;
+// jsdom has no scrollIntoView; a project page's screenshot tiles scroll the hero into view.
+Element.prototype.scrollIntoView = () => undefined;
+
 // Default: reduced motion on, desktop off → static layout, no GSAP in jsdom.
 // jsdom has no scrollTo; React Router's ScrollRestoration calls it.
 // jsdom has no canvas either; returning null mirrors a browser without 2D support (and silences

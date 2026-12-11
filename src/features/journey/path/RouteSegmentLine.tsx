@@ -1,7 +1,8 @@
-import { BINARY, ROUTE_DASH } from '@/config/journey.config';
+import { BINARY, BINARY_STYLE } from '@/config/binary.config';
+import { ROUTE_DASH } from '@/config/journey.config';
 import type { RouteSegment } from '../route/route.types';
-import { binaryDigits, dashStart, segmentTextLayout } from '../route/route.utils';
-import { BINARY_STYLE } from './route.styles';
+import { binaryDigits } from '@/utils/binary.utils';
+import { dashStart, segmentTextLayout } from '../route/route.utils';
 
 interface RouteSegmentLineProps {
   segment: RouteSegment;

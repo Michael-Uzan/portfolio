@@ -14,12 +14,14 @@ export function useTypewriter(
   animate: boolean,
   /** Lines that appear whole or are typed slowly instead of the usual way. */
   lineModes?: LineModes,
+  /** Holds the current place (off screen) without showing every line the way `animate: false` does. */
+  paused = false,
 ): UseTypewriterResult {
   const [state, setState] = useState<TypewriterState>(INITIAL_STATE);
   const { charDelayMs, lineDelayMs, outputDelayMs, slowCharDelayMs, startDelayMs } = timing;
 
   useEffect(() => {
-    if (!animate) {
+    if (!animate || paused) {
       return undefined;
     }
     const step = nextStep(
@@ -44,6 +46,7 @@ export function useTypewriter(
     };
   }, [
     animate,
+    paused,
     lines,
     state,
     charDelayMs,

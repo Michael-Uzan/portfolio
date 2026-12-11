@@ -1,9 +1,10 @@
 import { HANDOFF } from '@/config/handoff.config';
-import { BINARY } from '@/config/journey.config';
+import { BINARY } from '@/config/binary.config';
+import { binaryDigits } from '@/utils/binary.utils';
 import { FALL } from '@/config/rabbit.config';
 import { scrambleAround } from '@/utils/decode.utils';
 import type { JourneyRoute, RouteSegment } from '../route/route.types';
-import { binaryDigits, dashStart } from '../route/route.utils';
+import { dashStart } from '../route/route.utils';
 import { DOM_STYLE, JOURNEY_SELECTORS, NO_STATION } from './journeyScroll.consts';
 import type { RabbitPose, TitleBand } from './journeyScroll.types';
 import {

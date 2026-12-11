@@ -3,6 +3,7 @@ import { ABOUT_FADE } from '@/config/about.config';
 import { BULLET_FADE } from '@/config/bulletTime.config';
 import { CHOOSE_FADE, CHOOSE_TITLE_SPLIT } from '@/config/choosePill.config';
 import { JOURNEY_FADE } from '@/config/journey.config';
+import { PROJECTS_FADE } from '@/config/projects.config';
 import { STACK_FADE } from '@/config/stackInvaders.config';
 import { EYEBROW_RABBIT, HEADING_PLACEMENT, RAIN_RABBIT } from '@/consts/rabbit.consts';
 import { SECTION_HEADINGS, SECTION_IDS } from '@/consts/sections.consts';
@@ -34,6 +35,14 @@ export const SECTION_SHELLS = {
     eyebrowRabbit: EYEBROW_RABBIT.hop,
     rainRabbit: RAIN_RABBIT.both,
     fade: STACK_FADE,
+  },
+  projects: {
+    sectionId: SECTION_IDS.projects,
+    heading: SECTION_HEADINGS.projects,
+    headingPlacement: HEADING_PLACEMENT.shell,
+    eyebrowRabbit: EYEBROW_RABBIT.hop,
+    rainRabbit: RAIN_RABBIT.both,
+    fade: PROJECTS_FADE,
   },
   journey: {
     sectionId: SECTION_IDS.journey,

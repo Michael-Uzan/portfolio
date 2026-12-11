@@ -3,7 +3,10 @@
 Personal portfolio of Michael Uzan, easy reading first and games last: a home hero (portrait, auto-typing terminal);
 a read-only "Who am I?" section (text and three cards, uncovered by decode rain; animations replay on each visit; the only control is the follow-rabbit button);
 "Decode my career path", a straight-line route down the page where the landed rabbit walks from station to station and the path it passed turns into binary;
-"Stack Invaders" (shoot bugs labeled with my stack to unlock it); "bullet time" (Neo photo, clusters of bullets
+"Stack Invaders" (shoot bugs labeled with my stack to unlock it); "Pick a program to load" (8 projects orbiting a
+spinning binary hub, typed by hand → built with AI; hover/focus opens a side card, a tap opens a bottom sheet, and
+"Open project" goes to `/projects/:slug`: a page with a demo video, terminal replay or screenshot hero (‹ › arrows step through it and the screenshot tiles; "Back to the video" only when the main view is a video or replay), count-up highlights, the stack,
+a feature list (each with its tech), the era panel, a flowing diagram, per-project detail blocks (lists, tables, code, facts) and a rain load-in; Back returns to the same scroll spot); "bullet time" (Neo photo, clusters of bullets
 you click to make a terminal print about me); and "Choose your channel" (red pill: email me from a draft; blue pill:
 share the site; picking one flashes and bursts the pill into code, then opens a card in its colour).
 Digital rain runs behind the whole page: dense in the home hero, a few faint streams down every section, and red on
@@ -11,8 +14,8 @@ the left / blue on the right behind the pills (a rain band).
 Down the rabbit hole: content sections share a `SectionShell` (heading with a tiny peek/hop/trail rabbit, scroll-out
 fade to black); black `RabbitSeam` gaps between them where the white rabbit falls, landing in the seam before Journey, where the route rabbit takes over;
 and small gray rabbits now and then in the section rain.
-A green glass footer closes the page: white-rabbit back-to-top, short section nav (smooth scroll), contact links, copy-email, repo link, typed sign-off.
-Single page, static, deployed on Vercel.
+A green glass footer closes the page: white-rabbit back-to-top, short section nav (smooth scroll; under Projects a list of project pages, AI first: a chevron disclosure on phones, always open on desktop), contact links, copy-email, repo link, typed sign-off.
+One home page plus a page per project, static, deployed on Vercel.
 
 ## Stack
 
@@ -27,7 +30,7 @@ src/
   app/          root layout, route error boundary
   routes/       route paths (consts), route table (config), router tests
   pages/        lazy-loaded pages
-  features/     feature folders (home/, about/, bulletTime/, stackInvaders/, journey/, choosePill/) — components, hooks, local types/utils
+  features/     feature folders (home/, about/, bulletTime/, stackInvaders/, projects/, journey/, choosePill/) — components, hooks, local types/utils
   components/   shared components; ui/ = shadcn primitives
   hooks/        shared hooks
   content/      site content + zod schemas

@@ -5,17 +5,20 @@ import { RAIN_DECODE } from '@/config/rainDecode.config';
 import { useWindowSize } from '@/hooks/useWindowSize';
 import { resizeCanvas } from '@/utils/canvas.utils';
 import { createSeededRandom } from '@/utils/random.utils';
+import { decodeTimingKey, decodeTweenVars } from './decodeTween';
 import { createDecodeColumns, drawDecode } from './rainDecode.utils';
 import type { RainDecodeOptions } from './RainDecode.types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Scrubs the decode cover with scroll: hidden as the section enters, clear by `end`.
+ * Scrubs the decode cover with scroll: hidden as the section enters, clear by `end`. With `durationS`
+ * it clears over time from mount instead (no ScrollTrigger).
  * The canvas fills the section, so it is its own trigger (the section ref isn't attached yet when this runs).
  */
-export function useRainDecode({ canvasRef, start, end }: RainDecodeOptions): void {
+export function useRainDecode({ canvasRef, ...timing }: RainDecodeOptions): void {
   const { width, height } = useWindowSize();
+  const timingKey = decodeTimingKey(timing);
 
   useGSAP(
     () => {
@@ -32,18 +35,8 @@ export function useRainDecode({ canvasRef, start, end }: RainDecodeOptions): voi
         drawDecode(ctx, size, columns, state.progress);
       };
       draw();
-      gsap.to(state, {
-        progress: 1,
-        ease: 'none',
-        onUpdate: draw,
-        scrollTrigger: {
-          trigger: canvas,
-          start: start,
-          end: end,
-          scrub: RAIN_DECODE.scrub,
-        },
-      });
+      gsap.to(state, decodeTweenVars(timing, canvas, draw));
     },
-    { scope: canvasRef, dependencies: [width, height, start, end], revertOnUpdate: true },
+    { scope: canvasRef, dependencies: [width, height, timingKey], revertOnUpdate: true },
   );
 }

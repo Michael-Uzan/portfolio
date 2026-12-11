@@ -1,4 +1,4 @@
-import { CountUp } from './CountUp';
+import { CountUp } from '@/components/CountUp';
 import { StableDecode } from './StableDecode';
 import { splitHighlights } from '@/utils/highlight.utils';
 import { percentValue } from './about.utils';
@@ -24,7 +24,7 @@ export const HighlightedText = ({ text, play }: HighlightedTextProps) => {
             {percent === null ? (
               <StableDecode text={segment.text} play={play} />
             ) : (
-              <CountUp target={percent} play={play} />
+              <CountUp target={percent} play={play} suffix="%" />
             )}
           </strong>
         );
