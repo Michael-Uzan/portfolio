@@ -1,10 +1,10 @@
-import { Fragment, useRef } from 'react';
+import { Fragment, Suspense, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { CONSTELLATION_LAYOUT } from '@/consts/projects.consts';
 import { projects } from '@/content/projects';
 import type { ConstellationLayout, Size } from '@/types/projects.types';
 import { CardPopover } from '../card/CardPopover';
-import { CardSheet } from '../card/CardSheet';
+import { LazyCardSheet } from '../card/LazyCardSheet';
 import { projectPath } from '@/routes/routes.utils';
 import { FROM_HOME_STATE, MOTION_STATE } from '../projects.consts';
 import type { MotionState, ProjectFocus } from '../projects.types';
@@ -36,6 +36,11 @@ export const Constellation = ({ layout, strip, focus, motion }: ConstellationPro
   useConstellationMotion({ scopeRef: rootRef, motion, focusedSlug: focus.focusedSlug });
   const focused = projects.find((project) => project.slug === focus.focusedSlug);
   const desktop = layout === CONSTELLATION_LAYOUT.desktop;
+  // Latches on the first phone card, so the sheet's code loads then and the sheet can slide away later.
+  const [sheetUsed, setSheetUsed] = useState(false);
+  if (!desktop && focused && !sheetUsed) {
+    setSheetUsed(true);
+  }
   const navigate = useNavigate();
   const enterProject = (slug: string) => {
     void navigate(projectPath(slug), { state: FROM_HOME_STATE });
@@ -79,15 +84,17 @@ export const Constellation = ({ layout, strip, focus, motion }: ConstellationPro
           </Fragment>
         );
       })}
-      {desktop ? null : (
-        <CardSheet
-          project={focused ?? null}
-          onClose={() => {
-            focus.close();
-          }}
-          onClosed={focus.refocus}
-        />
-      )}
+      {!desktop && sheetUsed ? (
+        <Suspense fallback={null}>
+          <LazyCardSheet
+            project={focused ?? null}
+            onClose={() => {
+              focus.close();
+            }}
+            onClosed={focus.refocus}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 };

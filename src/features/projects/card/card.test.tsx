@@ -27,9 +27,12 @@ function tile(name: string): HTMLElement {
   return screen.getByRole('button', { name: new RegExp(`^${name}`) });
 }
 
-/** A modal sheet hides the rest of the page from assistive tech: the other tiles drop out of the tree. */
-function expectModal(name: string): void {
-  expect(screen.getByRole('dialog', { name })).toBeVisible();
+/**
+ * A modal sheet hides the rest of the page from assistive tech: the other tiles drop out of the tree.
+ * Async because the sheet's code loads on the first tap.
+ */
+async function expectModal(name: string): Promise<void> {
+  expect(await screen.findByRole('dialog', { name })).toBeVisible();
   expect(screen.queryByRole('button', { name: /^Duck Shop/ })).not.toBeInTheDocument();
 }
 
@@ -89,14 +92,14 @@ describe('project card', () => {
     expect(document.body).toHaveFocus();
   });
 
-  it('narrow window with a mouse: hover never opens the modal sheet, a click does', () => {
+  it('narrow window with a mouse: hover never opens the modal sheet, a click does', async () => {
     vi.stubGlobal('innerWidth', PHONE_WIDTH);
     renderSection();
     fireEvent.pointerEnter(tile('HLID'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(tile('HLID'));
-    expectModal('HLID');
+    await expectModal('HLID');
   });
 
   it('phone: shows a bottom sheet dialog and returns focus on close', async () => {
@@ -104,7 +107,7 @@ describe('project card', () => {
     mockMatchMedia([]);
     renderSection();
     fireEvent.click(tile('HLID'));
-    expectModal('HLID');
+    await expectModal('HLID');
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -120,7 +123,7 @@ describe('project card', () => {
     renderSection();
     fireEvent.click(tile('HLID'));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(tile('HLID')).toHaveFocus();
   });

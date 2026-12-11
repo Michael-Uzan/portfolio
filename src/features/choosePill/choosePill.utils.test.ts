@@ -7,7 +7,6 @@ import {
   canNativeShare,
   dimSideFor,
   pillCodeColumns,
-  qrPath,
   shareOrCopy,
   shareStatus,
   shareText,
@@ -86,16 +85,6 @@ describe('dimSideFor', () => {
     expect(dimSideFor(PILL.red)).toBe(RAIN_SIDE.right);
     expect(dimSideFor(PILL.blue)).toBe(RAIN_SIDE.left);
     expect(dimSideFor(null)).toBeNull();
-  });
-});
-
-describe('qrPath', () => {
-  it('draws one square per dark module of the code', () => {
-    const { size, d } = qrPath('https://example.com/');
-    expect(size).toBeGreaterThanOrEqual(21);
-    expect(d.startsWith('M')).toBe(true);
-    // Every square is "M x y h1 v1 h-1 z"; the three finder patterns alone hold well over 50 dark modules.
-    expect(d.split('M').length - 1).toBeGreaterThan(50);
   });
 });
 

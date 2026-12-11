@@ -2,7 +2,8 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/"],
+      "isSinglePageApplication": true,
+      "url": ["http://localhost/", "http://localhost/projects/lazy-apply"],
       "numberOfRuns": 3
     },
     "assert": {
