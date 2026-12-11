@@ -59,6 +59,45 @@ describe('StationCard', () => {
   });
 });
 
+describe('station with a product', () => {
+  const station = journey.find((item) => item.product);
+  const product = station?.product;
+  if (!station || !product) {
+    throw new Error('journey content has no station with a product');
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('shows the product subtitle and its summary', () => {
+    render(<StationCard station={station} play={false} />);
+
+    expect(screen.getByText(station.summary)).toBeInTheDocument();
+    expect(screen.getByText(product.name, { exact: false })).toBeInTheDocument();
+    expect(screen.getByText(product.summary)).toBeInTheDocument();
+  });
+
+  it('reveals the product only after the summary is typed', () => {
+    vi.useFakeTimers();
+    render(<StationCard station={station} play />);
+
+    expect(screen.queryByText(product.name, { exact: false })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(TYPING.charMs * Array.from(station.summary).length);
+    });
+    expect(screen.getByText(product.name, { exact: false })).toBeInTheDocument();
+  });
+
+  it('announces the product too', () => {
+    const { container } = render(<StationAnnouncer station={station} />);
+    const region = container.querySelector('[aria-live]');
+
+    expect(region).toHaveTextContent(product.name);
+    expect(region).toHaveTextContent(product.summary);
+  });
+});
+
 describe('StationAnnouncer', () => {
   it('is an empty polite live region without a station', () => {
     const { container } = render(<StationAnnouncer station={undefined} />);

@@ -57,16 +57,11 @@ export const journey: JourneyStation[] = [
     org: 'Byond XR',
     summary:
       '3D e-commerce and virtual showrooms for enterprise clients like LEGO and Tilebar, from Figma to pixel-perfect responsive UI.',
-  },
-  {
-    id: 'imagine-spaces',
-    year: 2024,
-    endYear: 2025,
-    kind: 'role',
-    title: 'Full Stack Developer',
-    org: 'Imagine Spaces AI',
-    summary:
-      'AI image-generation platform with React, TypeScript, GraphQL, and microservices in an Nx monorepo.',
+    product: {
+      name: 'Imagine Spaces AI',
+      summary:
+        'AI image-generation platform with React, TypeScript, GraphQL, and microservices in an Nx monorepo.',
+    },
   },
   {
     id: 'leverate',

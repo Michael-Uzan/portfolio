@@ -12,7 +12,6 @@ export const STATION_LAYOUT = [
   { xRatio: 0.15, gapY: 240 },
   { xRatio: 0.25, gapY: 380 },
   { xRatio: 0.8, gapY: 200 },
-  { xRatio: 0.55, gapY: 160 },
   { xRatio: 0.45, gapY: 340 },
 ] as const satisfies readonly StationSlot[];
 

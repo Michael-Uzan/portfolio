@@ -10,6 +10,8 @@ export const journeyStationSchema = z.object({
   title: z.string().min(1),
   org: z.string().min(1),
   summary: z.string().min(1),
+  /** A product built there, shown under its own subtitle. */
+  product: z.object({ name: z.string().min(1), summary: z.string().min(1) }).optional(),
   link: z.url().optional(),
 });
 
