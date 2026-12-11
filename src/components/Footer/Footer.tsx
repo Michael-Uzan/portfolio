@@ -2,6 +2,7 @@ import { profile } from '@/content/profile';
 import { FooterContact } from './FooterContact';
 import { FooterLogo } from './FooterLogo';
 import { FooterNav } from './FooterNav';
+import { FooterQuote } from './FooterQuote';
 import { FooterSignOff } from './FooterSignOff';
 import { FooterSocial } from './FooterSocial';
 
@@ -18,6 +19,7 @@ export const Footer = () => {
               {profile.headline}
             </p>
           </div>
+          <FooterQuote />
           <FooterSocial />
         </div>
         <div className="min-w-0">

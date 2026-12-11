@@ -4,13 +4,7 @@ import { COPY_STATUS } from '@/consts/copy.consts';
 import { CONTACT_EMAIL, REPO_URL } from '@/consts/links.consts';
 import { useCopyStatus } from '@/hooks/useCopyStatus';
 import { cn } from '@/lib/utils';
-import {
-  COPY_MESSAGE,
-  FOOTER_LABELS,
-  FOOTER_SOURCE_LINK,
-  LINKEDIN_HANDLE,
-  LINKEDIN_HREF,
-} from './footer.consts';
+import { COPY_MESSAGE, FOOTER_LABELS, FOOTER_PROFILES, FOOTER_SOURCE_LINK } from './footer.consts';
 import { FOOTER_FOCUS_CLASS, FOOTER_LABEL_CLASS } from './footer.styles';
 
 export const FooterContact = () => {
@@ -57,20 +51,22 @@ export const FooterContact = () => {
           {COPY_MESSAGE[status]}
         </span>
       </div>
-      <div>
-        <h2 className={FOOTER_LABEL_CLASS}>{FOOTER_LABELS.linkedin}</h2>
-        <a
-          href={LINKEDIN_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            'mt-2 flex w-fit text-lg text-white transition-colors hover:text-matrix md:text-xl',
-            FOOTER_FOCUS_CLASS,
-          )}
-        >
-          {LINKEDIN_HANDLE}
-        </a>
-      </div>
+      {FOOTER_PROFILES.map((profileLink) => (
+        <div key={profileLink.label}>
+          <h2 className={FOOTER_LABEL_CLASS}>{profileLink.label}</h2>
+          <a
+            href={profileLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              'mt-2 flex w-fit text-lg text-white transition-colors hover:text-matrix md:text-xl',
+              FOOTER_FOCUS_CLASS,
+            )}
+          >
+            {profileLink.handle}
+          </a>
+        </div>
+      ))}
       <div>
         <h2 className={FOOTER_LABEL_CLASS}>{FOOTER_LABELS.source}</h2>
         <a

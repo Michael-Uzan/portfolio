@@ -27,16 +27,16 @@ Projects come first.
 
 ## What's inside
 
-| Section                    | What you see                                                      | What you do                                  |
-| -------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
-| **Home**                   | Portrait, name, an auto-typing terminal, dense rain               | Click _follow_ and the white rabbit jumps in |
-| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI  | Hover or tap one for its card, open its page |
-| **Who am I?**              | Short story and three cards, uncovered by falling code            | Read (animations replay on every visit)      |
-| **Decode my career path**  | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
-| **Stack Invaders**         | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
-| **Bullet time**            | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
-| **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                | Red: email me. Blue: share the site          |
-| **Footer**                 | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
+| Section                    | What you see                                                                        | What you do                                  |
+| -------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Home**                   | Portrait, name, an auto-typing terminal, dense rain                                 | Click _follow_ and the white rabbit jumps in |
+| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI                    | Hover or tap one for its card, open its page |
+| **Who am I?**              | Short story and three cards, uncovered by falling code                              | Read (animations replay on every visit)      |
+| **Decode my career path**  | A route down the page; the rabbit walks station to station                          | Scroll; the path behind it turns into binary |
+| **Stack Invaders**         | Bugs labeled with my stack                                                          | Shoot them to unlock the stack list          |
+| **Bullet time**            | A photo with clusters of frozen bullets                                             | Click a cluster, a terminal prints about me  |
+| **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                                  | Red: email me. Blue: share the site          |
+| **Footer**                 | Green glass: back-to-top rabbit, a bendable quote, section nav, contact, copy-email | Jump anywhere, or get in touch               |
 
 Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
 
