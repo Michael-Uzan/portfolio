@@ -20,6 +20,11 @@ Element.prototype.scrollIntoView = () => undefined;
 beforeEach(() => {
   mockMatchMedia([REDUCED_MOTION_QUERY]);
   vi.stubGlobal('scrollTo', vi.fn());
+  // The site is reachable unless a test says otherwise (useOnlineStatus probes with a HEAD request).
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(new Response(null, { status: 200 }))),
+  );
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
 });
 

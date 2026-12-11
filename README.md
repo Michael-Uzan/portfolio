@@ -27,16 +27,16 @@ Projects come first.
 
 ## What's inside
 
-| Section                    | What you see                                                                        | What you do                                  |
-| -------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Home**                   | Portrait, name, an auto-typing terminal, dense rain                                 | Click _follow_ and the white rabbit jumps in |
-| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI                    | Hover or tap one for its card, open its page |
-| **Who am I?**              | Short story and three cards, uncovered by falling code                              | Read (animations replay on every visit)      |
-| **Decode my career path**  | A route down the page; the rabbit walks station to station                          | Scroll; the path behind it turns into binary |
-| **Stack Invaders**         | Bugs labeled with my stack                                                          | Shoot them to unlock the stack list          |
-| **Bullet time**            | A photo with clusters of frozen bullets                                             | Click a cluster, a terminal prints about me  |
-| **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                                  | Red: email me. Blue: share the site          |
-| **Footer**                 | Green glass: back-to-top rabbit, a bendable quote, section nav, contact, copy-email | Jump anywhere, or get in touch               |
+| Section                    | What you see                                                                                       | What you do                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Home**                   | Portrait, name, an auto-typing terminal, dense rain                                                | Click _follow_ and the white rabbit jumps in |
+| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI                                   | Hover or tap one for its card, open its page |
+| **Who am I?**              | Short story and three cards, uncovered by falling code                                             | Read (animations replay on every visit)      |
+| **Decode my career path**  | A route down the page; the rabbit walks station to station                                         | Scroll; the path behind it turns into binary |
+| **Stack Invaders**         | Bugs labeled with my stack                                                                         | Shoot them to unlock the stack list          |
+| **Bullet time**            | A photo with clusters of frozen bullets                                                            | Click a cluster, a terminal prints about me  |
+| **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                                                 | Red: email me. Blue: share the site          |
+| **Footer**                 | Green glass: back-to-top rabbit, a bendable quote, section nav, contact, copy-email, offline badge | Jump anywhere, or get in touch               |
 
 Between sections the white rabbit falls through black gaps, and now and then a small gray rabbit hides in the rain.
 
@@ -52,6 +52,12 @@ Between sections the white rabbit falls through black gaps, and now and then a s
 - **The footer** quote decodes out of the rain and bends like a spoon on hover or tap. Its nav scrolls smoothly
   and lists the project pages, AI first (behind a chevron on phones). It ends with contact links, copy-email, the
   repo link and a typed sign-off.
+- **Offline and install:** after one visit the whole site works with no connection (pages, photos, both games).
+  The footer then shows `● cached · works offline` and, in browsers that offer it, an Install button. A red
+  `signal lost` line appears when the connection drops (the browser flag plus a tiny request to the site itself,
+  since the flag alone misses Wi-Fi without internet) and a green `reconnected` when it returns. The two demo videos
+  are never cached, so offline they show their poster and say they need a connection. A new version waits until
+  every tab is closed, then takes over on the next visit, with no prompt.
 
 </details>
 
@@ -64,6 +70,7 @@ Between sections the white rabbit falls through black gaps, and now and then a s
 | Motion  | GSAP + ScrollTrigger (`@gsap/react`) · Canvas 2D       |
 | Data    | zod 4 schemas for all site content                     |
 | Quality | Vitest + Testing Library · Playwright + axe · ESLint 9 |
+| Offline | vite-plugin-pwa (generated Workbox service worker)     |
 | Ship    | pnpm · Husky + lint-staged · Vercel                    |
 
 ## Quick start
@@ -104,6 +111,7 @@ flowchart TD
     layout --> page["HomePage (lazy)"]
     layout --> projectPage["ProjectPage (lazy)<br/>/projects/:slug"]
     layout --> footer["Footer"]
+    layout --> offline["ConnectionMessage<br/>offline notice"]
     page --> home["Home"]
     page --> projects["Projects"]
     page --> seam1(["RabbitSeam · fall"])
@@ -195,7 +203,7 @@ src/
   routes/       route paths, route table (home, /projects/:slug, 404)
   pages/        lazy-loaded pages
   features/     one folder per section: home, about, journey, stackInvaders, projects, bulletTime, choosePill
-  components/   shared pieces: MatrixRain, SectionShell, RabbitSeam, RainDecode, Footer, Terminal …
+  components/   shared pieces: MatrixRain, SectionShell, RabbitSeam, RainDecode, Footer, Pwa, Terminal …
     ui/         shadcn primitives
   content/      site text + zod schemas
   config/       behavior and tuning (fps, spacing, breakpoints)
