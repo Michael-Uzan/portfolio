@@ -65,7 +65,7 @@ export const HomeSection = () => {
           label="Message from the Matrix"
           className="w-full max-w-xl text-(length:--home-terminal) leading-tight md:text-2xl"
         />
-        <RabbitCue targetId={SECTION_IDS.about} className="z-10 mt-2 md:mt-6" />
+        <RabbitCue targetId={SECTION_IDS.projects} className="z-10 mt-2 md:mt-6" />
       </div>
       <div
         ref={veilRef}

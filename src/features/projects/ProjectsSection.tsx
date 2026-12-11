@@ -1,6 +1,8 @@
 import { useRef } from 'react';
+import { RainDecode } from '@/components/RainDecode';
 import { SectionShell } from '@/components/SectionShell';
 import { HOVER_QUERY } from '@/config/projects.config';
+import { SECTION_DECODE_SCROLL } from '@/config/rainDecode.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { CONSTELLATION_LAYOUT } from '@/consts/projects.consts';
 import { useInView } from '@/hooks/useInView';
@@ -20,7 +22,8 @@ export const ProjectsSection = () => {
   // mouse must not throw over the page, so there a click opens it.
   const hovers = useMediaQuery(HOVER_QUERY) && layout === CONSTELLATION_LAYOUT.desktop;
   const focus = useProjectFocus(hovers);
-  const motion = motionState(usePrefersReducedMotion(), useInView(sectionRef));
+  const reducedMotion = usePrefersReducedMotion();
+  const motion = motionState(reducedMotion, useInView(sectionRef));
 
   return (
     <SectionShell
@@ -33,6 +36,7 @@ export const ProjectsSection = () => {
         <Intro hovers={hovers} />
         <Constellation layout={layout} strip={strip} focus={focus} motion={motion} />
       </div>
+      {!reducedMotion ? <RainDecode {...SECTION_DECODE_SCROLL} className="z-10" /> : null}
     </SectionShell>
   );
 };

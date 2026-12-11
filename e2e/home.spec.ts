@@ -26,10 +26,10 @@ test.describe('home', () => {
       .getByRole('button', { name: /follow the white rabbit/i })
       .click();
 
-    // About can be taller than a phone screen, so check that its top arrives, not how much of it shows.
+    // Projects can be taller than a phone screen, so check that its top arrives, not how much of it shows.
     await expect
       .poll(() =>
-        page.locator(`#${SECTION_IDS.about}`).evaluate((el) => el.getBoundingClientRect().top),
+        page.locator(`#${SECTION_IDS.projects}`).evaluate((el) => el.getBoundingClientRect().top),
       )
       .toBeLessThan(2);
   });

@@ -7,14 +7,12 @@ const CHUNK_MS = 10_000;
 const MAX_CHUNKS = 12;
 
 test.describe('stack invaders', () => {
-  test('sits between the journey and projects, with rabbit seams', async ({ page }) => {
+  test('sits between the journey and bullet time, with rabbit seams', async ({ page }) => {
     await page.goto('/');
     const next = page.locator('#journey + [data-seam="fall"] + section');
     await expect(next).toHaveAttribute('id', 'stack-invaders');
     const after = page.locator('#stack-invaders + [data-seam="fall"] + section');
-    await expect(after).toHaveAttribute('id', 'projects');
-    const last = page.locator('#projects + [data-seam="fall"] + section');
-    await expect(last).toHaveAttribute('id', 'bullet-time');
+    await expect(after).toHaveAttribute('id', 'bullet-time');
   });
 
   test('the first click already fires a laser', async ({ page }) => {

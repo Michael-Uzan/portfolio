@@ -1,19 +1,38 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { REDUCED_MOTION_QUERY } from '@/config/breakpoints.config';
 import { PROJECT_STATUS } from '@/consts/projects.consts';
 import { projects } from '@/content/projects';
+import { mockMatchMedia } from '@/test/matchMedia';
 import { ProjectsSection } from './ProjectsSection';
 
-const renderSection = () => {
+const renderSection = () =>
   render(
     <MemoryRouter>
       <ProjectsSection />
     </MemoryRouter>,
   );
-};
 
 describe('ProjectsSection', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('is uncovered by the rain curtain', () => {
+    mockMatchMedia([]);
+    const { container } = renderSection();
+
+    expect(container.querySelector('[data-rain-decode]')).toBeInTheDocument();
+  });
+
+  it('has no rain curtain with reduced motion', () => {
+    mockMatchMedia([REDUCED_MOTION_QUERY]);
+    const { container } = renderSection();
+
+    expect(container.querySelector('[data-rain-decode]')).not.toBeInTheDocument();
+  });
+
   it('shows the section title as a level 2 heading', () => {
     renderSection();
     expect(

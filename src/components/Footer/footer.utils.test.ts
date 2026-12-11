@@ -22,10 +22,10 @@ describe('footer nav', () => {
   it('lists every section in page order with short labels', () => {
     expect(FOOTER_NAV.map((item) => item.sectionId)).toEqual([
       SECTION_IDS.home,
+      SECTION_IDS.projects,
       SECTION_IDS.about,
       SECTION_IDS.journey,
       SECTION_IDS.stackInvaders,
-      SECTION_IDS.projects,
       SECTION_IDS.bulletTime,
       SECTION_IDS.choosePill,
     ]);

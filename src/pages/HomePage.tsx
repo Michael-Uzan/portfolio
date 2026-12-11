@@ -17,13 +17,13 @@ export const HomePage = () => {
     <>
       <title>{`${profile.name} · ${profile.headline}`}</title>
       <HomeSection />
+      <ProjectsSection />
+      <RabbitSeam kind={SEAM_KIND.fall} />
       <AboutSection />
       <RabbitSeam kind={SEAM_KIND.land} />
       <JourneySection />
       <RabbitSeam kind={SEAM_KIND.fall} />
       <StackInvadersSection />
-      <RabbitSeam kind={SEAM_KIND.fall} />
-      <ProjectsSection />
       <RabbitSeam kind={SEAM_KIND.fall} />
       <BulletTimeSection />
       <RabbitSeam kind={SEAM_KIND.fall} />
