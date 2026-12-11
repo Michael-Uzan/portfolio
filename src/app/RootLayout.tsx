@@ -1,8 +1,12 @@
+import { useRef } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
 import { Footer } from '@/components/Footer';
 import { MatrixRain } from '@/components/MatrixRain';
+import { ConnectionMessage } from '@/components/Pwa';
 
 export const RootLayout = () => {
+  const footerRef = useRef<HTMLElement>(null);
+
   return (
     <>
       <a
@@ -15,7 +19,8 @@ export const RootLayout = () => {
       <main id="main">
         <Outlet />
       </main>
-      <Footer />
+      <Footer ref={footerRef} />
+      <ConnectionMessage footerRef={footerRef} />
       <ScrollRestoration />
     </>
   );
