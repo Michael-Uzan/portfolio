@@ -19,6 +19,7 @@ export const DetailCode = ({ block }: DetailCodeProps) => {
         {block.label}
       </p>
       <pre
+        role="region"
         aria-label={block.label}
         // Scroll box: keyboard users must reach it to scroll sideways (axe scrollable-region-focusable).
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex

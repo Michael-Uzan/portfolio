@@ -61,7 +61,7 @@ describe('project card', () => {
       tile('HLID').focus();
     });
     const dialog = screen.getByRole('dialog', { name: 'HLID' });
-    expect(within(dialog).getByRole('link', { name: /open project/i })).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /more details/i })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -142,11 +142,11 @@ describe('project card', () => {
     expect(screen.getByText(/junior \/ 12345678/)).toBeVisible();
   });
 
-  it('Open project links to the project page', () => {
+  it('More details links to the project page', () => {
     renderSection();
     fireEvent.click(tile('HLID'));
 
-    expect(screen.getByRole('link', { name: /open project/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /more details/i })).toHaveAttribute(
       'href',
       '/projects/hlid',
     );

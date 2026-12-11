@@ -16,7 +16,7 @@ export const DetailFacts = ({ block }: DetailFactsProps) => {
           <dt className="font-terminal text-lg tracking-wider text-white/60 uppercase">
             {item.label}
           </dt>
-          <dd className="self-center leading-snug text-white/85">{item.value}</dd>
+          <dd className="self-center leading-snug wrap-anywhere text-white/85">{item.value}</dd>
         </div>
       ))}
     </dl>

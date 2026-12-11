@@ -99,7 +99,7 @@ flowchart TD
     page --> bullet["Bullet time"]
     page --> seam5(["RabbitSeam · fall"])
     page --> pill["Choose a pill"]
-    projects -. "Open project" .-> projectPage
+    projects -. "More details" .-> projectPage
     about & journey & stack & projects & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
 ```
 

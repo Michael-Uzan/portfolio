@@ -24,10 +24,10 @@ describe('project features', () => {
     expect(projectsSchema.safeParse(broken).success).toBe(false);
   });
 
-  it('every feature names its tech', () => {
+  it('every feature ends "using …" with its tech', () => {
     projects.forEach((project) => {
       project.built.features.forEach((feature) => {
-        expect(feature.text, `${project.slug}: ${feature.name}`).toMatch(/\busing\b/i);
+        expect(feature.text, `${project.slug}: ${feature.name}`).toMatch(/\busing .+\.$/);
       });
     });
   });

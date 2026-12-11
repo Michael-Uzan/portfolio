@@ -33,7 +33,7 @@ export function neighbours(slug: string): ProjectNeighbours {
   };
 }
 
-/** True when the visitor reached the page through a card's "Open project" link in this session. */
+/** True when the visitor reached the page through a card's "More details" link in this session. */
 export function cameFromHome(state: unknown): boolean {
   return (
     typeof state === 'object' &&

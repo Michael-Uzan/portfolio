@@ -24,7 +24,7 @@ test.describe('projects', () => {
     await expect(section.locator('[data-project-tile]')).toHaveCount(TILE_COUNT);
 
     await section.locator('[data-project-tile="hlid"]').hover();
-    await page.getByRole('link', { name: /open project/i }).click();
+    await page.getByRole('link', { name: /more details/i }).click();
     await expect(page).toHaveURL(/\/projects\/hlid$/);
     await expect(page.getByRole('heading', { level: 1, name: 'HLID' })).toBeVisible();
 
