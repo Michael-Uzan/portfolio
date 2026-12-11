@@ -61,7 +61,8 @@ export const Spokes = ({ layout, strip, hub, focusedSlug }: SpokesProps) => {
                   focusedSlug !== null && focusedSlug !== project.slug ? FOCUS.dimOpacity : 1,
               }}
             >
-              <textPath {...{ [SPOKE_ATTR]: project.slug }} href={`#${id}`}>
+              {/* GSAP restores a missing attribute as "", which the browser logs as an error. */}
+              <textPath {...{ [SPOKE_ATTR]: project.slug }} href={`#${id}`} startOffset={0}>
                 {binaryDigits(Math.floor(length / BINARY.charPx) + flowPadDigits())}
               </textPath>
             </text>
