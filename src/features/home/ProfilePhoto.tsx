@@ -1,7 +1,7 @@
 import portrait320 from '@/assets/profile/portrait-320.webp';
 import portrait448 from '@/assets/profile/portrait-448.webp';
 import { profile } from '@/content/profile';
-import { PORTRAIT } from './home.config';
+import { PORTRAIT } from '@/config/home.config';
 
 // The brightness filter lives on the image only; on the ring it would wash the green out.
 export const ProfilePhoto = () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BULLET_FADE } from './bulletTime.config';
 import { SCROLL_FADE } from './scrollFade.config';
 import { STACK_FADE } from './stackInvaders.config';
-import { HOME_FADE } from '@/features/home/home.config';
+import { HOME_FADE } from '@/config/home.config';
 
 const SECTION_FADES = { HOME_FADE, BULLET_FADE, STACK_FADE };
 

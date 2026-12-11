@@ -8,7 +8,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useScrollFade } from '@/hooks/useScrollFade';
 import { HomeLinks } from './links/HomeLinks';
 import { ProfilePhoto } from './ProfilePhoto';
-import { HOME_FADE } from './home.config';
+import { HOME_FADE } from '@/config/home.config';
 import { HOME_FLUID_VARS } from './home.styles';
 
 export const HomeSection = () => {

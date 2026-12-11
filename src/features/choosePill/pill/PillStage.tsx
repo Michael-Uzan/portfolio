@@ -10,10 +10,10 @@ import {
   PILL_SPOTS,
 } from '@/config/choosePill.config';
 import { cn } from '@/lib/utils';
-import { PILL } from './choosePill.consts';
-import { PILL_TONE } from './choosePill.styles';
-import type { BurstShot, Pill } from './choosePill.types';
-import { PillBurst } from './PillBurst';
+import { PILL } from '../choosePill.consts';
+import { PILL_TONE } from '../choosePill.styles';
+import type { BurstShot, Pill } from '../choosePill.types';
+import { PillBurst } from '../burst/PillBurst';
 import { PillCapsule } from './PillCapsule';
 
 interface PillStageProps {

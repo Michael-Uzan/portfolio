@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { REDUCED_MOTION_QUERY } from '@/config/breakpoints.config';
 import { PROJECT_STATUS } from '@/consts/projects.consts';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import { mockMatchMedia } from '@/test/matchMedia';
 import { ProjectsSection } from './ProjectsSection';
 

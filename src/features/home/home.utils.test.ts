@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_FLUID } from './home.config';
+import { HOME_FLUID } from '@/config/home.config';
 import { HOME_FLUID_VARS } from './home.styles';
 import { fluidHeightSize } from './home.utils';
 

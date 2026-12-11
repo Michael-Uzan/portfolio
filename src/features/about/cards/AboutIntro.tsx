@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { HighlightedText } from './HighlightedText';
-import { useArrived } from './useArrived';
+import { HighlightedText } from '../text/HighlightedText';
+import { useArrived } from '../useArrived';
 
 interface AboutIntroProps {
   paragraphs: readonly string[];

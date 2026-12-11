@@ -1,4 +1,4 @@
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import type { Box } from '@/types/projects.types';
 import { HUB_TEXT } from '../projects.consts';
 import { boxStyle, hubTextStyle } from '../projects.styles';

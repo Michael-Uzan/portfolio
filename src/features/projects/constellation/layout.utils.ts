@@ -16,7 +16,7 @@ import {
   PROJECT_ERA,
   PROJECT_TILE_SIZE,
 } from '@/consts/projects.consts';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import { round } from '@/utils/math.utils';
 import type {
   Box,

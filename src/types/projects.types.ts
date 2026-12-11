@@ -4,7 +4,7 @@ import type {
   projectDetailSchema,
   projectHighlightSchema,
   projectSchema,
-} from '@/content/projects.schemas';
+} from '@/content/projects/projects.schemas';
 
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectHighlight = z.infer<typeof projectHighlightSchema>;

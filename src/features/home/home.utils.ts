@@ -1,5 +1,5 @@
 import { round } from '@/utils/math.utils';
-import { HOME_FLUID } from './home.config';
+import { HOME_FLUID } from '@/config/home.config';
 import type { FluidSize } from './home.types';
 
 /** CSS length that is `min` on short screens, `max` on tall ones, and linear in svh between. */

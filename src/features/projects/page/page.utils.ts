@@ -1,5 +1,5 @@
 import { HIGHLIGHT_KIND } from '@/consts/projects.consts';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import type { Project } from '@/types/projects.types';
 import { BACK_TO_MAIN_TEXT, FROM_HOME_STATE, HERO_MEDIA_ID, MAIN_MEDIA } from '../projects.consts';
 import type { MainMedia, ProjectNeighbours, ProjectShot, ShotStep } from '../projects.types';

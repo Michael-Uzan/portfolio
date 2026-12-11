@@ -138,7 +138,7 @@ components, so a section only wires things together.
 ```mermaid
 flowchart LR
     subgraph data ["What the site says"]
-        content["src/content/*.ts<br/>journey · stack · about · projects<br/>profile · terminal · bulletTime<br/>choosePill"]
+        content["src/content/*.ts + projects/<br/>journey · stack · about · projects<br/>profile · terminal · bulletTime<br/>choosePill"]
         consts["src/consts/<br/>links + email · section ids"]
     end
     subgraph rules ["How it behaves"]
@@ -227,7 +227,7 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 <details>
 <summary><b>More: projects, stack items, about, terminals, pills, rain</b></summary>
 
-**Project** (`src/content/projectData/<name>.ts`, listed in order in `projects.ts`): one per program in the constellation and one page each, oldest first. Its detail blocks sit next to it in `<name>.details.ts`.
+**Project** (`src/content/projects/projectData/<name>.ts`, listed in order in `src/content/projects/projects.ts`): one per program in the constellation and one page each, oldest first. Its detail blocks sit next to it in `<name>.details.ts`.
 Media lives in `src/assets/projects/<slug>/` (16:10 webp; demo clips are silent mp4) and is imported in
 `projects.images.ts`. The hero shows the video, else the replay, else the photo; the ‹ › arrows step through it
 and the screenshot tiles.
