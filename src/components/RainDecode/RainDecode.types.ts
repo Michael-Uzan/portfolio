@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 
-export interface DecodeScroll {
+interface DecodeScroll {
   /** ScrollTrigger positions of the section: where the curtain starts opening and where it is clear. */
   start: string;
   end: string;

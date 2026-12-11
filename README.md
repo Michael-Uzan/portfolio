@@ -65,6 +65,8 @@ pnpm dev
 | `pnpm dev`                     | Dev server                                                  |
 | `pnpm lint` / `pnpm typecheck` | ESLint (zero warnings) / TypeScript                         |
 | `pnpm test`                    | Vitest unit + component tests                               |
+| `pnpm test:coverage`           | Unit tests with a coverage report in `coverage/`            |
+| `pnpm knip`                    | Unused files, exports and dependencies                      |
 | `pnpm test:e2e`                | Playwright e2e + axe accessibility scan                     |
 | `pnpm test:mobile`             | Five-phone fit check, screenshots in `test-results/mobile/` |
 | `pnpm build`                   | Production build to `dist/`                                 |

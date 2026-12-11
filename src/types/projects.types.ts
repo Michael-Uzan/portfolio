@@ -2,18 +2,14 @@ import type { z } from 'zod';
 import type { CARD_SIDE, CONSTELLATION_LAYOUT, DETAIL_KIND } from '@/consts/projects.consts';
 import type {
   projectDetailSchema,
-  projectDiagramSchema,
-  projectFeatureSchema,
   projectHighlightSchema,
   projectSchema,
 } from '@/content/projects.schemas';
 
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectHighlight = z.infer<typeof projectHighlightSchema>;
-export type ProjectDiagram = z.infer<typeof projectDiagramSchema>;
-export type ProjectFeature = z.infer<typeof projectFeatureSchema>;
 export type ProjectDetail = z.infer<typeof projectDetailSchema>;
-export type DetailKind = (typeof DETAIL_KIND)[keyof typeof DETAIL_KIND];
+type DetailKind = (typeof DETAIL_KIND)[keyof typeof DETAIL_KIND];
 export type ProjectDetailOf<K extends DetailKind> = Extract<ProjectDetail, { kind: K }>;
 
 export type ConstellationLayout = (typeof CONSTELLATION_LAYOUT)[keyof typeof CONSTELLATION_LAYOUT];

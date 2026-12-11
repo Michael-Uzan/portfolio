@@ -37,7 +37,7 @@ export const projectHighlightSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal(HIGHLIGHT_KIND.shot), image, caption: text }),
 ]);
 
-export const projectDiagramSchema = z.object({
+const projectDiagramSchema = z.object({
   title: text,
   nodes: z
     .array(z.object({ icon: text, title: text, text, never: text.optional() }))
@@ -46,7 +46,7 @@ export const projectDiagramSchema = z.object({
 });
 
 /** One "What I built" feature: a short name, then what it does and the tech behind it. */
-export const projectFeatureSchema = z.object({ name: text, text });
+const projectFeatureSchema = z.object({ name: text, text });
 
 const detailHead = { title: text, intro: text.optional() };
 

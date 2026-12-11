@@ -1,7 +1,7 @@
 import { RAIN_DECODE } from '@/config/rainDecode.config';
 import type { DecodeTime, DecodeTiming } from './RainDecode.types';
 
-export function isTimedDecode(timing: DecodeTiming): timing is DecodeTime {
+function isTimedDecode(timing: DecodeTiming): timing is DecodeTime {
   return 'durationS' in timing;
 }
 

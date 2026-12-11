@@ -52,7 +52,7 @@ export interface ProjectNeighbours {
 
 export type LineTone = (typeof LINE_TONE)[keyof typeof LINE_TONE];
 
-export type LoadPhase = (typeof LOAD_PHASE)[keyof typeof LOAD_PHASE];
+type LoadPhase = (typeof LOAD_PHASE)[keyof typeof LOAD_PHASE];
 
 export interface LoadIn {
   phase: LoadPhase;

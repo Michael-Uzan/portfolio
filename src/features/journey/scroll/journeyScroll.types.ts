@@ -1,6 +1,6 @@
 import type { FACING } from './journeyScroll.consts';
 
-export type Facing = (typeof FACING)[keyof typeof FACING];
+type Facing = (typeof FACING)[keyof typeof FACING];
 
 /** A spot on the route at a given y, with how far along its segment it is. */
 export interface RoutePosition {
