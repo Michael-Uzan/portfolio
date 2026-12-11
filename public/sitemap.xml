@@ -2,5 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://michael-uzan-dev.vercel.app/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/duck-shop</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/trello-clone</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/memory-game</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/aws-todo</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/pokedex</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/portfolio</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/lazy-apply</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-uzan-dev.vercel.app/projects/hlid</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
