@@ -1,0 +1,34 @@
+/* Side hops are lifted so the rabbit never covers eyebrow letters. */
+.eyebrow-choose[data-state='hidden'] {
+  opacity: 0;
+}
+.eyebrow-choose[data-state='play'] {
+  animation: eyebrow-choose var(--eyebrow-choose-ms) ease-in-out both;
+}
+@keyframes eyebrow-choose {
+  0% {
+    transform: translate(0, 0) scaleX(1);
+    color: var(--eyebrow-gray);
+  }
+  10% {
+    transform: translate(0, var(--eyebrow-choose-lift)) scaleX(-1);
+  }
+  22%,
+  38% {
+    transform: translate(calc(var(--eyebrow-choose-hop) * -1), var(--eyebrow-choose-lift))
+      scaleX(-1);
+    color: var(--color-pill-red);
+  }
+  48% {
+    transform: translate(0, calc(var(--eyebrow-choose-lift) * 1.6)) scaleX(1);
+  }
+  60%,
+  76% {
+    transform: translate(var(--eyebrow-choose-hop), var(--eyebrow-choose-lift)) scaleX(1);
+    color: var(--color-pill-blue);
+  }
+  100% {
+    transform: translate(0, 0) scaleX(1);
+    color: var(--eyebrow-gray);
+  }
+}

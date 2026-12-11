@@ -1,0 +1,113 @@
+/* Bug crawls in (to 45%), beam fires (50%), bug bursts (60%). Extras take no layout width. */
+.eyebrow-zap {
+  position: relative;
+  flex: none;
+}
+.eyebrow-zap[data-state='hidden'] {
+  opacity: 0;
+}
+.eyebrow-zap-bug,
+.eyebrow-zap-beam,
+.eyebrow-zap-bit {
+  position: absolute;
+  opacity: 0;
+}
+.eyebrow-zap-bug {
+  top: 3px;
+  left: calc(100% + var(--eyebrow-zap-reach));
+  width: 10px;
+  height: 10px;
+  color: var(--color-matrix);
+}
+.eyebrow-zap-beam {
+  top: 7px;
+  left: 100%;
+  width: var(--eyebrow-zap-reach);
+  height: 2px;
+  background: var(--color-matrix);
+  box-shadow: 0 0 6px var(--color-matrix);
+  transform-origin: left;
+}
+.eyebrow-zap-bit {
+  top: 7px;
+  left: calc(100% + var(--eyebrow-zap-reach) + 4px);
+  width: 3px;
+  height: 3px;
+  background: var(--color-matrix);
+}
+[data-state='play'] > .eyebrow-zap-rabbit {
+  animation: eyebrow-zap-recoil var(--eyebrow-zap-ms) ease-out both;
+}
+[data-state='play'] > .eyebrow-zap-bug {
+  animation: eyebrow-zap-bug var(--eyebrow-zap-ms) linear both;
+}
+[data-state='play'] > .eyebrow-zap-beam {
+  animation: eyebrow-zap-beam var(--eyebrow-zap-ms) linear both;
+}
+[data-state='play'] > .eyebrow-zap-bit {
+  animation: eyebrow-zap-bit var(--eyebrow-zap-ms) ease-out both;
+}
+@keyframes eyebrow-zap-recoil {
+  0%,
+  50%,
+  68%,
+  100% {
+    transform: translateX(0);
+  }
+  56% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes eyebrow-zap-bug {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  8% {
+    opacity: 1;
+  }
+  45%,
+  59% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes eyebrow-zap-beam {
+  0%,
+  49% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  56%,
+  62% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes eyebrow-zap-bit {
+  0%,
+  59% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bit-x), var(--bit-y));
+  }
+}

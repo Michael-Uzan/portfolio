@@ -1,6 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { EYEBROW_TRAIL_BITS } from '@/config/rabbit.config';
+import {
+  EYEBROW_DECODE_GLYPHS,
+  EYEBROW_TRAIL_BITS,
+  EYEBROW_ZAP_BITS,
+} from '@/config/rabbit.config';
 import { EYEBROW_RABBIT, EYEBROW_STATE } from '@/consts/rabbit.consts';
 import { mockMatchMedia } from '@/test/matchMedia';
 import { SectionHeading } from './SectionHeading';
@@ -62,6 +66,21 @@ describe('SectionHeading', () => {
 
     expect(bits).toHaveLength(EYEBROW_TRAIL_BITS.length);
     expect(bits[0]?.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('decode rabbit flickers through each configured glyph', () => {
+    const { container } = render(<SectionHeading {...HEADING} rabbit={EYEBROW_RABBIT.decode} />);
+    const glyphs = container.querySelectorAll('.eyebrow-decode-glyph');
+
+    expect(glyphs).toHaveLength(EYEBROW_DECODE_GLYPHS.length);
+    expect(glyphs[0]?.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('zap rabbit has a bug to shoot and one bit per burst direction', () => {
+    const { container } = render(<SectionHeading {...HEADING} rabbit={EYEBROW_RABBIT.zap} />);
+
+    expect(container.querySelector('.eyebrow-zap-bug')).not.toBeNull();
+    expect(container.querySelectorAll('.eyebrow-zap-bit')).toHaveLength(EYEBROW_ZAP_BITS.length);
   });
 
   describe('with motion', () => {

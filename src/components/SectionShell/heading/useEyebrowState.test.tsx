@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EYEBROW_RABBIT_TUNING } from '@/config/rabbit.config';
 import { EYEBROW_RABBIT, EYEBROW_STATE } from '@/consts/rabbit.consts';
 import { mockMatchMedia } from '@/test/matchMedia';
+import { EyebrowDecode } from './EyebrowDecode';
 import { EyebrowPeek } from './EyebrowPeek';
 
 interface FakeObserver {
@@ -42,6 +43,19 @@ describe('useEyebrowState', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it('decode waits until the eyebrow is high up, clear of the About rain curtain', () => {
+    const { container } = render(<EyebrowDecode />);
+    const state = () =>
+      container.querySelector('[data-eyebrow-rabbit]')?.getAttribute('data-state');
+
+    // On screen, but still low enough for the curtain to cover it.
+    fire(undefined, true);
+    expect(state()).toBe(EYEBROW_STATE.hidden);
+
+    fire('0px 0px -70% 0px', true);
+    expect(state()).toBe(EYEBROW_STATE.play);
   });
 
   it('plays on entering the zone, hides once off screen, and plays again on re-entry', () => {
