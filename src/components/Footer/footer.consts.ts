@@ -2,7 +2,7 @@ import { SOCIAL_LINKS } from '@/consts/links.consts';
 import { aiProjects, handProjects } from '@/content/projects';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import type { FooterNavItem } from './footer.types';
-import { linkedinHandle } from './footer.utils';
+import { githubHandle, linkedinHandle } from './footer.utils';
 
 export const FOOTER_NAV_HEADING = 'Follow the rabbit';
 export const FOOTER_NAV_HEADING_ID = 'footer-nav-title';
@@ -33,9 +33,17 @@ export const FOOTER_SIGN_OFF = '> thank u for visiting... hope u escaped the mat
 /** Stable array for the typewriter (it re-runs when its `lines` change). */
 export const FOOTER_SIGN_OFF_LINES = [FOOTER_SIGN_OFF] as const;
 
+/** Pairs of sentences: a pair shares a row where it fits, and a sentence never breaks in two. */
+export const FOOTER_QUOTE_ROWS = [
+  ['There is no spoon.', 'There is a spec.'],
+  ['Follow the rabbit.', 'Ship the feature...'],
+] as const;
+export const FOOTER_QUOTE_SENTENCES = FOOTER_QUOTE_ROWS.flat();
+
 export const FOOTER_LABELS = {
   email: 'Email',
   linkedin: 'LinkedIn',
+  github: 'GitHub',
   source: 'Matrix source',
   copyEmail: 'Copy email',
   backToTop: 'back to top',
@@ -48,6 +56,11 @@ export const COPY_MESSAGE = {
   failed: '> copy failed',
 } as const;
 
-export const LINKEDIN_HREF = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn')?.href ?? '';
+const LINKEDIN_HREF = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn')?.href ?? '';
+const GITHUB_HREF = SOCIAL_LINKS.find((link) => link.label === 'GitHub')?.href ?? '';
 
-export const LINKEDIN_HANDLE = linkedinHandle(LINKEDIN_HREF);
+/** Profiles listed under the email, each shown as its handle. */
+export const FOOTER_PROFILES = [
+  { label: FOOTER_LABELS.linkedin, href: LINKEDIN_HREF, handle: linkedinHandle(LINKEDIN_HREF) },
+  { label: FOOTER_LABELS.github, href: GITHUB_HREF, handle: githubHandle(GITHUB_HREF) },
+] as const;

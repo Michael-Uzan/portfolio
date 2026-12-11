@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONTACT_EMAIL, REPO_URL } from '@/consts/links.consts';
 import { COPY } from '@/config/copy.config';
-import { LINKEDIN_HREF } from './footer.consts';
+import { SOCIAL_LINKS } from '@/consts/links.consts';
 import { FooterContact } from './FooterContact';
 
 const MARGIN_MS = 100;
@@ -41,9 +41,21 @@ describe('FooterContact', () => {
       `mailto:${CONTACT_EMAIL}`,
     );
     const linkedin = screen.getByRole('link', { name: 'in/michael-uzan-dev' });
-    expect(linkedin).toHaveAttribute('href', LINKEDIN_HREF);
+    expect(linkedin).toHaveAttribute(
+      'href',
+      SOCIAL_LINKS.find((link) => link.label === 'LinkedIn')?.href,
+    );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('shows the GitHub profile as a link', () => {
+    render(<FooterContact />);
+
+    const github = screen.getByRole('link', { name: 'github.com/Michael-Uzan' });
+    expect(github).toHaveAttribute('href', 'https://github.com/Michael-Uzan');
+    expect(github).toHaveAttribute('target', '_blank');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('links to the repo of this site', () => {
