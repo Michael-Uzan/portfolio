@@ -1,10 +1,7 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { useGSAP } from '@/lib/gsap';
 import { useEffect, useRef, type RefObject } from 'react';
 import type { GroupSpec } from '@/types/bulletTime.types';
 import { createGroupTweens } from './useBulletDrift.utils';
-
-gsap.registerPlugin(useGSAP);
 
 interface UseBulletDriftOptions {
   scopeRef: RefObject<HTMLElement | null>;

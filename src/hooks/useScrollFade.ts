@@ -1,10 +1,7 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, useGSAP } from '@/lib/gsap';
+import '@/lib/scrollTrigger';
 import { applyScrollFade, collectElements } from './useScrollFade.utils';
 import type { ScrollFadeOptions } from './useScrollFade.types';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Scrubs a section into black as it scrolls away: content fades and blurs while a black veil covers it. */
 export function useScrollFade({

@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+import { gsap } from '@/lib/gsap';
 import { BULLET_TIME } from '@/config/bulletTime.config';
 import type { GroupSpec } from '@/types/bulletTime.types';
 

@@ -32,6 +32,8 @@
 ## Motion
 
 - GSAP only through `useGSAP` with `scope` and `revertOnUpdate` when inputs change.
+- Import GSAP from `@/lib/gsap`; a file using `ScrollTrigger` or a `scrollTrigger:` option also imports `@/lib/scrollTrigger`
+  (separate so it stays out of the entry chunk).
 - Respect `usePrefersReducedMotion()`: no scroll pinning or animation; show a static result.
 - Canvas / rAF loops pause when the tab is hidden or the element is off-screen.
 - A child's `useGSAP` runs before the parent's refs attach: trigger on the child's own element, not a ref passed down.

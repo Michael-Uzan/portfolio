@@ -1,10 +1,7 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, useGSAP } from '@/lib/gsap';
+import '@/lib/scrollTrigger';
 import { BULLET_REVEAL } from '@/config/bulletTime.config';
 import type { BulletRevealOptions } from './useBulletReveal.types';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Fades the bullet field and heading in as Neo decodes, fully shown once the section reaches the top; hidden bullets can't be clicked. */
 export function useBulletReveal({

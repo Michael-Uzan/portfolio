@@ -1,5 +1,4 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { useGSAP } from '@/lib/gsap';
 import { useMemo, useRef } from 'react';
 import { PILL_BURST } from '@/config/choosePill.config';
 import { cn } from '@/lib/utils';
@@ -7,8 +6,6 @@ import { createSeededRandom } from '@/utils/random.utils';
 import { PILL_TONE } from './choosePill.styles';
 import type { Pill } from './choosePill.types';
 import { createBurstTimeline, planBurst } from './pillBurst.utils';
-
-gsap.registerPlugin(useGSAP);
 
 interface PillBurstProps {
   pill: Pill;

@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+import { gsap } from '@/lib/gsap';
 import { BINARY } from '@/config/binary.config';
 import { SPOKE } from '@/config/projects.config';
 

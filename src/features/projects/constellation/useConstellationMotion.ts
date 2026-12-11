@@ -1,11 +1,8 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { useGSAP } from '@/lib/gsap';
 import { useEffect, useRef, type RefObject } from 'react';
 import { MOTION_STATE, SPOKE_ATTR } from '../projects.consts';
 import type { MotionState } from '../projects.types';
 import { createFlowTween, flowTimeScale } from './useConstellationMotion.utils';
-
-gsap.registerPlugin(useGSAP);
 
 interface UseConstellationMotionOptions {
   /** Holds the spokes; each flowing glyph line is `[data-spoke="<slug>"]`. */

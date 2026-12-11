@@ -1,12 +1,9 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { useGSAP } from '@/lib/gsap';
 import { useEffect, useRef, type RefObject } from 'react';
 import { PILL_SPOTS, PILL_SWAY } from '@/config/choosePill.config';
 import { PILL } from './choosePill.consts';
 import type { Pill } from './choosePill.types';
 import { createSwayTween } from './usePillSway.utils';
-
-gsap.registerPlugin(useGSAP);
 
 interface UsePillSwayOptions {
   /** Holds the pills; each swaying element is `[data-pill-sway="red|blue"]`. */
