@@ -85,6 +85,11 @@ export const lazyApply: Project = {
   eraPanel: {
     kind: ERA_PANEL_KIND.ai,
     text: 'I designed the whole system first, on one board: the data shapes, the indexing and check pipelines, the CV agent, even the cache keys. Claude Code built it phase by phase from that design, and 800+ tests hold it to my rules.',
+    bullets: [
+      'RAG end to end: splitting evidence into blocks, embedding them, searching a vector database.',
+      'Writing prompts that return structured answers I can check.',
+      'Designing a deterministic AI flow: the model judges and writes, code decides and verifies.',
+    ],
   },
   details: lazyApplyDetails,
   /** Real runs on the committed sample candidate, from the repo's README. */

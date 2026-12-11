@@ -4,7 +4,7 @@ Personal portfolio of Michael Uzan, projects first: a home hero (portrait, auto-
 "Pick a program to load" (8 projects orbiting a
 spinning binary hub, typed by hand → built with AI; hover/focus opens a side card, a tap opens a bottom sheet, and
 "More details" goes to `/projects/:slug`: a page with a demo video, terminal replay or screenshot hero (‹ › arrows step through it and the screenshot tiles; "Back to the video" only when the main view is a video or replay), count-up highlights, the stack,
-a feature list (each with its tech), the era panel, a flowing diagram, per-project detail blocks (lists, tables, code, facts) and a rain load-in; Back returns to the same scroll spot); a read-only "Who am I?" section (text and three cards, uncovered by decode rain like the projects; animations replay on each visit; the only control is the follow-rabbit button);
+a feature list (each with its tech), the era panel, a flowing diagram, per-project detail blocks (lists, tables, code, facts, pictures) and a rain load-in; Back returns to the same scroll spot); a read-only "Who am I?" section (text and three cards, uncovered by decode rain like the projects; animations replay on each visit; the only control is the follow-rabbit button);
 "Decode my career path", a straight-line route down the page where the landed rabbit walks from station to station and the path it passed turns into binary;
 "Stack Invaders" (shoot bugs labeled with my stack to unlock it); "bullet time" (Neo photo, clusters of bullets
 you click to make a terminal print about me); and "Choose your channel" (red pill: email me from a draft; blue pill:

@@ -89,4 +89,18 @@ describe('DetailBlocks', () => {
     expect(screen.getByText('Auth').tagName).toBe('DT');
     expect(screen.getByText('Cognito').tagName).toBe('DD');
   });
+
+  it('links a picture to its full size', () => {
+    const picture: ProjectDetail = {
+      kind: DETAIL_KIND.image,
+      title: 'My first design',
+      image: '/design.webp',
+      alt: 'A hand-drawn flow chart',
+    };
+    render(<DetailBlocks details={[picture]} />);
+    const link = screen.getByRole('link', { name: /A hand-drawn flow chart/ });
+    expect(link).toHaveAttribute('href', '/design.webp');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('img', { name: 'A hand-drawn flow chart' })).toBeInTheDocument();
+  });
 });

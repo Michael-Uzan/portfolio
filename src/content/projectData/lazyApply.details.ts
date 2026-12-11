@@ -20,9 +20,9 @@ export const lazyApplyDetails: ProjectDetail[] = [
     intro: 'Then a pure function, not the model, decides:',
     columns: ['Coverage', 'Score', 'Verdict', 'What happens'],
     rows: [
-      ['< 60%', '—', 'SKIP', 'No CV. You get the gap list'],
+      ['< 60%', 'any', 'SKIP', 'No CV. You get the gap list'],
       ['≥ 80%', '≥ 70', 'GENERATE', 'The CV is written'],
-      ['anything else', '—', 'BORDERLINE', 'You decide'],
+      ['anything else', 'any', 'BORDERLINE', 'You decide'],
     ],
     note: 'Coverage counts must-haves only. Score is 80% must-haves, 20% nice-to-haves. The thresholds live in config.py, never inside a prompt.',
   },
@@ -49,6 +49,23 @@ export const lazyApplyDetails: ProjectDetail[] = [
       ['Coverage', 'Every must-have the verdict counted is on the page'],
       ['Pages', 'Exactly one. Hobbies go first, then up to 5 weakest bullets'],
     ],
+  },
+  {
+    kind: DETAIL_KIND.code,
+    title: 'Never pay twice',
+    intro:
+      'From my design: the same work is never sent to the model twice. Written bullets are cached under a hash of everything that could change them.',
+    label: 'cache key',
+    code: `position_key = sha256(
+  position_id,
+  # case and filler words ignored
+  requirements,
+  # edit a story, redo only its bullets
+  evidence_hashes,
+  model_id,
+  prompt_version,
+)
+# same key → cached, no model call`,
   },
   {
     kind: DETAIL_KIND.facts,

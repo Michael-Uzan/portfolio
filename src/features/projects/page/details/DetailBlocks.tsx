@@ -4,6 +4,7 @@ import type { ProjectDetail } from '@/types/projects.types';
 import { DetailCode } from './DetailCode';
 import { DetailFacts } from './DetailFacts';
 import { DetailHead } from './DetailHead';
+import { DetailImage } from './DetailImage';
 import { DetailList } from './DetailList';
 import { DetailTable } from './DetailTable';
 import { DETAIL_WIDE } from './details.styles';
@@ -22,16 +23,18 @@ const DetailBody = ({ block }: { block: ProjectDetail }) => {
       return <DetailCode block={block} />;
     case DETAIL_KIND.facts:
       return <DetailFacts block={block} />;
+    case DETAIL_KIND.image:
+      return <DetailImage block={block} />;
   }
 };
 
-/** The page's technical blocks: lists and facts share a row on desktop; code and tables take it whole. */
+/** The page's technical blocks: lists and facts share a row on desktop; code, tables and pictures take it whole. */
 export const DetailBlocks = ({ details }: DetailBlocksProps) => {
   return (
     <div className="grid min-w-0 gap-10 md:grid-cols-2 md:gap-x-7 md:gap-y-12">
       {details.map((block, index) => {
         const id = `detail-${String(index)}`;
-        const wide = block.kind === DETAIL_KIND.code || block.kind === DETAIL_KIND.table;
+        const wide = block.kind !== DETAIL_KIND.list && block.kind !== DETAIL_KIND.facts;
 
         return (
           <section

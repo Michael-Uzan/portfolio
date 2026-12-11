@@ -79,6 +79,7 @@ export const trelloClone: Project = {
     bullets: [
       'Sharing one codebase with a teammate and merging every day.',
       'Optimistic updates: the board changes first, the server catches up.',
+      'Keeping everyone in sync live, with one socket room per board.',
     ],
   },
   details: trelloCloneDetails,

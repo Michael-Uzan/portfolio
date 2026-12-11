@@ -28,7 +28,8 @@ interface HeroProps {
 
 /** Name, chips, pitch and links on the left; the main media and its thumbnails on the right. */
 export const Hero = ({ project, shot, onShowMain, onStep }: HeroProps) => {
-  const team = project.team === PROJECT_TEAM.team ? PAGE_TEXT.team : PAGE_TEXT.solo;
+  const chips =
+    project.team === PROJECT_TEAM.team ? [project.kind, PAGE_TEXT.team] : [project.kind];
   const retired = project.status === PROJECT_STATUS.retired;
   const backText = backToMainText(project, shot);
 
@@ -43,7 +44,7 @@ export const Hero = ({ project, shot, onShowMain, onStep }: HeroProps) => {
           {project.name}
         </h1>
         <div className="mt-4 flex flex-col gap-2">
-          <ProjectChips project={project} extra={[project.kind, team]} />
+          <ProjectChips project={project} extra={chips} />
           <ProjectStatus project={project} className="text-sm" />
         </div>
         <p className="mt-4 text-lg leading-relaxed text-white/90">{project.pitch}</p>

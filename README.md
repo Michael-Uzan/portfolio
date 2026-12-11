@@ -241,8 +241,8 @@ and the screenshot tiles.
 | `highlights`                      | 4 × stat \| screenshot                   | stats count up; screenshots swap the hero |
 | `replay`                          | terminal lines                           | typed in the hero instead of a photo      |
 | `built`                           | 4–8 features (`name`, `text`)            | each text ends "using …" with its tech    |
-| `diagram` · `eraPanel`            | 2–4 nodes · AI text or bullets           | the page story                            |
-| `details`                         | ≤ 6 × list \| table \| code \| facts     | per-project tech; every page has ≥ 2      |
+| `diagram` · `eraPanel`            | 2–4 nodes · 3 lessons (AI: + text)       | the page story                            |
+| `details`                         | ≤ 7 × list, table, code, facts, image    | per-project tech; every page has ≥ 2      |
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
 

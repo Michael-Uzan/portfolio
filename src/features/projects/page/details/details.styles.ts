@@ -13,3 +13,7 @@ export const DETAIL_MARKER = 'text-matrix';
 
 /** Wide blocks take both columns on desktop. */
 export const DETAIL_WIDE = 'md:col-span-2';
+
+/** A linked picture: the frame lights up on hover and keyboard focus. */
+export const DETAIL_LINK =
+  'block overflow-hidden outline-none hover:border-matrix focus-visible:ring-2 focus-visible:ring-matrix focus-visible:ring-offset-2 focus-visible:ring-offset-black';
