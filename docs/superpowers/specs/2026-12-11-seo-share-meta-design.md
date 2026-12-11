@@ -29,7 +29,7 @@ The share card and the head tags should present Michael as an AI engineer, look 
 - **`og:description` / `twitter:description`** (~90): `6+ years of production software, multi-agent systems and LLM-powered automation. Explore my projects.` ("6+" is the lower bound, so it never goes false.)
 - **Image:** new `public/og-image-v2.jpg` (new name so WhatsApp's cache refreshes), under ~150 KB. Old file removed.
 - **Added tags:** `og:site_name`, `og:locale`, `og:image:alt`, `og:image:type`, `twitter:title`, `twitter:description`, `twitter:image`, `twitter:image:alt`, `author`, `robots`, JSON-LD `Person` (name, jobTitle, url, sameAs from `SOCIAL_LINKS`).
-- **Favicons** (added later, user picked the mixed option): tab icon is "MU" in Bebas Neue with the font embedded in `favicon.svg` (same look on every machine) plus `favicon.ico` (16/32/48); the iPhone home-screen icon `apple-touch-icon.png` (180px, full-bleed) is the white Lucide rabbit. Linked in `index.html`, covered by `favicon.test.ts`.
+- **Favicons** (added later, user picked the mixed option): tab icon is "MU" in Bebas Neue, drawn as outline paths in `favicon.svg` (no font or text: an embedded font decodes late and Chrome drew a black square) plus `favicon.ico` (16/32/48); the iPhone home-screen icon `apple-touch-icon.png` (180px, full-bleed) is the white Lucide rabbit. Linked in `index.html`, covered by `favicon.test.ts`.
 - **`sitemap.xml`:** add the project pages and `lastmod`.
 - Keep the head tags in sync with `profile.ts` through a test that reads `index.html` and checks the title and description lengths and that the image exists.
 

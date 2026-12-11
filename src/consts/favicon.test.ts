@@ -24,11 +24,12 @@ function linkHref(selector: string): string {
 }
 
 describe('favicons', () => {
-  it('links an svg icon that carries its own font', () => {
+  it('links an svg icon drawn with paths, no font or text', () => {
     const svg = publicFile(linkHref('link[rel="icon"][type="image/svg+xml"]')).toString('utf8');
 
-    expect(svg).toContain('data:font/woff2');
-    expect(svg).not.toContain('Arial');
+    expect(svg).toContain('<path');
+    expect(svg).not.toContain('<text');
+    expect(svg).not.toContain('font-face');
   });
 
   it('links an ico with the 16, 32 and 48 px sizes', () => {
