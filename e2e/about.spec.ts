@@ -2,26 +2,11 @@ import { expect, test, type Page } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference' });
 
-function topOf(page: Page, selector: string) {
-  return page.locator(selector).evaluate((element) => element.getBoundingClientRect().top);
-}
-
 function scrollToTopOf(page: Page, selector: string) {
   return page.locator(selector).evaluate((element) => {
     element.scrollIntoView({ behavior: 'instant' });
   });
 }
-
-test('the About rabbit scrolls to Journey', async ({ page }) => {
-  await page.goto('/');
-  await scrollToTopOf(page, '#about');
-  await page
-    .locator('#about')
-    .getByRole('button', { name: /follow the white rabbit/i })
-    .click();
-
-  await expect.poll(async () => Math.abs(await topOf(page, '#journey'))).toBeLessThan(2);
-});
 
 test('About animations replay after leaving the section', async ({ page }) => {
   await page.goto('/');

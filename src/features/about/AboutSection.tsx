@@ -8,7 +8,7 @@ import { AboutContent } from './AboutContent';
 import { useVisitCount } from './useVisitCount';
 import './about.css';
 
-/** "Who am I", uncovered by rain: only reading, plus the rabbit button to move on. */
+/** "Who am I", uncovered by rain: only reading. */
 export const AboutSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
