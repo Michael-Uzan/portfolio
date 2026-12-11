@@ -1,8 +1,8 @@
 # Michael Uzan · Portfolio
 
-A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, two small
-games, a constellation of projects (each with its own page), and a red or blue pill at the end. Easy reading
-first, games last.
+A one-page portfolio that tells a story as you scroll: digital rain, a white rabbit to follow, a
+constellation of projects (each with its own page), two small games, and a red or blue pill at the end.
+Projects come first.
 
 **Live:** [michael-uzan-dev.vercel.app](https://michael-uzan-dev.vercel.app/)
 
@@ -30,10 +30,10 @@ first, games last.
 | Section                    | What you see                                                      | What you do                                  |
 | -------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
 | **Home**                   | Portrait, name, an auto-typing terminal, dense rain               | Click _follow_ and the white rabbit jumps in |
+| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI  | Hover or tap one for its card, open its page |
 | **Who am I?**              | Short story and three cards, uncovered by falling code            | Read (animations replay on every visit)      |
 | **Decode my career path**  | A route down the page; the rabbit walks station to station        | Scroll; the path behind it turns into binary |
 | **Stack Invaders**         | Bugs labeled with my stack                                        | Shoot them to unlock the stack list          |
-| **Pick a program to load** | Eight projects orbiting a spinning binary hub, by hand → with AI  | Hover or tap one for its card, open its page |
 | **Bullet time**            | A photo with clusters of frozen bullets                           | Click a cluster, a terminal prints about me  |
 | **Choose your channel**    | Hands holding a red and a blue pill, red/blue rain                | Red: email me. Blue: share the site          |
 | **Footer**                 | Green glass: back-to-top rabbit, section nav, contact, copy-email | Jump anywhere, or get in touch               |
@@ -88,19 +88,19 @@ flowchart TD
     layout --> projectPage["ProjectPage (lazy)<br/>/projects/:slug"]
     layout --> footer["Footer"]
     page --> home["Home"]
-    page --> about["Who am I?"]
-    page --> seam1(["RabbitSeam · land"])
-    page --> journey["Journey"]
-    page --> seam2(["RabbitSeam · fall"])
-    page --> stack["Stack Invaders"]
-    page --> seam3(["RabbitSeam · fall"])
     page --> projects["Projects"]
+    page --> seam1(["RabbitSeam · fall"])
+    page --> about["Who am I?"]
+    page --> seam2(["RabbitSeam · land"])
+    page --> journey["Journey"]
+    page --> seam3(["RabbitSeam · fall"])
+    page --> stack["Stack Invaders"]
     page --> seam4(["RabbitSeam · fall"])
     page --> bullet["Bullet time"]
     page --> seam5(["RabbitSeam · fall"])
     page --> pill["Choose a pill"]
     projects -. "More details" .-> projectPage
-    about & journey & stack & projects & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
+    projects & about & journey & stack & bullet & pill -.-> shell["SectionShell<br/>heading + eyebrow rabbit + scroll fade"]
 ```
 
 <details>
@@ -114,7 +114,7 @@ Everything competes in the page's root stacking context, so the layers are fixed
 | Section images (Neo, …)     | `-z-20` | Below the rain, so the rain falls over them |
 | Rain canvas                 | `-z-10` | One fixed canvas for the whole page         |
 | Section content             | auto    | No `isolate`, no opaque background          |
-| Text curtain (`RainDecode`) | `z-10`  | Falling code that uncovers About's text     |
+| Text curtain (`RainDecode`) | `z-10`  | Falling code that uncovers Projects, About  |
 | Section veils (scroll fade) | `z-20`  | Fade to black as a section leaves           |
 | Falling rabbit + trail      | `z-30`  | Always on top near the seams                |
 

@@ -1,7 +1,7 @@
 import { Fragment, useRef } from 'react';
 import { RainDecode } from '@/components/RainDecode';
 import { SectionShell } from '@/components/SectionShell';
-import { ABOUT_DECODE_SCROLL } from '@/config/about.config';
+import { SECTION_DECODE_SCROLL } from '@/config/rainDecode.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { AboutContent } from './AboutContent';
@@ -25,7 +25,7 @@ export const AboutSection = () => {
           <AboutContent sectionRef={sectionRef} />
         </Fragment>
       </div>
-      {!reducedMotion ? <RainDecode {...ABOUT_DECODE_SCROLL} className="z-10" /> : null}
+      {!reducedMotion ? <RainDecode {...SECTION_DECODE_SCROLL} className="z-10" /> : null}
     </SectionShell>
   );
 };

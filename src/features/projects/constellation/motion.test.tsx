@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SPOKE } from '@/config/projects.config';
 import { mockMatchMedia } from '@/test/matchMedia';
 import { ProjectsSection } from '../ProjectsSection';
-import { MOTION_STATE } from '../projects.consts';
+import { MOTION_STATE, SPOKE_ATTR } from '../projects.consts';
 import { flowTimeScale } from './useConstellationMotion.utils';
 
 const inViewMock = vi.hoisted(() => vi.fn(() => true));
@@ -41,6 +41,16 @@ describe('constellation motion', () => {
 
     expect(constellation()).toHaveAttribute('data-motion', MOTION_STATE.running);
     expect(constellation().querySelector('.projects-ring-spin')).not.toBeNull();
+  });
+
+  it('gives every spoke a start offset, so the flow tween never restores an empty one', () => {
+    renderSection();
+
+    const spokes = constellation().querySelectorAll(`[${SPOKE_ATTR}]`);
+    expect(spokes.length).toBeGreaterThan(0);
+    for (const spoke of spokes) {
+      expect(spoke).toHaveAttribute('startOffset', '0');
+    }
   });
 
   it('pauses the spin when the section is off-screen', () => {

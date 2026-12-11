@@ -2,20 +2,22 @@ import { expect, test, type Page } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference' });
 
+const JOURNEY_SEAM = '#journey + [data-seam="fall"]';
+
 /** Scrolls so a fall seam is at `progress` of its ScrollTrigger range (top at 80% → bottom at 20%). */
-async function scrollSeamTo(page: Page, kind: string, progress: number) {
+async function scrollSeamTo(page: Page, selector: string, progress: number) {
   await page.evaluate(
-    ([seamKind, seamProgress]) => {
-      const seam = document.querySelector<HTMLElement>(`[data-seam="${seamKind}"]`);
+    ([seamSelector, seamProgress]) => {
+      const seam = document.querySelector<HTMLElement>(seamSelector);
       if (!seam) {
-        throw new Error(`no ${seamKind} seam`);
+        throw new Error(`no seam at ${seamSelector}`);
       }
       const top = seam.getBoundingClientRect().top + window.scrollY;
       const start = top - window.innerHeight * 0.8;
       const range = seam.offsetHeight + window.innerHeight * 0.6;
       window.scrollTo(0, start + range * seamProgress);
     },
-    [kind, progress] as const,
+    [selector, progress] as const,
   );
 }
 
@@ -25,25 +27,23 @@ function opacityOf(page: Page, selector: string) {
 
 test('the rabbit is mid-fall in the Journey → Stack seam', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-seam="fall"]').first().waitFor({ state: 'attached' });
-  await scrollSeamTo(page, 'fall', 0.5);
+  await page.locator(JOURNEY_SEAM).waitFor({ state: 'attached' });
+  await scrollSeamTo(page, JOURNEY_SEAM, 0.5);
   await expect
-    .poll(() => opacityOf(page, '#journey + [data-seam="fall"] [data-falling-rabbit]'))
+    .poll(() => opacityOf(page, `${JOURNEY_SEAM} [data-falling-rabbit]`))
     .toBeGreaterThan(0.9);
 });
 
 test('the falling rabbit stays inside the black seam', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-seam="fall"]').first().waitFor({ state: 'attached' });
+  await page.locator(JOURNEY_SEAM).waitFor({ state: 'attached' });
   for (const progress of [0.2, 0.5, 0.8]) {
-    await scrollSeamTo(page, 'fall', progress);
+    await scrollSeamTo(page, JOURNEY_SEAM, progress);
     await expect
-      .poll(() => opacityOf(page, '#journey + [data-seam="fall"] [data-falling-rabbit]'))
+      .poll(() => opacityOf(page, `${JOURNEY_SEAM} [data-falling-rabbit]`))
       .toBeGreaterThan(0.9);
-    const seamBox = await page.locator('[data-seam="fall"]').first().boundingBox();
-    const rabbitBox = await page
-      .locator('#journey + [data-seam="fall"] [data-falling-rabbit]')
-      .boundingBox();
+    const seamBox = await page.locator(JOURNEY_SEAM).boundingBox();
+    const rabbitBox = await page.locator(`${JOURNEY_SEAM} [data-falling-rabbit]`).boundingBox();
     expect(rabbitBox?.y ?? 0).toBeGreaterThanOrEqual((seamBox?.y ?? 0) - 1);
     expect((rabbitBox?.y ?? 0) + (rabbitBox?.height ?? 0)).toBeLessThanOrEqual(
       (seamBox?.y ?? 0) + (seamBox?.height ?? 0) + 1,
@@ -90,10 +90,16 @@ test('Journey keeps its height as stations appear, so triggers below it stay put
   expect(await height()).toBe(before);
 });
 
-test('no rabbit seam between Home and About', async ({ page }) => {
+test('no rabbit seam between Home and Projects', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#about')).toBeVisible();
-  const before = page.locator('#about').locator('xpath=preceding-sibling::*[1]');
+  await expect(page.locator('#projects')).toBeVisible();
+  const before = page.locator('#projects').locator('xpath=preceding-sibling::*[1]');
   await expect(before).toHaveCount(1);
   await expect(before).not.toHaveAttribute('data-seam');
+});
+
+test('Projects comes before About, with a fall seam between them', async ({ page }) => {
+  await page.goto('/');
+  const next = page.locator('#projects + [data-seam="fall"] + section');
+  await expect(next).toHaveAttribute('id', 'about');
 });

@@ -28,10 +28,10 @@ describe('FooterNav', () => {
       .filter((href) => href?.startsWith('/#'));
     expect(sectionHrefs).toEqual([
       '/#home',
+      '/#projects',
       '/#about',
       '/#journey',
       '/#stack-invaders',
-      '/#projects',
       '/#bullet-time',
       '/#choose-pill',
     ]);

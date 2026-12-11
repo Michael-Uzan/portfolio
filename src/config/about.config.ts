@@ -1,8 +1,5 @@
 import { SCROLL_FADE } from './scrollFade.config';
 
-/** The curtain over the text: clear before the words reach the middle of the screen. */
-export const ABOUT_DECODE_SCROLL = { start: 'top bottom', end: 'top 5%' } as const;
-
 /** About can be taller than a phone screen, so it fades by its bottom edge, not while it is being read. */
 export const ABOUT_FADE = { ...SCROLL_FADE, start: 'bottom 60%', end: 'bottom 10%' } as const;
 

@@ -23,3 +23,6 @@ export const RAIN_DECODE = {
   scrub: 0.8,
   seed: 1999,
 } as const;
+
+/** A section's curtain on scroll: clear before its content reaches the middle of the screen. */
+export const SECTION_DECODE_SCROLL = { start: 'top bottom', end: 'top 5%' } as const;
