@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { PWA_MANIFEST, PWA_PRECACHE } from './src/config/pwa.config.ts';
+import { PWA_MANIFEST, PWA_NAVIGATION_DENYLIST, PWA_PRECACHE } from './src/config/pwa.config.ts';
 
 export default defineConfig({
   plugins: [
@@ -18,6 +18,7 @@ export default defineConfig({
       workbox: {
         ...PWA_PRECACHE,
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: [...PWA_NAVIGATION_DENYLIST],
         cleanupOutdatedCaches: true,
         // The first install has no older version to break, so the worker controls the tab that
         // installed it (offline works without a reload). Updates still wait: no skipWaiting.

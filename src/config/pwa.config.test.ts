@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PWA_MANIFEST, PWA_PRECACHE } from './pwa.config';
+import { PWA_MANIFEST, PWA_NAVIGATION_DENYLIST, PWA_PRECACHE } from './pwa.config';
 
 const PNG_WIDTH_OFFSET = 16;
 const PNG_HEIGHT_OFFSET = 20;
@@ -51,4 +51,18 @@ describe('pwa manifest', () => {
     expect(PWA_PRECACHE.globIgnores).toContain('**/*.mp4');
     expect(PWA_PRECACHE.globPatterns.join(' ')).not.toContain('mp4');
   });
+
+  it.each(['/robots.txt', '/sitemap.xml', '/favicon.ico'])(
+    'does not answer %s with index.html',
+    (path) => {
+      expect(PWA_NAVIGATION_DENYLIST.some((pattern) => pattern.test(path))).toBe(true);
+    },
+  );
+
+  it.each(['/', '/projects/trello-clone', '/projects/hlid'])(
+    'still answers %s with index.html',
+    (path) => {
+      expect(PWA_NAVIGATION_DENYLIST.some((pattern) => pattern.test(path))).toBe(false);
+    },
+  );
 });

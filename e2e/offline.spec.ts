@@ -92,6 +92,18 @@ test.describe('offline', () => {
     expect(worker).toMatch(/"SKIP_WAITING"===\w+\.data\.type&&self\.skipWaiting\(\)/);
   });
 
+  test('robots.txt and sitemap.xml are still the real files with the worker active', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await waitForWorker(page);
+
+    await page.goto('/robots.txt');
+    await expect(page.locator('body')).toContainText('User-agent');
+    await page.goto('/sitemap.xml');
+    await expect(page.locator('body')).not.toContainText('Michael Uzan');
+  });
+
   test('shows no install popup or Install button on a first visit', async ({ page }) => {
     await page.goto('/');
     await waitForWorker(page);

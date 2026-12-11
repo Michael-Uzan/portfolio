@@ -20,10 +20,16 @@ export const HeroVideo = ({ video, poster, label }: HeroVideoProps) => {
   const online = useOnlineStatus();
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
+  /** A failed load is retried on reconnect only if we were offline while it was failed (not for a 404). */
+  const wasOffline = useRef(false);
 
   useEffect(() => {
     // Back online after a failed load: ask the browser to fetch the clip again.
-    if (failed && online) {
+    if (failed && !online) {
+      wasOffline.current = true;
+    }
+    if (failed && online && wasOffline.current) {
+      wasOffline.current = false;
       ref.current?.load();
     }
   }, [failed, online]);

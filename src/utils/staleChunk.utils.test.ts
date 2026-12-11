@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { PWA_TIMING } from '@/config/pwa.config';
 import { reloadOnceOnStaleChunk } from './staleChunk.utils';
 
 function preloadError(): Event {
@@ -30,5 +31,20 @@ describe('reloadOnceOnStaleChunk', () => {
     expect(reload).toHaveBeenCalledTimes(1);
     // The second failure is left to the route error boundary.
     expect(second.defaultPrevented).toBe(false);
+  });
+
+  it('reloads again for a later deploy, once the window has passed', () => {
+    const reload = vi.fn();
+    const start = 1_000_000;
+
+    reloadOnceOnStaleChunk(preloadError(), sessionStorage, reload, start);
+    reloadOnceOnStaleChunk(
+      preloadError(),
+      sessionStorage,
+      reload,
+      start + PWA_TIMING.staleChunkWindowMs,
+    );
+
+    expect(reload).toHaveBeenCalledTimes(2);
   });
 });

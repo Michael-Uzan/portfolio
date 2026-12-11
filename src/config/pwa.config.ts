@@ -25,7 +25,14 @@ export const PWA_PRECACHE = {
 };
 
 /** Timing for the connection message. */
-export const PWA_TIMING = { reconnectedMs: 3000 } as const;
+export const PWA_TIMING = {
+  reconnectedMs: 3000,
+  /** A second stale-chunk failure inside this window is not reloaded again (no loop); later ones are. */
+  staleChunkWindowMs: 60_000,
+} as const;
+
+/** Paths with a file extension (robots.txt, sitemap.xml) are real files, never the app's index.html. */
+export const PWA_NAVIGATION_DENYLIST: readonly RegExp[] = [/\.[a-z0-9]+$/i];
 
 /**
  * `navigator.onLine` is only a hint: it stays true on Wi-Fi without internet, and DevTools' Offline switch

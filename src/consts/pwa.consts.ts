@@ -12,7 +12,7 @@ export const PWA_TEXT = {
   videoOffline: '> video needs a connection.',
 } as const;
 
-/** sessionStorage flag: a stale lazy chunk may trigger one reload per session, never a loop. */
+/** sessionStorage: when a stale lazy chunk last triggered a reload (ms), so it never loops. */
 export const STALE_CHUNK_RELOAD_KEY = 'pwa:stale-chunk-reloaded';
 
 /** What the connection message shows: nothing, the drop, or the return (which fades on its own). */

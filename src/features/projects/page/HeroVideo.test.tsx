@@ -80,4 +80,15 @@ describe('HeroVideo offline note', () => {
     expect(load).toHaveBeenCalled();
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
+
+  it('does not retry a failure that happened online', () => {
+    mockMatchMedia();
+    const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined);
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+    const video = renderVideo();
+
+    fireEvent.error(video);
+
+    expect(load).not.toHaveBeenCalled();
+  });
 });
