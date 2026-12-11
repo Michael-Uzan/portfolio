@@ -74,7 +74,7 @@ export function resolveShape(mode: RainRabbitMode, random: Random): RainRabbitSh
   return shape;
 }
 
-export function countOutlines(events: readonly RainRabbitEvent[]): number {
+function countOutlines(events: readonly RainRabbitEvent[]): number {
   return events.filter((event) => event.shape === RAIN_RABBIT.outline).length;
 }
 

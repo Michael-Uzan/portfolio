@@ -1,7 +1,7 @@
 import type { ScrollFadeConfig } from '@/hooks/useScrollFade.types';
 import type { EyebrowRabbit, HeadingPlacement, RainRabbitMode } from '@/types/rabbit.types';
 
-export interface SectionHeadingContent {
+interface SectionHeadingContent {
   id: string;
   eyebrow: string;
   title: string;

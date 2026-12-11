@@ -7,7 +7,7 @@ import { clamp } from '@/utils/math.utils';
 import { between, intBetween, randomGlyphs } from '@/utils/random.utils';
 
 /** Averages each value with `radius` neighbours on each side (fewer at the ends). */
-export function smoothNeighbours(values: readonly number[], radius: number): number[] {
+function smoothNeighbours(values: readonly number[], radius: number): number[] {
   return values.map((_, index) => {
     const neighbours = values.slice(Math.max(0, index - radius), index + radius + 1);
 

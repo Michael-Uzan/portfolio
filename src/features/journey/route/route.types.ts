@@ -32,7 +32,7 @@ export interface BuildRouteOptions {
   viewportWidth: number;
 }
 
-export type TextAnchor = (typeof TEXT_ANCHOR)[keyof typeof TEXT_ANCHOR];
+type TextAnchor = (typeof TEXT_ANCHOR)[keyof typeof TEXT_ANCHOR];
 
 /** How a segment's binary sits: turned so it never reads upside down, growing from the segment start. */
 export interface SegmentTextLayout {
