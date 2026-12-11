@@ -111,8 +111,8 @@ describe('ChoosePillSection', () => {
     expect(pillButton(pills.red)).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getAllByText(pills.red.command)).not.toHaveLength(0);
     const draft = screen.getByRole('link', { name: actions.openDraft });
-    expect(draft.getAttribute('href')).toMatch(
-      new RegExp(`^mailto:${CONTACT_EMAIL}\\?subject=Full-Stack`),
+    expect(draft.getAttribute('href')).toContain(
+      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(presets.role.subject)}&`,
     );
   });
 
