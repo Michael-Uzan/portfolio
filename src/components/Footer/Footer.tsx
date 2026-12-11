@@ -1,10 +1,11 @@
+import { Suspense } from 'react';
 import { profile } from '@/content/profile';
 import { FooterContact } from './FooterContact';
 import { FooterLogo } from './FooterLogo';
 import { FooterNav } from './FooterNav';
-import { FooterQuote } from './FooterQuote';
 import { FooterSignOff } from './FooterSignOff';
 import { FooterSocial } from './FooterSocial';
+import { LazyFooterQuote } from './LazyFooterQuote';
 
 /** Green glass over the page rain: translucent + blur, never opaque, so the rain shows through. */
 export const Footer = () => {
@@ -19,7 +20,9 @@ export const Footer = () => {
               {profile.headline}
             </p>
           </div>
-          <FooterQuote />
+          <Suspense fallback={null}>
+            <LazyFooterQuote />
+          </Suspense>
           <FooterSocial />
         </div>
         <div className="min-w-0">
