@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  DETAIL_KIND,
   ERA_PANEL_KIND,
   HIGHLIGHT_KIND,
   PROJECT_ERA,
@@ -17,6 +18,14 @@ const NODES_MIN = 2;
 const NODES_MAX = 4;
 const BULLETS_MAX = 3;
 const HAND_BULLETS_MIN = 2;
+const FEATURES_MIN = 4;
+const FEATURES_MAX = 8;
+const DETAILS_MAX = 6;
+const DETAIL_ITEMS_MIN = 2;
+const DETAIL_ITEMS_MAX = 8;
+const COLUMNS_MIN = 2;
+const COLUMNS_MAX = 4;
+const CODE_LINES_MAX = 24;
 
 export const projectHighlightSchema = z.discriminatedUnion('kind', [
   z.object({
@@ -36,6 +45,57 @@ export const projectDiagramSchema = z.object({
     .min(NODES_MIN)
     .max(NODES_MAX),
 });
+
+/** One "What I built" feature: a short name, then what it does and the tech behind it. */
+export const projectFeatureSchema = z.object({ name: text, text });
+
+const detailHead = { title: text, intro: text.optional() };
+
+/** A technical block on the project page: a list, a table, a code excerpt or key facts. */
+export const projectDetailSchema = z
+  .discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal(DETAIL_KIND.list),
+      ...detailHead,
+      items: z.array(text).min(DETAIL_ITEMS_MIN).max(DETAIL_ITEMS_MAX),
+    }),
+    z.object({
+      kind: z.literal(DETAIL_KIND.table),
+      ...detailHead,
+      columns: z.array(text).min(COLUMNS_MIN).max(COLUMNS_MAX),
+      rows: z.array(z.array(text)).min(1),
+      note: text.optional(),
+    }),
+    z.object({ kind: z.literal(DETAIL_KIND.code), ...detailHead, label: text, code: text }),
+    z.object({
+      kind: z.literal(DETAIL_KIND.facts),
+      title: text,
+      items: z
+        .array(z.object({ label: text, value: text }))
+        .min(DETAIL_ITEMS_MIN)
+        .max(DETAIL_ITEMS_MAX),
+    }),
+  ])
+  .superRefine((block, context) => {
+    if (block.kind === DETAIL_KIND.table) {
+      block.rows.forEach((row, i) => {
+        if (row.length !== block.columns.length) {
+          context.addIssue({
+            code: 'custom',
+            message: 'row width must match columns',
+            path: ['rows', i],
+          });
+        }
+      });
+    }
+    if (block.kind === DETAIL_KIND.code && block.code.split('\n').length > CODE_LINES_MAX) {
+      context.addIssue({
+        code: 'custom',
+        message: `code is over ${String(CODE_LINES_MAX)} lines`,
+        path: ['code'],
+      });
+    }
+  });
 
 const eraPanelSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal(ERA_PANEL_KIND.ai), text }),
@@ -76,9 +136,13 @@ export const projectSchema = z.object({
     projectHighlightSchema,
   ]),
   problem: z.object({ title: text, text }).optional(),
-  built: z.object({ title: text, bullets: z.array(text).min(1).max(BULLETS_MAX) }),
+  built: z.object({
+    title: text,
+    features: z.array(projectFeatureSchema).min(FEATURES_MIN).max(FEATURES_MAX),
+  }),
   diagram: projectDiagramSchema.optional(),
   eraPanel: eraPanelSchema,
+  details: z.array(projectDetailSchema).max(DETAILS_MAX).optional(),
   replay: z.array(text).optional(),
 });
 

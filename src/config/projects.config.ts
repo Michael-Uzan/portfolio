@@ -125,7 +125,7 @@ export const REPLAY = {
 
 /** Project page load-in: `LOADING <slug>.exe ▮▮▮▯` fills, then rain decodes the page. */
 export const PAGE_LOAD = {
-  barS: 0.64,
+  barS: 0.448,
   blocks: 8,
-  decodeS: 0.96,
+  decodeS: 0.672,
 } as const;

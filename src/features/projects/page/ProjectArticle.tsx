@@ -3,6 +3,7 @@ import { profile } from '@/content/profile';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { Project } from '@/types/projects.types';
 import type { ProjectShot, ShotStep } from '../projects.types';
+import { DetailBlocks } from './details/DetailBlocks';
 import { Diagram } from './Diagram';
 import { EraPanel } from './EraPanel';
 import { Hero } from './Hero';
@@ -41,10 +42,11 @@ export const ProjectArticle = ({ project }: ProjectArticleProps) => {
       <Hero project={project} shot={shot} onShowMain={showMain} onStep={step} />
       <div className="flex flex-col gap-10 md:gap-12">
         <Highlights project={project} shown={shot} onShow={show} />
-        <StoryBlocks project={project} />
-        <Diagram project={project} />
-        <EraPanel project={project} />
         <StackChips project={project} />
+        <StoryBlocks project={project} />
+        <EraPanel project={project} />
+        <Diagram project={project} />
+        {project.details ? <DetailBlocks details={project.details} /> : null}
         <PrevNext project={project} />
       </div>
     </article>

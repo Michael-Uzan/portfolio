@@ -27,6 +27,7 @@
 - Changing content the user should hear → `aria-live="polite"`.
 - Every interactive element is reachable by keyboard and has a visible focus ring.
 - `pnpm test:e2e` runs an axe scan; it must stay clean.
+- Dimmed text on the dark panels stays at `text-white/60` or brighter: `/40` fails axe contrast.
 
 ## Motion
 

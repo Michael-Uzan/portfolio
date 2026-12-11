@@ -36,7 +36,7 @@ export const EraPanel = ({ project }: EraPanelProps) => {
         <p
           className={cn(
             'font-mono text-xs tracking-[0.25em]',
-            ai ? 'text-matrix/70' : 'text-neutral-400',
+            ai ? 'text-matrix/70' : 'text-matrix',
           )}
         >
           {text.eyebrow}

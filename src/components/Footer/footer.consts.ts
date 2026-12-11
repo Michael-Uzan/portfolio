@@ -1,6 +1,5 @@
 import { SOCIAL_LINKS } from '@/consts/links.consts';
-import { aiProjects } from '@/content/projects.ai';
-import { handProjects } from '@/content/projects.hand';
+import { aiProjects, handProjects } from '@/content/projects';
 import { SECTION_IDS } from '@/consts/sections.consts';
 import type { FooterNavItem } from './footer.types';
 import { linkedinHandle } from './footer.utils';

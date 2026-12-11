@@ -70,6 +70,30 @@ describe('project page', () => {
     );
   });
 
+  it('orders the page: stack, what I built, era panel, diagram, details', async () => {
+    await renderProject('hlid');
+    const titles = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+    const order = ['Stack', 'What I built', 'HOW AI HELPED', 'How it works', 'Tools'].map((title) =>
+      titles.indexOf(title),
+    );
+
+    expect(order.every((index) => index >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('lists what I built as features', async () => {
+    await renderProject('hlid');
+    const built = screen.getByRole('heading', { level: 2, name: 'What I built' });
+    const section = built.closest('section');
+    if (!section) {
+      throw new Error('no What I built section');
+    }
+
+    expect(within(section).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
+  });
+
   it('lists the stack as chips', async () => {
     await renderProject('hlid');
     const stack = within(screen.getByRole('list', { name: 'Stack' }));

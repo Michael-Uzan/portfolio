@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 import { shotPath } from './mobile.utils.ts';
 
 /** Load bar + decode (`PAGE_LOAD`), plus a margin; the config imports `@/` paths e2e can't resolve. */
-const LOAD_IN_MS = 2600;
-const SLUGS = ['hlid', 'trello-clone'] as const;
+const LOAD_IN_MS = 2100;
+// hlid has all four detail kinds; pokedex has the widest code and tables.
+const SLUGS = ['hlid', 'trello-clone', 'pokedex'] as const;
 
 for (const slug of SLUGS) {
   test(`project page ${slug}: fits the phone width, title on the first screen`, async ({

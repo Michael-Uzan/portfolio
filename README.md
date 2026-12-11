@@ -225,7 +225,7 @@ Content types come straight from the schemas (`z.infer`), so the data and its ty
 <details>
 <summary><b>More: projects, stack items, about, terminals, pills, rain</b></summary>
 
-**Project** (`src/content/projects*.ts`): one per program in the constellation and one page each, oldest first.
+**Project** (`src/content/projectData/<name>.ts`, listed in order in `projects.ts`): one per program in the constellation and one page each, oldest first. Its detail blocks sit next to it in `<name>.details.ts`.
 Media lives in `src/assets/projects/<slug>/` (16:10 webp; demo clips are silent mp4) and is imported in
 `projects.images.ts`. The hero shows the video, else the replay, else the photo; the ‹ › arrows step through it
 and the screenshot tiles.
@@ -240,7 +240,9 @@ and the screenshot tiles.
 | `tile` · `card` · `hero`          | images; `hero.video` optional            | constellation, card, page hero + gallery  |
 | `highlights`                      | 4 × stat \| screenshot                   | stats count up; screenshots swap the hero |
 | `replay`                          | terminal lines                           | typed in the hero instead of a photo      |
-| `built` · `diagram` · `eraPanel`  | bullets · 2–4 nodes · AI text or bullets | the page story                            |
+| `built`                           | 4–8 features (`name`, `text`)            | each text ends "using …" with its tech    |
+| `diagram` · `eraPanel`            | 2–4 nodes · AI text or bullets           | the page story                            |
+| `details`                         | ≤ 6 × list \| table \| code \| facts     | per-project tech; every page has ≥ 2      |
 
 **Stack item** (`src/content/stack.ts`): one bug per tech in Stack Invaders.
 

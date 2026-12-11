@@ -7,7 +7,8 @@ import {
   PROJECT_TILE_SIZE,
 } from '@/consts/projects.consts';
 import type { Project } from '@/types/projects.types';
-import { PROJECT_IMAGES } from './projects.images';
+import { hlidDetails } from './hlid.details';
+import { PROJECT_IMAGES } from '../projects.images';
 
 const IMAGES = PROJECT_IMAGES.hlid;
 
@@ -50,10 +51,31 @@ export const hlid: Project = {
   },
   built: {
     title: 'What I built',
-    bullets: [
-      'An agent loop with four read-only tools and hard stops on time, steps and budget.',
-      'A grounding check: a finding is rejected unless every line it cites was shown to the model.',
-      'Works with Claude or any OpenAI-compatible model, even a local one.',
+    features: [
+      {
+        name: 'Read-only agent',
+        text: 'The model can only list folders and read files, using four tools it calls in a loop.',
+      },
+      {
+        name: 'Grounded findings',
+        text: 'A finding is rejected unless every line it cites was shown to the model, using a check in code.',
+      },
+      {
+        name: 'Hard stops',
+        text: 'Each run stops on time, steps, budget or repeated bad answers, using limits checked every step.',
+      },
+      {
+        name: 'Full trace',
+        text: 'Every model call, tool call and retry is logged, using a trajectory.jsonl file.',
+      },
+      {
+        name: 'Typed report',
+        text: 'The result is validated before it is written, using Zod schemas, then rendered to Markdown.',
+      },
+      {
+        name: 'Any model',
+        text: 'Works with Claude or any OpenAI-compatible model, even local ones, using one provider interface.',
+      },
     ],
   },
   diagram: {
@@ -83,6 +105,7 @@ export const hlid: Project = {
     kind: ERA_PANEL_KIND.ai,
     text: 'I designed it before writing any code: the flow, the data shapes and all 13 functions, on one board. Then I built it with Claude Code. About 80% shipped as drawn, and every change from my design is written down with its reason.',
   },
+  details: hlidDetails,
   /**
    * The real command (`npm run demo` runs the same entry on NodeGoat) and real progress lines from
    * `samples/nodegoat/trajectory.jsonl`, trimmed to the beats that tell the story.

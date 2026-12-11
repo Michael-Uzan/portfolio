@@ -6,52 +6,14 @@ import {
   PROJECT_TILE_SIZE,
 } from '@/consts/projects.consts';
 import type { Project } from '@/types/projects.types';
-import { projectShot } from './projectShot';
-import { hlid } from './projects.hlid';
-import { PROJECT_IMAGES } from './projects.images';
+import { lazyApplyDetails } from './lazyApply.details';
+import { projectShot } from '../projectShot';
+import { PROJECT_IMAGES } from '../projects.images';
 
 const aiEra = { era: PROJECT_ERA.ai, team: PROJECT_TEAM.solo } as const;
-const { portfolio: site, lazyApply: lazy } = PROJECT_IMAGES;
+const { lazyApply: lazy } = PROJECT_IMAGES;
 
-const portfolio: Project = {
-  ...aiEra,
-  slug: 'portfolio',
-  name: 'This Portfolio',
-  year: 2026,
-  status: PROJECT_STATUS.here,
-  kind: 'Website',
-  repoUrl: 'https://github.com/Michael-Uzan/portfolio',
-  pitch:
-    "The site you're on: my career as a scroll story, with digital rain, a game and a terminal.",
-  proofPoints: [
-    'Every animation has a still version for reduced motion.',
-    'Each change is checked on five phone sizes before it ships.',
-  ],
-  stack: ['React', 'TypeScript', 'Tailwind', 'GSAP', 'Vite'],
-  tile: { image: site.tile, size: PROJECT_TILE_SIZE.normal },
-  card: { image: site.card, mediaLabel: 'portfolio · you are here' },
-  hero: { image: site.hero, gallery: [] },
-  highlights: [
-    projectShot(site.bulletTime, 'Freeze the bullets'),
-    projectShot(site.hero, 'The home screen'),
-    projectShot(site.invaders, 'Stack Invaders'),
-    projectShot(site.pills, 'Choose your channel'),
-  ],
-  built: {
-    title: 'What I built',
-    bullets: [
-      'One canvas of digital rain behind the whole page, recoloured per section.',
-      'Stack Invaders: shoot the bugs to unlock my stack.',
-      'Project pages with a terminal replay, count-up stats and a live diagram.',
-    ],
-  },
-  eraPanel: {
-    kind: ERA_PANEL_KIND.ai,
-    text: 'The idea, the structure and the look are mine: the Matrix story, the white rabbit, every section. Claude Code wrote most of the code with me, from a written spec and plan per feature, and nothing shipped before I saw it on screen.',
-  },
-};
-
-const lazyApply: Project = {
+export const lazyApply: Project = {
   ...aiEra,
   slug: 'lazy-apply',
   name: 'lazy-apply',
@@ -76,10 +38,35 @@ const lazyApply: Project = {
   ],
   built: {
     title: 'What I built',
-    bullets: [
-      'A fit engine that splits a posting into requirements and checks each against your record.',
-      'A CV writer that checks every bullet and trims the page to exactly one.',
-      '800+ tests that run offline, with no API key.',
+    features: [
+      {
+        name: 'Evidence store',
+        text: 'Your career evidence is embedded once and searched per requirement, using Voyage and Qdrant.',
+      },
+      {
+        name: 'Fit check',
+        text: 'A posting is split into requirements and each is judged against your record, using Claude.',
+      },
+      {
+        name: 'Verdict in code',
+        text: 'SKIP, BORDERLINE or GENERATE comes from a pure function, using thresholds in config, never a prompt.',
+      },
+      {
+        name: 'Cited claims',
+        text: 'A claim that cites evidence that was never retrieved fails the run, using code checks.',
+      },
+      {
+        name: 'One-page CV',
+        text: 'Bullets are written, checked, laid out and trimmed to exactly one page, using LangGraph and WeasyPrint.',
+      },
+      {
+        name: 'Facts never generated',
+        text: 'Dates, titles and degrees are copied verbatim from your profile, using a validated profile.json.',
+      },
+      {
+        name: 'Offline tests',
+        text: '800+ tests run with no API key, using pytest and fake models.',
+      },
     ],
   },
   diagram: {
@@ -99,6 +86,7 @@ const lazyApply: Project = {
     kind: ERA_PANEL_KIND.ai,
     text: 'I designed the whole system first, on one board: the data shapes, the indexing and check pipelines, the CV agent, even the cache keys. Claude Code built it phase by phase from that design, and 800+ tests hold it to my rules.',
   },
+  details: lazyApplyDetails,
   /** Real runs on the committed sample candidate, from the repo's README. */
   replay: [
     '$ lazyapply fit roles/strong-match.txt',
@@ -112,6 +100,3 @@ const lazyApply: Project = {
     'error: the verdict is skip, so there is no CV to write',
   ],
 };
-
-/** The three projects built with AI, oldest first. */
-export const aiProjects: Project[] = [portfolio, lazyApply, hlid];
