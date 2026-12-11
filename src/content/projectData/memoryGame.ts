@@ -65,8 +65,9 @@ export const memoryGame: Project = {
   eraPanel: {
     kind: ERA_PANEL_KIND.hand,
     bullets: [
+      'Plain JavaScript means doing it all myself: every DOM update, every bit of state.',
+      'Why frameworks like React matter: components and state keep the screen and the data in step for you.',
       'How a service worker caches a whole site for offline play.',
-      'Fetching data and updating the page without a framework.',
     ],
   },
   details: memoryGameDetails,

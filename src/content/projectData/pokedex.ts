@@ -66,8 +66,9 @@ export const pokedex: Project = {
   eraPanel: {
     kind: ERA_PANEL_KIND.hand,
     bullets: [
-      'Keeping TypeScript types in step with a Python API.',
+      "Working with an external API: its shape isn't yours, so map it into your own types.",
       'Paging and filtering on the server, not in the browser.',
+      "Debouncing search so typing doesn't flood the API.",
     ],
   },
   details: pokedexDetails,

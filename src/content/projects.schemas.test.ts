@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DETAIL_KIND } from '@/consts/projects.consts';
+import { DETAIL_KIND, ERA_PANEL_KIND } from '@/consts/projects.consts';
 import { projects } from './projects';
 import { projectDetailSchema, projectsSchema } from './projects.schemas';
 
@@ -33,6 +33,19 @@ describe('project features', () => {
   });
 });
 
+describe('what it taught me', () => {
+  it('rejects an era panel with only two points', () => {
+    const first = firstProject();
+    const broken = [{ ...first, eraPanel: { ...first.eraPanel, bullets: ['a', 'b'] } }];
+    expect(projectsSchema.safeParse(broken).success).toBe(false);
+  });
+
+  it('rejects an AI panel without points', () => {
+    const broken = [{ ...firstProject(), eraPanel: { kind: ERA_PANEL_KIND.ai, text: 'x' } }];
+    expect(projectsSchema.safeParse(broken).success).toBe(false);
+  });
+});
+
 describe('detail blocks', () => {
   it('rejects a table row with the wrong number of cells', () => {
     const table = { kind: DETAIL_KIND.table, title: 'API', columns: ['a', 'b'], rows: [['1']] };
@@ -58,6 +71,7 @@ describe('detail blocks', () => {
           { label: 'DB', value: 'DynamoDB' },
         ],
       },
+      { kind: DETAIL_KIND.image, title: 'Design', image: '/design.webp', alt: 'A board' },
     ];
     blocks.forEach((block) => {
       expect(projectDetailSchema.safeParse(block).error?.issues).toBeUndefined();

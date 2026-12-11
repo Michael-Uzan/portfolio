@@ -16,11 +16,10 @@ const MAX_YEAR = 2030;
 const STACK_MAX = 6;
 const NODES_MIN = 2;
 const NODES_MAX = 4;
-const BULLETS_MAX = 3;
-const HAND_BULLETS_MIN = 2;
+const TAUGHT_COUNT = 3;
 const FEATURES_MIN = 4;
 const FEATURES_MAX = 8;
-const DETAILS_MAX = 6;
+const DETAILS_MAX = 7;
 const DETAIL_ITEMS_MIN = 2;
 const DETAIL_ITEMS_MAX = 8;
 const COLUMNS_MIN = 2;
@@ -51,7 +50,7 @@ export const projectFeatureSchema = z.object({ name: text, text });
 
 const detailHead = { title: text, intro: text.optional() };
 
-/** A technical block on the project page: a list, a table, a code excerpt or key facts. */
+/** A technical block on the project page: a list, a table, a code excerpt, key facts or a picture. */
 export const projectDetailSchema = z
   .discriminatedUnion('kind', [
     z.object({
@@ -67,6 +66,7 @@ export const projectDetailSchema = z
       note: text.optional(),
     }),
     z.object({ kind: z.literal(DETAIL_KIND.code), ...detailHead, label: text, code: text }),
+    z.object({ kind: z.literal(DETAIL_KIND.image), ...detailHead, image, alt: text }),
     z.object({
       kind: z.literal(DETAIL_KIND.facts),
       title: text,
@@ -97,12 +97,12 @@ export const projectDetailSchema = z
     }
   });
 
+/** What the project taught me: always three points. */
+const bullets = z.array(text).length(TAUGHT_COUNT);
+
 const eraPanelSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal(ERA_PANEL_KIND.ai), text }),
-  z.object({
-    kind: z.literal(ERA_PANEL_KIND.hand),
-    bullets: z.array(text).min(HAND_BULLETS_MIN).max(BULLETS_MAX),
-  }),
+  z.object({ kind: z.literal(ERA_PANEL_KIND.ai), text, bullets }),
+  z.object({ kind: z.literal(ERA_PANEL_KIND.hand), bullets }),
 ]);
 
 export const projectSchema = z.object({

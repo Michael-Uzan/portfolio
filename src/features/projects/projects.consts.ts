@@ -75,7 +75,6 @@ export const PAGE_TEXT = {
   eyebrow: '// program loaded',
   viewCode: 'View code',
   live: 'Live',
-  solo: 'Solo',
   team: 'Team',
   highlights: 'Highlights',
   stack: 'Stack',
@@ -86,6 +85,7 @@ export const PAGE_TEXT = {
   openShot: 'Open screenshot',
   replay: 'demo run',
   video: 'demo video',
+  fullSize: 'Open full size',
   prevShot: 'Previous photo',
   nextShot: 'Next photo',
 } as const;
@@ -104,7 +104,8 @@ export const BACK_TO_MAIN_TEXT = {
 
 export const ERA_PANEL_TEXT = {
   ai: { mark: '✦', eyebrow: '✦ // BUILT WITH AI', title: 'HOW AI HELPED' },
-  hand: { mark: '⌨', eyebrow: '⌨ // BUILT BEFORE AI', title: 'WHAT IT TAUGHT ME' },
+  hand: { eyebrow: '// BUILT BEFORE AI', title: 'WHAT IT TAUGHT ME' },
+  taughtTitle: 'WHAT IT TAUGHT ME',
 } as const;
 
 /** How a replay line reads: the typed command, a check that passed, or plain output. */

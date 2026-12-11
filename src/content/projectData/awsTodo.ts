@@ -72,6 +72,7 @@ export const awsTodo: Project = {
     bullets: [
       'Letting a managed service own passwords and email codes.',
       'Shaping data for DynamoDB and reading it over GraphQL.',
+      "Access rules belong in the backend: one owner rule keeps each user's data private.",
     ],
   },
   details: awsTodoDetails,

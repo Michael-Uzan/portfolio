@@ -12,6 +12,7 @@ import duckVideo from '@/assets/projects/duck-shop/demo.mp4';
 import duckPoster from '@/assets/projects/duck-shop/poster.webp';
 import duckReviews from '@/assets/projects/duck-shop/reviews.webp';
 import duckTile from '@/assets/projects/duck-shop/tile.webp';
+import hlidDesign from '@/assets/projects/hlid/design.webp';
 import hlidFlow from '@/assets/projects/hlid/flow.webp';
 import hlidNodegoat from '@/assets/projects/hlid/nodegoat.webp';
 import hlidObservation from '@/assets/projects/hlid/obs.webp';
@@ -116,5 +117,6 @@ export const PROJECT_IMAGES = {
     nodegoat: hlidNodegoat,
     observation: hlidObservation,
     flow: hlidFlow,
+    design: hlidDesign,
   },
 } as const;

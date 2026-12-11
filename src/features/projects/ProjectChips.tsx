@@ -6,7 +6,7 @@ import { CHIP, CHIP_TONE } from './projects.styles';
 
 interface ProjectChipsProps {
   project: Project;
-  /** Extra plain chips after the era (the page adds kind and Solo/Team). */
+  /** Extra plain chips after the era (the page adds kind, and Team for team projects). */
   extra?: readonly string[];
 }
 

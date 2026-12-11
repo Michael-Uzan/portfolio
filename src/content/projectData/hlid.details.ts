@@ -1,8 +1,17 @@
 import { DETAIL_KIND } from '@/consts/projects.consts';
 import type { ProjectDetail } from '@/types/projects.types';
+import { PROJECT_IMAGES } from '../projects.images';
 
 /** From hlid: README, src/config/defaults.ts, src/consts/stopReasons.ts, samples/nodegoat/*. */
 export const hlidDetails: ProjectDetail[] = [
+  {
+    kind: DETAIL_KIND.image,
+    title: 'My first design',
+    intro:
+      'Drawn before any code: the spec, 13 functions, the agent loop, the data shapes, and who does what: the AI, Node or the repo. About 80% shipped as drawn. The main changes: evidence is checked line by line, the budget is checked before each call, and logging became one trace.',
+    image: PROJECT_IMAGES.hlid.design,
+    alt: 'My design board for HLID: technical spec, agent loop flow chart and data structures',
+  },
   {
     kind: DETAIL_KIND.table,
     title: 'Tools',

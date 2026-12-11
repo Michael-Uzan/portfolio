@@ -68,7 +68,12 @@ export const portfolio: Project = {
   },
   eraPanel: {
     kind: ERA_PANEL_KIND.ai,
-    text: 'The idea, the structure and the look are mine: the Matrix story, the white rabbit, every section. Claude Code wrote most of the code with me, from a written spec and plan per feature, and nothing shipped before I saw it on screen.',
+    text: 'The idea, the story and the look are mine. Before any code I chose the stack, the folder structure, how types are organised, ESLint and testing, and wrote them down as rules in .claude. Claude Code wrote most of the code inside those rules, from a spec and plan per feature, and nothing shipped before I saw it on screen.',
+    bullets: [
+      'AI writes better code when the rules are written down first.',
+      'Specs and plans before code keep a big build on track.',
+      "Tests, lint and screenshots are how I trust code I didn't type.",
+    ],
   },
   details: portfolioDetails,
 };

@@ -104,6 +104,11 @@ export const hlid: Project = {
   eraPanel: {
     kind: ERA_PANEL_KIND.ai,
     text: 'I designed it before writing any code: the flow, the data shapes and all 13 functions, on one board. Then I built it with Claude Code. About 80% shipped as drawn, and every change from my design is written down with its reason.',
+    bullets: [
+      'A deterministic agent loop in Node: the model asks, my code decides what runs.',
+      "Never trusting a model's answer: Zod validation, then retry with the exact error.",
+      'Security and system prompts: read-only tools, safe paths, and repo files treated as untrusted (prompt injection).',
+    ],
   },
   details: hlidDetails,
   /**

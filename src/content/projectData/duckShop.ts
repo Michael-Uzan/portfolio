@@ -71,6 +71,7 @@ export const duckShop: Project = {
     bullets: [
       'My one Angular project: services and pipes after a year of React.',
       'Handling data as RxJS streams instead of state.',
+      'Loading data before a page opens, with route resolvers.',
     ],
   },
   details: duckShopDetails,
