@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 import { PANEL_REVEAL } from '@/config/choosePill.config';
-import type { Pill } from './choosePill.types';
+import type { Pill } from '../choosePill.types';
 import { revealScrollDelta } from './useRevealPanel.utils';
 
 interface UseRevealPanelOptions {

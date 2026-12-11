@@ -4,7 +4,7 @@ import { SectionShell } from '@/components/SectionShell';
 import { SECTION_DECODE_SCROLL } from '@/config/rainDecode.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { AboutContent } from './AboutContent';
+import { AboutContent } from './cards/AboutContent';
 import { useVisitCount } from './useVisitCount';
 import './about.css';
 

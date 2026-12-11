@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { aiProjects, handProjects } from '@/content/projects';
+import { aiProjects, handProjects } from '@/content/projects/projects';
 import { FooterNav } from './FooterNav';
 
 const renderAt = (path: string): void => {

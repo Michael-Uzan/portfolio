@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BINARY } from '@/config/binary.config';
 import { HUB, PROJECTS_STRIP } from '@/config/projects.config';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import type { Box } from '@/types/projects.types';
 import {
   boxCenter,

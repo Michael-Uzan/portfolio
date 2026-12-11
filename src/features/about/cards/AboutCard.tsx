@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { AboutCardContent } from '@/types/about.types';
-import { HighlightedText } from './HighlightedText';
-import { cardDelayStyle } from './about.styles';
-import { motionState } from './about.utils';
-import { useArrived } from './useArrived';
+import { HighlightedText } from '../text/HighlightedText';
+import { cardDelayStyle } from '../about.styles';
+import { motionState } from '../about.utils';
+import { useArrived } from '../useArrived';
 
 interface AboutCardProps {
   card: AboutCardContent;

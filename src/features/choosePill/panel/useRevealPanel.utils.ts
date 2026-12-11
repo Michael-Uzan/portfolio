@@ -1,4 +1,4 @@
-import type { PanelBox } from './choosePill.types';
+import type { PanelBox } from '../choosePill.types';
 
 /**
  * Px to scroll down so the whole panel is on screen: just enough to show its bottom, or, when it is

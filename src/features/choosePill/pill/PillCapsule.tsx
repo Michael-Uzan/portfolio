@@ -1,8 +1,8 @@
 import { useId, useMemo } from 'react';
 import { PILL_CODE, PILL_DRAWING, PILL_VIEWBOX } from '@/config/choosePill.config';
-import { PILL_TONE } from './choosePill.styles';
-import type { Pill } from './choosePill.types';
-import { pillCodeColumns } from './choosePill.utils';
+import { PILL_TONE } from '../choosePill.styles';
+import type { Pill } from '../choosePill.types';
+import { pillCodeColumns } from '../choosePill.utils';
 
 interface PillCapsuleProps {
   pill: Pill;

@@ -33,7 +33,7 @@ src/
   features/     feature folders (home/, about/, bulletTime/, stackInvaders/, projects/, journey/, choosePill/) — components, hooks, local types/utils
   components/   shared components; ui/ = shadcn primitives
   hooks/        shared hooks
-  content/      site content + zod schemas
+  content/      site content + zod schemas (projects in content/projects/)
   config/       behavior/tuning values (spacing, fps, breakpoints)
   consts/       values shown on the site (links, email)
   types/        types shared across the project

@@ -4,7 +4,7 @@ import { TerminalCursor } from '@/components/TerminalCursor';
 import { ABOUT_MOTION } from '@/config/about.config';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { About } from '@/types/about.types';
-import { useArrived } from './useArrived';
+import { useArrived } from '../useArrived';
 
 /** Types itself out once per visit. An invisible copy holds the height, so the section never grows. */
 type OffScreenLineProps = About['offScreen'] & { settled: boolean };

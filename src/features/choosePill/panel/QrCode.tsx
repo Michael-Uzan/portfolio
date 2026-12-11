@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { QR_QUIET_MODULES } from '@/config/choosePill.config';
 import { SITE_URL } from '@/consts/links.consts';
-import { PILL_TONE } from './choosePill.styles';
+import { PILL_TONE } from '../choosePill.styles';
 import { qrPath } from './qrPath';
 
 interface QrCodeProps {

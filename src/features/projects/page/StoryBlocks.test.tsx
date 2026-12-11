@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import { StoryBlocks } from './StoryBlocks';
 
 describe('StoryBlocks', () => {

@@ -2,9 +2,9 @@ import { Button } from '@/components/ui/button';
 import { choosePill } from '@/content/choosePill';
 import { cn } from '@/lib/utils';
 import { splitHighlights } from '@/utils/highlight.utils';
-import { PILL, PILL_PANEL_ID } from './choosePill.consts';
-import { PILL_TONE } from './choosePill.styles';
-import type { Pill } from './choosePill.types';
+import { PILL, PILL_PANEL_ID } from '../choosePill.consts';
+import { PILL_TONE } from '../choosePill.styles';
+import type { Pill } from '../choosePill.types';
 
 interface PillChoicesProps {
   chosen: Pill | null;

@@ -2,9 +2,9 @@ import { useMemo, type RefObject } from 'react';
 import { Terminal } from '@/components/Terminal';
 import { choosePill } from '@/content/choosePill';
 import { cn } from '@/lib/utils';
-import { PILL, PILL_PANEL_ID } from './choosePill.consts';
-import { PILL_TONE } from './choosePill.styles';
-import type { MailPreset, Pill, PillStatus } from './choosePill.types';
+import { PILL, PILL_PANEL_ID } from '../choosePill.consts';
+import { PILL_TONE } from '../choosePill.styles';
+import type { MailPreset, Pill, PillStatus } from '../choosePill.types';
 import { MailActions } from './MailActions';
 import { ShareActions } from './ShareActions';
 

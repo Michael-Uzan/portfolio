@@ -7,9 +7,9 @@ import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { AboutCard } from './AboutCard';
 import { AboutIntro } from './AboutIntro';
-import { OffScreenLine } from './OffScreenLine';
-import { StableDecode } from './StableDecode';
-import { useArrived } from './useArrived';
+import { OffScreenLine } from '../text/OffScreenLine';
+import { StableDecode } from '../text/StableDecode';
+import { useArrived } from '../useArrived';
 
 interface AboutContentProps {
   sectionRef: RefObject<HTMLElement | null>;

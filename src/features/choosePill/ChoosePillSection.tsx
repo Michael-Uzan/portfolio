@@ -7,12 +7,12 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { MAIL_PRESET } from './choosePill.consts';
 import type { BurstShot, MailPreset, Pill } from './choosePill.types';
 import { dimSideFor } from './choosePill.utils';
-import { PillChoices } from './PillChoices';
-import { PillPanel } from './PillPanel';
-import { PillStage } from './PillStage';
+import { PillChoices } from './pill/PillChoices';
+import { PillPanel } from './panel/PillPanel';
+import { PillStage } from './pill/PillStage';
 import { usePillStatus } from './usePillStatus';
-import { usePillSway } from './usePillSway';
-import { useRevealPanel } from './useRevealPanel';
+import { usePillSway } from './pill/usePillSway';
+import { useRevealPanel } from './panel/useRevealPanel';
 import './choosePill.css';
 
 /**

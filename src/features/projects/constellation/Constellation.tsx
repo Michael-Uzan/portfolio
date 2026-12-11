@@ -1,7 +1,7 @@
 import { Fragment, Suspense, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { CONSTELLATION_LAYOUT } from '@/consts/projects.consts';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import type { ConstellationLayout, Size } from '@/types/projects.types';
 import { CardPopover } from '../card/CardPopover';
 import { LazyCardSheet } from '../card/LazyCardSheet';

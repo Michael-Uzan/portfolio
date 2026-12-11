@@ -3,7 +3,7 @@ import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import type { PILL_BURST } from '@/config/choosePill.config';
 import type { Random } from '@/types/random.types';
 import { between, randomGlyph } from '@/utils/random.utils';
-import type { BurstParticle, BurstPlan } from './choosePill.types';
+import type { BurstParticle, BurstPlan } from '../choosePill.types';
 
 type BurstConfig = typeof PILL_BURST;
 

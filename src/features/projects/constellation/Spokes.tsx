@@ -1,7 +1,7 @@
 import { BINARY, BINARY_STYLE } from '@/config/binary.config';
 import { FOCUS, SPOKE } from '@/config/projects.config';
 import { PROJECT_ERA } from '@/consts/projects.consts';
-import { projects } from '@/content/projects';
+import { projects } from '@/content/projects/projects';
 import { cn } from '@/lib/utils';
 import { binaryDigits } from '@/utils/binary.utils';
 import type { Box, ConstellationLayout, Size } from '@/types/projects.types';

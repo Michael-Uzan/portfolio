@@ -2,10 +2,10 @@ import { Button } from '@/components/ui/button';
 import { choosePill } from '@/content/choosePill';
 import { CONTACT_EMAIL } from '@/consts/links.consts';
 import { cn } from '@/lib/utils';
-import { MAIL_PRESET, PILL, PILL_STATUS } from './choosePill.consts';
-import { PANEL_BUTTON, PILL_TONE } from './choosePill.styles';
-import type { MailPreset, PillStatus } from './choosePill.types';
-import { buildMailto } from './choosePill.utils';
+import { MAIL_PRESET, PILL, PILL_STATUS } from '../choosePill.consts';
+import { PANEL_BUTTON, PILL_TONE } from '../choosePill.styles';
+import type { MailPreset, PillStatus } from '../choosePill.types';
+import { buildMailto } from '../choosePill.utils';
 
 interface MailActionsProps {
   preset: MailPreset;

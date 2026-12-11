@@ -3,8 +3,8 @@ import { useMemo, useRef } from 'react';
 import { PILL_BURST } from '@/config/choosePill.config';
 import { cn } from '@/lib/utils';
 import { createSeededRandom } from '@/utils/random.utils';
-import { PILL_TONE } from './choosePill.styles';
-import type { Pill } from './choosePill.types';
+import { PILL_TONE } from '../choosePill.styles';
+import type { Pill } from '../choosePill.types';
 import { createBurstTimeline, planBurst } from './pillBurst.utils';
 
 interface PillBurstProps {
