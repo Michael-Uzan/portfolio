@@ -25,7 +25,7 @@ export const choosePill: ChoosePillContent = {
   presets: {
     role: {
       label: 'Full-time role',
-      subject: 'Full-Stack & Agentic AI Opportunity — Michael Uzan',
+      subject: 'AI Role — Michael Uzan',
       body: "Hi Michael,\n\nI saw your portfolio and I'd like to talk about a role on our team.\n\nRole:\nTeam / company:\nLocation / remote:\n\nWhen is a good time for a quick call?\n",
     },
     referral: {
