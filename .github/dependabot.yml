@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # vite 8.4 adds ~3 KB gzip to the entry chunk; typescript is pinned with ~.
+      - dependency-name: vite
+        update-types: ['version-update:semver-minor']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-minor']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

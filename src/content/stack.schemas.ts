@@ -18,5 +18,5 @@ export const stackSchema = z
   .array(stackItemSchema)
   .min(1)
   .refine((items) => new Set(items.map((item) => item.name)).size === items.length, {
-    message: 'stack names must be unique',
+    error: 'stack names must be unique',
   });
