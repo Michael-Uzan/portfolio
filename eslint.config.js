@@ -57,6 +57,24 @@ export default defineConfig([
     },
   },
   {
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['src/content/**', 'src/types/**', '**/*.test.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '\\.schemas$',
+              allowTypeImports: true,
+              message: 'Schemas are for tests and types: runtime code must not ship zod.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // shadcn components export variants next to the component.
     files: ['src/components/ui/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },

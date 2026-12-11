@@ -1,7 +1,7 @@
 import { z } from 'zod';
+import { STACK_CATEGORY } from '@/consts/stack.consts';
 
-/** Order here is the order of the groups on the win screen. */
-export const stackCategorySchema = z.enum(['ai', 'frontend', 'backend', 'workflow', 'languages']);
+export const stackCategorySchema = z.enum(STACK_CATEGORY);
 
 export const stackItemSchema = z.object({
   name: z.string().min(1),

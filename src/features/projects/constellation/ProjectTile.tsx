@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { PROJECT_ERA, PROJECT_STATUS } from '@/consts/projects.consts';
 import { cn } from '@/lib/utils';
 import type { Box, Project } from '@/types/projects.types';
+import { preloadCardSheet } from '../card/LazyCardSheet';
 import { DATA_ATTR, ERA_TAG, FOCUS_VIA, MOTION_CLASS, SIGNAL_LOST } from '../projects.consts';
 import type { FocusVia } from '../projects.types';
 import { tileStyle, tileTextStyle } from '../projects.styles';
@@ -52,6 +53,8 @@ export const ProjectTile = ({
           onOpen(project.slug, FOCUS_VIA.click);
         }
       }}
+      // Fetches code only; the card still opens on click.
+      onPointerDown={preloadCardSheet}
       onPointerEnter={() => {
         onOpen(project.slug, FOCUS_VIA.hover);
       }}

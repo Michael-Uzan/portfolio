@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Button } from '@/components/ui/button';
 import { choosePill } from '@/content/choosePill';
 import { SITE_URL } from '@/consts/links.consts';
@@ -6,7 +7,7 @@ import { PILL, PILL_STATUS } from './choosePill.consts';
 import { PANEL_BUTTON, PILL_TONE } from './choosePill.styles';
 import type { PillStatus } from './choosePill.types';
 import { canNativeShare, shareOrCopy, shareStatus, shareText } from './choosePill.utils';
-import { QrCode } from './QrCode';
+import { LazyQrCode } from './LazyQrCode';
 
 interface ShareActionsProps {
   onCopy: (text: string, done: PillStatus) => void;
@@ -68,7 +69,10 @@ export const ShareActions = ({ onCopy, onShow }: ShareActionsProps) => {
         </div>
       </div>
       <figure className="hidden flex-col items-center gap-2 self-center md:flex">
-        <QrCode label={actions.qrLabel} />
+        {/* Same box as the code, so nothing shifts when it arrives. */}
+        <Suspense fallback={<div className="size-24" aria-hidden="true" />}>
+          <LazyQrCode label={actions.qrLabel} />
+        </Suspense>
         <figcaption className="text-sm text-blue-300">{actions.qrCaption}</figcaption>
       </figure>
     </div>

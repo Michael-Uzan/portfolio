@@ -1,17 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { STACK_CATEGORIES } from '@/consts/stack.consts';
 import { stack } from '@/content/stack';
 import { categoryColor, groupByCategory, techSlug } from './stack.utils';
 
 describe('groupByCategory', () => {
   it('keeps the category order and every tech once', () => {
     const groups = groupByCategory(stack);
-    expect(groups.map((group) => group.category)).toEqual([
-      'ai',
-      'frontend',
-      'backend',
-      'workflow',
-      'languages',
-    ]);
+    expect(STACK_CATEGORIES).toEqual(['ai', 'frontend', 'backend', 'workflow', 'languages']);
+    expect(groups.map((group) => group.category)).toEqual(STACK_CATEGORIES);
     expect(groups.flatMap((group) => group.items)).toHaveLength(stack.length);
   });
 
