@@ -24,6 +24,29 @@ async function reachFooter(page: Page): Promise<void> {
 }
 
 test.describe('footer', () => {
+  // A footer that grows under the reader moves the scroll position, which cancels a running glide.
+  test('keeps its height when the lazy quote arrives', async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(/FooterQuote-[^/]*\.js$/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const footer = page.getByRole('contentinfo');
+    const height = () => footer.evaluate((element) => element.getBoundingClientRect().height);
+    await expect(footer).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await height();
+
+    release();
+    await expect(footer.getByRole('button', { name: /there is no spoon/i })).toBeAttached();
+
+    expect(await height()).toBe(before);
+  });
+
   test('a nav link glides to its section', async ({ page }) => {
     await page.goto('/');
     await reachFooter(page);

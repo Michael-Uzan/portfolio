@@ -3,6 +3,7 @@ import { profile } from '@/content/profile';
 import { FooterContact } from './FooterContact';
 import { FooterLogo } from './FooterLogo';
 import { FooterNav } from './FooterNav';
+import { FooterQuoteFallback } from './FooterQuoteFallback';
 import { FooterSignOff } from './FooterSignOff';
 import { FooterSocial } from './FooterSocial';
 import { LazyFooterQuote } from './LazyFooterQuote';
@@ -20,7 +21,7 @@ export const Footer = () => {
               {profile.headline}
             </p>
           </div>
-          <Suspense fallback={null}>
+          <Suspense fallback={<FooterQuoteFallback />}>
             <LazyFooterQuote />
           </Suspense>
           <FooterSocial />
