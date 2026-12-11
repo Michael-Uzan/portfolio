@@ -5,7 +5,7 @@ export const about: About = {
   paragraphs: [
     "I'm a **Full-Stack & Agentic AI Engineer** with **6 years** of building production software.",
     'I started out building **React games** and moved on to **full-stack** platforms for e-commerce and fintech. Then I took the red pill and became an **AI Engineer**.',
-    'I love **learning** something new every day, being a **team player** and making a **real impact**.\n**Human first**: kind and friendly above all.\u00a0**^_^**',
+    'I love **learning** something new every day, being a **team player** and making a **real impact**.\n**Human first**: kind and friendly above all.\u00a0**^‿^**',
   ],
   cards: [
     {

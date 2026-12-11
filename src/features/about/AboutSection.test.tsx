@@ -23,11 +23,10 @@ describe('AboutSection', () => {
     expect(screen.getByText(about.offScreen.text)).toBeInTheDocument();
   });
 
-  it('has one control: the rabbit button to the next section', () => {
+  it('is read-only: no controls', () => {
     render(<AboutSection />);
 
-    expect(screen.getByRole('button', { name: /white rabbit/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByRole('button')).toBeNull();
     expect(screen.queryByRole('link')).toBeNull();
   });
 

@@ -1,9 +1,7 @@
 import { useRef, type RefObject } from 'react';
-import { RabbitCue } from '@/components/RabbitCue';
 import { SectionHeading } from '@/components/SectionShell';
 import { ABOUT_MOTION } from '@/config/about.config';
 import { SECTION_SHELLS } from '@/config/sectionShell.config';
-import { SECTION_IDS } from '@/consts/sections.consts';
 import { about } from '@/content/about';
 import { useInView } from '@/hooks/useInView';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -42,7 +40,6 @@ export const AboutContent = ({ sectionRef }: AboutContentProps) => {
         ))}
       </ul>
       <OffScreenLine {...about.offScreen} settled={settled} />
-      <RabbitCue targetId={SECTION_IDS.journey} />
     </>
   );
 };
