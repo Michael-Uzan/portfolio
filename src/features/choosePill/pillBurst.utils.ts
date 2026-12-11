@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+import { gsap } from '@/lib/gsap';
 import { RAIN_GLYPHS } from '@/config/matrixRain.config';
 import type { PILL_BURST } from '@/config/choosePill.config';
 import type { Random } from '@/types/random.types';

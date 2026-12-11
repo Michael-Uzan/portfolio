@@ -8,11 +8,8 @@ import type {
   GroupSpec,
   GroupZone,
 } from '@/types/bulletTime.types';
+import { clamp } from '@/utils/math.utils';
 import { between } from '@/utils/random.utils';
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
 
 /** Width of the strip the groups are placed in: the screen, up to a cap. */
 export function fieldWidthPx(viewportWidth: number): number {

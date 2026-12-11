@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+import { gsap } from '@/lib/gsap';
 import { PILL_SWAY } from '@/config/choosePill.config';
 
 /**

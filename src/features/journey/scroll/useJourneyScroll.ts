@@ -1,6 +1,5 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@/lib/gsap';
+import { ScrollTrigger } from '@/lib/scrollTrigger';
 import { useCallback } from 'react';
 import { HANDOFF } from '@/config/handoff.config';
 import { stationScrollTop } from './journeyScroll.utils';
@@ -13,8 +12,6 @@ import {
   restoreTitle,
   setSeamRabbitHidden,
 } from './journeyStage.utils';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Scroll → y on the route (`progress × scene height`), so the rabbit stays on the hand-off line.

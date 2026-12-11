@@ -1,8 +1,5 @@
-import gsap from 'gsap';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { gsap } from '@/lib/gsap';
 import { RABBIT_SCROLL } from '@/config/scroll.config';
-
-gsap.registerPlugin(ScrollToPlugin);
 
 export function scrollToSection(id: string, reducedMotion: boolean): void {
   const target = document.getElementById(id);

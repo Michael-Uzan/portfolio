@@ -1,5 +1,4 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { Rabbit } from 'lucide-react';
 import { useRef } from 'react';
 import { useNavigate } from 'react-router';
@@ -11,8 +10,6 @@ import { ROUTES } from '@/routes/routes.consts';
 import { scrollToSection } from '@/utils/scroll.utils';
 import { FOOTER } from './footer.config';
 import { FOOTER_LABELS } from './footer.consts';
-
-gsap.registerPlugin(useGSAP);
 
 /** The white rabbit: hops, then takes you back up to Home. */
 export const FooterLogo = () => {

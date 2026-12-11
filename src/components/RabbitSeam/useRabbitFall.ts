@@ -1,11 +1,8 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@/lib/gsap';
+import { ScrollTrigger } from '@/lib/scrollTrigger';
 import { FALL_TRAIL, SEAM_RANGE } from '@/config/rabbit.config';
 import type { RabbitFallOptions } from './rabbitFall.types';
 import { applyFall, rerollTrail } from './rabbitFall.utils';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Scrubs the rabbit and its trail through the seam; trail glyphs re-roll only while it's on screen. */
 export function useRabbitFall({

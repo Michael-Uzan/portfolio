@@ -1,4 +1,4 @@
-import { gsap } from 'gsap';
+import { gsap } from '@/lib/gsap';
 import { FOOTER } from './footer.config';
 import { spoonBend } from './footer.utils';
 

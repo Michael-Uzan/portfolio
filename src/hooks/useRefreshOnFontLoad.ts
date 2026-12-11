@@ -1,4 +1,4 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from '@/lib/scrollTrigger';
 import { useEffect } from 'react';
 
 /**

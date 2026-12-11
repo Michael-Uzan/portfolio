@@ -38,7 +38,7 @@ Files in shared folders keep the suffix too: `src/config/journey.config.ts`.
 - Used across the project → `src/types`, `src/consts`, `src/config`, `src/utils`.
 - Used by one component/feature → next to it with the suffix.
 - When a local file gains a second consumer elsewhere, move it to the global folder.
-- `src/lib/` holds third-party wrappers only (`cn`).
+- `src/lib/` holds third-party wrappers only (`cn`, GSAP plugin setup).
 - Say "utils", not "helpers".
 
 ## Folders

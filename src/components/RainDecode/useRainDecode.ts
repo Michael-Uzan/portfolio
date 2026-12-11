@@ -1,6 +1,5 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, useGSAP } from '@/lib/gsap';
+import '@/lib/scrollTrigger';
 import { RAIN_DECODE } from '@/config/rainDecode.config';
 import { useWindowSize } from '@/hooks/useWindowSize';
 import { resizeCanvas } from '@/utils/canvas.utils';
@@ -8,8 +7,6 @@ import { createSeededRandom } from '@/utils/random.utils';
 import { decodeTimingKey, decodeTweenVars } from './decodeTween';
 import { createDecodeColumns, drawDecode } from './rainDecode.utils';
 import type { RainDecodeOptions } from './RainDecode.types';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Scrubs the decode cover with scroll: hidden as the section enters, clear by `end`. With `durationS`
