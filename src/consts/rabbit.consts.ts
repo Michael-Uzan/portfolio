@@ -8,7 +8,14 @@ export const RAIN_RABBIT = { glyph: 'glyph', outline: 'outline', both: 'both' } 
 export const RAIN_RABBIT_MODES: readonly string[] = Object.values(RAIN_RABBIT);
 
 /** The tiny rabbit in a section's `// eyebrow` line. */
-export const EYEBROW_RABBIT = { peek: 'peek', hop: 'hop', trail: 'trail' } as const;
+export const EYEBROW_RABBIT = {
+  peek: 'peek',
+  hop: 'hop',
+  trail: 'trail',
+  decode: 'decode',
+  zap: 'zap',
+  choose: 'choose',
+} as const;
 
 /** Eyebrow rabbit animation phase: not reached yet, playing once, or still (reduced motion). */
 export const EYEBROW_STATE = { hidden: 'hidden', play: 'play', rest: 'rest' } as const;

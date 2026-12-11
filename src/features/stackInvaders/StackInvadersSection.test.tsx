@@ -118,10 +118,10 @@ describe('StackInvadersSection', () => {
       expect(hint()).not.toBeInTheDocument();
     });
 
-    it('is tagged for rain rabbits and has a hopping eyebrow rabbit', () => {
+    it('is tagged for rain rabbits and has a zapping eyebrow rabbit', () => {
       const { container } = render(<StackInvadersSection />);
       expect(container.querySelector('section')).toHaveAttribute('data-rain-rabbit', 'both');
-      expect(container.querySelector('.eyebrow-hop')).not.toBeNull();
+      expect(container.querySelector('.eyebrow-zap')).not.toBeNull();
     });
   });
 });

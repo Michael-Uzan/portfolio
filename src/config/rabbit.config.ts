@@ -58,15 +58,57 @@ export const EYEBROW_RABBIT_TUNING = {
   peekMs: 2400,
   hopMs: 1800,
   trailMs: 2000,
+  decodeMs: 1800,
+  zapMs: 2200,
+  /** Px between the zap rabbit and the bug it shoots. */
+  zapReachPx: 28,
+  chooseMs: 2400,
+  /** Px the choose rabbit hops to each side, and how high, so it clears the eyebrow text. */
+  chooseHopPx: 14,
+  chooseLiftPx: 14,
   /** How long one trail bit takes to fade out. */
   trailFadeMs: 900,
   /** Px the trail rabbit and its bits run above the eyebrow text. */
   trailLiftPx: 12,
   /** Px between the eyebrow text's end and the hop rabbit's resting spot. */
   hopGapPx: 6,
-  /** Peek waits until the eyebrow is in the top 15% of the screen, because Bullet Time fades its heading in late. */
-  playRootMargin: { peek: '0px 0px -85% 0px', hop: '0px', trail: '0px' },
+  /**
+   * Peek waits until the eyebrow is in the top 15% of the screen, because Bullet Time fades its heading in late.
+   * Decode waits for the top 30%, because About's rain curtain covers its heading until then.
+   */
+  playRootMargin: {
+    peek: '0px 0px -85% 0px',
+    hop: '0px',
+    trail: '0px',
+    decode: '0px 0px -70% 0px',
+    zap: '0px',
+    choose: '0px',
+  },
 } as const;
+
+/** Glyphs the decode rabbit flickers through before it locks in. */
+const DECODE = {
+  glyphs: 'ｱ7ﾈ0ﾐ1',
+  /** Share of the run spent on glyphs; the rabbit locks in after it (matches the CSS keyframes). */
+  span: 0.7,
+} as const;
+
+export const EYEBROW_DECODE_STEP_MS = Math.round(
+  (EYEBROW_RABBIT_TUNING.decodeMs * DECODE.span) / Array.from(DECODE.glyphs).length,
+);
+
+export const EYEBROW_DECODE_GLYPHS = Array.from(DECODE.glyphs, (glyph, index) => ({
+  glyph,
+  delayMs: index * EYEBROW_DECODE_STEP_MS,
+}));
+
+/** Where the shot bug's bits fly, in px from where it was. */
+export const EYEBROW_ZAP_BITS = [
+  { xPx: -6, yPx: -10 },
+  { xPx: 9, yPx: -8 },
+  { xPx: 11, yPx: 6 },
+  { xPx: -4, yPx: 10 },
+] as const;
 
 /** Bits the trail rabbit leaves behind; each shows up just after the rabbit has passed its spot. */
 const TRAIL = {

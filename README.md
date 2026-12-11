@@ -118,7 +118,7 @@ Everything competes in the page's root stacking context, so the layers are fixed
 | Section veils (scroll fade) | `z-20`  | Fade to black as a section leaves           |
 | Falling rabbit + trail      | `z-30`  | Always on top near the seams                |
 
-- **`SectionShell`** gives every section after Home the same frame: a heading with a tiny peek / hop / trail
+- **`SectionShell`** gives every section after Home the same frame: a heading with a tiny animated
   rabbit, and a blur-and-fade to black as you scroll past. Each section's settings are one entry in
   `SECTION_SHELLS` (`src/config/sectionShell.config.ts`).
 - **`RabbitSeam`** is the black gap between sections. In a `fall` seam the rabbit drops through; in the one
