@@ -4,5 +4,5 @@ import { z } from 'zod';
 export const terminalLinesSchema = z
   .array(z.string())
   .refine((lines) => lines.some((line) => line.trim().length > 0), {
-    message: 'terminal needs at least one non-empty line',
+    error: 'terminal needs at least one non-empty line',
   });

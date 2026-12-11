@@ -19,7 +19,7 @@ export const journeySchema = z
   .array(journeyStationSchema)
   .min(1)
   .refine((stations) => new Set(stations.map((station) => station.id)).size === stations.length, {
-    message: 'Station ids must be unique',
+    error: 'Station ids must be unique',
   })
   .refine(
     (stations) =>
@@ -27,5 +27,5 @@ export const journeySchema = z
         (station, index) =>
           index === 0 || station.year >= (stations[index - 1]?.year ?? station.year),
       ),
-    { message: 'Stations must be ordered oldest first' },
+    { error: 'Stations must be ordered oldest first' },
   );
