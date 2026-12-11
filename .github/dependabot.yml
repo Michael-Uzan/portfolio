@@ -13,7 +13,16 @@ updates:
         update-types: ['version-update:semver-minor']
       - dependency-name: typescript
         update-types: ['version-update:semver-minor']
+      # Major bumps are done by hand, so the bot stays quiet about them.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
